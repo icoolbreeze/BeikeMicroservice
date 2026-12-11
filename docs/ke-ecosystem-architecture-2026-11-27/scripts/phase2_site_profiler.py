@@ -407,6 +407,16 @@ def sanitize_url(
                 clean_frag,
                 flags=re.I,
             )
+        if "?" in clean_frag and re.search(
+            r"(?i)(?:^|/)?(?:auth|ssologin|login|callback)\?", clean_frag
+        ):
+            frag_path, frag_qs = clean_frag.split("?", 1)
+            frag_qs = re.sub(
+                r"((?:^|&)[A-Za-z0-9_.-]+=)[^&]+",
+                r"\1[REDACTED]",
+                frag_qs,
+            )
+            clean_frag = f"{frag_path}?{frag_qs}"
         clean_frag = sanitize_text(clean_frag, sensitive_values, max_len=200)
     netloc = host
     if parsed.port and not (

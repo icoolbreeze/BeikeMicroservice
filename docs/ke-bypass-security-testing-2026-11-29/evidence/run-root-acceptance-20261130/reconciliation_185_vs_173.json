@@ -1,0 +1,153 @@
+{
+ "run_id": "run-root-acceptance-20261130",
+ "generated_at_utc": "2026-11-30T10:13:06+00:00",
+ "section": "reconciliation_185_overlay_vs_173_w1",
+ "ledger_rows": 185,
+ "w1_hosts": 173,
+ "difference_count": 12,
+ "difference_hosts": [
+  "aplus-im.ke.com",
+  "databoard.lianjia.com",
+  "hestia.lianjia.com",
+  "i.nts.jiaoyi.ke.com",
+  "jiayou.lianjia.com",
+  "lj.lianjia.com",
+  "mail.homelink.com.cn",
+  "reds.lianjia.com",
+  "rfq.ke.com",
+  "sm.lianjia.com",
+  "te.lianjia.com",
+  "xss.lianjia.com"
+ ],
+ "difference_matches_expected_12": true,
+ "all_difference_historical_unretested": true,
+ "difference_detail": [
+  {
+   "host": "aplus-im.ke.com",
+   "name": "IM WebView",
+   "cohorts": "historical_unretested",
+   "direct_attempted": "True",
+   "direct_observation": "transport_error",
+   "browser_attempted": "True",
+   "business_permission_status": "runtime_unverified"
+  },
+  {
+   "host": "databoard.lianjia.com",
+   "name": "图灵",
+   "cohorts": "historical_unretested",
+   "direct_attempted": "True",
+   "direct_observation": "transport_error",
+   "browser_attempted": "True",
+   "business_permission_status": "browser_attempted_business_unverified"
+  },
+  {
+   "host": "hestia.lianjia.com",
+   "name": "小区",
+   "cohorts": "historical_unretested",
+   "direct_attempted": "True",
+   "direct_observation": "hip_gate_observed",
+   "browser_attempted": "True",
+   "business_permission_status": "hip_gate_observed"
+  },
+  {
+   "host": "i.nts.jiaoyi.ke.com",
+   "name": "签后",
+   "cohorts": "historical_unretested",
+   "direct_attempted": "True",
+   "direct_observation": "transport_error",
+   "browser_attempted": "True",
+   "business_permission_status": "browser_attempted_business_unverified"
+  },
+  {
+   "host": "jiayou.lianjia.com",
+   "name": "加油站商城",
+   "cohorts": "historical_unretested",
+   "direct_attempted": "True",
+   "direct_observation": "transport_error",
+   "browser_attempted": "True",
+   "business_permission_status": "browser_attempted_business_unverified"
+  },
+  {
+   "host": "lj.lianjia.com",
+   "name": "链家产品门户",
+   "cohorts": "historical_unretested",
+   "direct_attempted": "True",
+   "direct_observation": "login_gate_observed",
+   "browser_attempted": "True",
+   "business_permission_status": "browser_attempted_business_unverified"
+  },
+  {
+   "host": "mail.homelink.com.cn",
+   "name": "链家邮箱",
+   "cohorts": "historical_unretested",
+   "direct_attempted": "True",
+   "direct_observation": "transport_error",
+   "browser_attempted": "True",
+   "business_permission_status": "browser_attempted_business_unverified"
+  },
+  {
+   "host": "reds.lianjia.com",
+   "name": "楼盘字典",
+   "cohorts": "historical_unretested",
+   "direct_attempted": "True",
+   "direct_observation": "transport_error",
+   "browser_attempted": "True",
+   "business_permission_status": "browser_attempted_business_unverified"
+  },
+  {
+   "host": "rfq.ke.com",
+   "name": "帮住专家",
+   "cohorts": "historical_unretested",
+   "direct_attempted": "True",
+   "direct_observation": "transport_error",
+   "browser_attempted": "True",
+   "business_permission_status": "permission_gate_observed"
+  },
+  {
+   "host": "sm.lianjia.com",
+   "name": "店面管理系统",
+   "cohorts": "historical_unretested",
+   "direct_attempted": "True",
+   "direct_observation": "transport_error",
+   "browser_attempted": "True",
+   "business_permission_status": "browser_attempted_business_unverified"
+  },
+  {
+   "host": "te.lianjia.com",
+   "name": "TE",
+   "cohorts": "historical_unretested",
+   "direct_attempted": "True",
+   "direct_observation": "transport_error",
+   "browser_attempted": "True",
+   "business_permission_status": "browser_attempted_business_unverified"
+  },
+  {
+   "host": "xss.lianjia.com",
+   "name": "喜刷刷",
+   "cohorts": "historical_unretested",
+   "direct_attempted": "True",
+   "direct_observation": "transport_error",
+   "browser_attempted": "True",
+   "business_permission_status": "browser_attempted_business_unverified"
+  }
+ ],
+ "ledger_cohort_distribution": {
+  "": 35,
+  "public_untested_ab": 57,
+  "http_only_excluded": 17,
+  "hip_gate_inventory": 23,
+  "sso_none;weak_b": 2,
+  "historical_unretested": 12,
+  "grade_c": 14,
+  "public_untested_ab;weak_b": 13,
+  "priority_permissions;public_untested_ab": 4,
+  "priority_permissions": 3,
+  "weak_b": 1,
+  "public_untested_ab;sso_none;weak_b": 1,
+  "sso_none": 1,
+  "priority_permissions;public_untested_ab;sso_none": 1,
+  "grade_c;sso_none": 1
+ },
+ "inheritance_note": "12 个差集主机继承此前补测尝试（台账 direct_attempted=True），准确表述为“未纳入本轮 173 项扫描”，不得写从未测试；原 76 个直连队列与 23 个 HIP 队列已全部尝试，不重复计为未尝试",
+ "denominator_note": "185 增量台账与 156 深扫/89 入口组/146 HTTP 主统计对象不同，禁止混用分母"
+}

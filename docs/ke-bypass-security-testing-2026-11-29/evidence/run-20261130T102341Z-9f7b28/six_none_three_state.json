@@ -1,0 +1,824 @@
+{
+ "probe": "six-none-trusteeship-three-state-2026-11-30",
+ "run_id": "run-20261130T102341Z-9f7b28",
+ "generated_at_utc": "2026-11-30T10:23:45+00:00",
+ "vantage": "server",
+ "credential_state": {
+  "accessed": true,
+  "principal_reference_present": true
+ },
+ "budget": {
+  "max_logical_cases": 12,
+  "max_http_attempts": 24,
+  "logical_cases_used": 6,
+  "http_attempts_used": 6
+ },
+ "synthetic_credential": {
+  "fixed_marker": "zcode-synthetic-invalid-20261130-0001",
+  "represents_real_person": false
+ },
+ "scope": "two no-param read-only GETs; anonymous / synthetic invalid / current employee states; no logout, messages, uploads, writes, bulk RPC or ID enumeration; strict TLS",
+ "logical_cases": 6,
+ "request_attempts": 6,
+ "records": [
+  {
+   "case": "api_header_getWorkstationMenu-anonymous",
+   "result": {
+    "ok": true,
+    "run_id": "run-20261130T102341Z-9f7b28",
+    "entry_url_safe": {
+     "scheme": "https",
+     "host": "trusteeship.link.lianjia.com",
+     "path": "/api/header/getWorkstationMenu"
+    },
+    "chain": [
+     {
+      "seq": 0,
+      "attempt_id": "api_header_getWorkstationMenu-anonymous-h0",
+      "method": "GET",
+      "scheme": "https",
+      "host": "trusteeship.link.lianjia.com",
+      "path": "/api/header/getWorkstationMenu",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "body_bytes": 3433,
+      "decision": "terminal"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "trusteeship.link.lianjia.com",
+    "final_path": "/api/header/getWorkstationMenu",
+    "final_url_safe": {
+     "scheme": "https",
+     "host": "trusteeship.link.lianjia.com",
+     "path": "/api/header/getWorkstationMenu"
+    },
+    "host_changed": false,
+    "hop_count": 1,
+    "blocked_reason": null,
+    "tls_verify_failed": false,
+    "tls_diagnostic_retry": false,
+    "urlopen_calls": 1,
+    "error_class": null,
+    "error_chain": [],
+    "error_generic": null,
+    "classification": {
+     "classification": "risk_control_challenge",
+     "classification_confidence": "heuristic",
+     "login_page": false,
+     "login_gate": null,
+     "page_title": null,
+     "markers": [
+      "risk_marker"
+     ],
+     "json_parsed_without_content_type": false,
+     "json_shape": null,
+     "business_codes": null,
+     "authz_signal": "none"
+    },
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html; charset=utf-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": "true"
+    },
+    "set_cookies": [
+     {
+      "name": "csrfSecret",
+      "secure": true,
+      "httponly": true,
+      "samesite": "unspecified",
+      "domain": "(host-only)",
+      "has_value": true,
+      "path_attr": "/"
+     },
+     {
+      "name": "lianjia_trusteeship_token",
+      "secure": true,
+      "httponly": true,
+      "samesite": "unspecified",
+      "domain": "(host-only)",
+      "has_value": false,
+      "path_attr": "/"
+     },
+     {
+      "name": "lianjia_trusteeship_token_secure",
+      "secure": true,
+      "httponly": true,
+      "samesite": "unspecified",
+      "domain": "(host-only)",
+      "has_value": false,
+      "path_attr": "/"
+     },
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".lianjia.com",
+      "has_value": true,
+      "path_attr": "/"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".lianjia.com",
+      "has_value": true,
+      "path_attr": "/"
+     },
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".lianjia.com",
+      "has_value": true,
+      "path_attr": "/"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".lianjia.com",
+      "has_value": true,
+      "path_attr": "/"
+     }
+    ],
+    "body_bytes": 3433
+   }
+  },
+  {
+   "case": "api_header_getWorkstationMenu-synthetic-invalid",
+   "result": {
+    "ok": true,
+    "run_id": "run-20261130T102341Z-9f7b28",
+    "entry_url_safe": {
+     "scheme": "https",
+     "host": "trusteeship.link.lianjia.com",
+     "path": "/api/header/getWorkstationMenu"
+    },
+    "chain": [
+     {
+      "seq": 0,
+      "attempt_id": "api_header_getWorkstationMenu-synthetic-invalid-h0",
+      "method": "GET",
+      "scheme": "https",
+      "host": "trusteeship.link.lianjia.com",
+      "path": "/api/header/getWorkstationMenu",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "body_bytes": 3433,
+      "decision": "terminal"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "trusteeship.link.lianjia.com",
+    "final_path": "/api/header/getWorkstationMenu",
+    "final_url_safe": {
+     "scheme": "https",
+     "host": "trusteeship.link.lianjia.com",
+     "path": "/api/header/getWorkstationMenu"
+    },
+    "host_changed": false,
+    "hop_count": 1,
+    "blocked_reason": null,
+    "tls_verify_failed": false,
+    "tls_diagnostic_retry": false,
+    "urlopen_calls": 1,
+    "error_class": null,
+    "error_chain": [],
+    "error_generic": null,
+    "classification": {
+     "classification": "risk_control_challenge",
+     "classification_confidence": "heuristic",
+     "login_page": false,
+     "login_gate": null,
+     "page_title": null,
+     "markers": [
+      "risk_marker"
+     ],
+     "json_parsed_without_content_type": false,
+     "json_shape": null,
+     "business_codes": null,
+     "authz_signal": "none"
+    },
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html; charset=utf-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": "true"
+    },
+    "set_cookies": [
+     {
+      "name": "csrfSecret",
+      "secure": true,
+      "httponly": true,
+      "samesite": "unspecified",
+      "domain": "(host-only)",
+      "has_value": true,
+      "path_attr": "/"
+     },
+     {
+      "name": "lianjia_trusteeship_token",
+      "secure": true,
+      "httponly": true,
+      "samesite": "unspecified",
+      "domain": "(host-only)",
+      "has_value": false,
+      "path_attr": "/"
+     },
+     {
+      "name": "lianjia_trusteeship_token_secure",
+      "secure": true,
+      "httponly": true,
+      "samesite": "unspecified",
+      "domain": "(host-only)",
+      "has_value": false,
+      "path_attr": "/"
+     },
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".lianjia.com",
+      "has_value": true,
+      "path_attr": "/"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".lianjia.com",
+      "has_value": true,
+      "path_attr": "/"
+     },
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".lianjia.com",
+      "has_value": true,
+      "path_attr": "/"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".lianjia.com",
+      "has_value": true,
+      "path_attr": "/"
+     }
+    ],
+    "body_bytes": 3433
+   }
+  },
+  {
+   "case": "api_home_getNoticeConfig-anonymous",
+   "result": {
+    "ok": true,
+    "run_id": "run-20261130T102341Z-9f7b28",
+    "entry_url_safe": {
+     "scheme": "https",
+     "host": "trusteeship.link.lianjia.com",
+     "path": "/api/home/getNoticeConfig"
+    },
+    "chain": [
+     {
+      "seq": 0,
+      "attempt_id": "api_home_getNoticeConfig-anonymous-h0",
+      "method": "GET",
+      "scheme": "https",
+      "host": "trusteeship.link.lianjia.com",
+      "path": "/api/home/getNoticeConfig",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "body_bytes": 3413,
+      "decision": "terminal"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "trusteeship.link.lianjia.com",
+    "final_path": "/api/home/getNoticeConfig",
+    "final_url_safe": {
+     "scheme": "https",
+     "host": "trusteeship.link.lianjia.com",
+     "path": "/api/home/getNoticeConfig"
+    },
+    "host_changed": false,
+    "hop_count": 1,
+    "blocked_reason": null,
+    "tls_verify_failed": false,
+    "tls_diagnostic_retry": false,
+    "urlopen_calls": 1,
+    "error_class": null,
+    "error_chain": [],
+    "error_generic": null,
+    "classification": {
+     "classification": "risk_control_challenge",
+     "classification_confidence": "heuristic",
+     "login_page": false,
+     "login_gate": null,
+     "page_title": null,
+     "markers": [
+      "risk_marker"
+     ],
+     "json_parsed_without_content_type": false,
+     "json_shape": null,
+     "business_codes": null,
+     "authz_signal": "none"
+    },
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html; charset=utf-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": "true"
+    },
+    "set_cookies": [
+     {
+      "name": "csrfSecret",
+      "secure": true,
+      "httponly": true,
+      "samesite": "unspecified",
+      "domain": "(host-only)",
+      "has_value": true,
+      "path_attr": "/"
+     },
+     {
+      "name": "lianjia_trusteeship_token",
+      "secure": true,
+      "httponly": true,
+      "samesite": "unspecified",
+      "domain": "(host-only)",
+      "has_value": false,
+      "path_attr": "/"
+     },
+     {
+      "name": "lianjia_trusteeship_token_secure",
+      "secure": true,
+      "httponly": true,
+      "samesite": "unspecified",
+      "domain": "(host-only)",
+      "has_value": false,
+      "path_attr": "/"
+     },
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".lianjia.com",
+      "has_value": true,
+      "path_attr": "/"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".lianjia.com",
+      "has_value": true,
+      "path_attr": "/"
+     },
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".lianjia.com",
+      "has_value": true,
+      "path_attr": "/"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".lianjia.com",
+      "has_value": true,
+      "path_attr": "/"
+     }
+    ],
+    "body_bytes": 3413
+   }
+  },
+  {
+   "case": "api_home_getNoticeConfig-synthetic-invalid",
+   "result": {
+    "ok": true,
+    "run_id": "run-20261130T102341Z-9f7b28",
+    "entry_url_safe": {
+     "scheme": "https",
+     "host": "trusteeship.link.lianjia.com",
+     "path": "/api/home/getNoticeConfig"
+    },
+    "chain": [
+     {
+      "seq": 0,
+      "attempt_id": "api_home_getNoticeConfig-synthetic-invalid-h0",
+      "method": "GET",
+      "scheme": "https",
+      "host": "trusteeship.link.lianjia.com",
+      "path": "/api/home/getNoticeConfig",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "body_bytes": 3413,
+      "decision": "terminal"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "trusteeship.link.lianjia.com",
+    "final_path": "/api/home/getNoticeConfig",
+    "final_url_safe": {
+     "scheme": "https",
+     "host": "trusteeship.link.lianjia.com",
+     "path": "/api/home/getNoticeConfig"
+    },
+    "host_changed": false,
+    "hop_count": 1,
+    "blocked_reason": null,
+    "tls_verify_failed": false,
+    "tls_diagnostic_retry": false,
+    "urlopen_calls": 1,
+    "error_class": null,
+    "error_chain": [],
+    "error_generic": null,
+    "classification": {
+     "classification": "risk_control_challenge",
+     "classification_confidence": "heuristic",
+     "login_page": false,
+     "login_gate": null,
+     "page_title": null,
+     "markers": [
+      "risk_marker"
+     ],
+     "json_parsed_without_content_type": false,
+     "json_shape": null,
+     "business_codes": null,
+     "authz_signal": "none"
+    },
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html; charset=utf-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": "true"
+    },
+    "set_cookies": [
+     {
+      "name": "csrfSecret",
+      "secure": true,
+      "httponly": true,
+      "samesite": "unspecified",
+      "domain": "(host-only)",
+      "has_value": true,
+      "path_attr": "/"
+     },
+     {
+      "name": "lianjia_trusteeship_token",
+      "secure": true,
+      "httponly": true,
+      "samesite": "unspecified",
+      "domain": "(host-only)",
+      "has_value": false,
+      "path_attr": "/"
+     },
+     {
+      "name": "lianjia_trusteeship_token_secure",
+      "secure": true,
+      "httponly": true,
+      "samesite": "unspecified",
+      "domain": "(host-only)",
+      "has_value": false,
+      "path_attr": "/"
+     },
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".lianjia.com",
+      "has_value": true,
+      "path_attr": "/"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".lianjia.com",
+      "has_value": true,
+      "path_attr": "/"
+     },
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".lianjia.com",
+      "has_value": true,
+      "path_attr": "/"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".lianjia.com",
+      "has_value": true,
+      "path_attr": "/"
+     }
+    ],
+    "body_bytes": 3413
+   }
+  },
+  {
+   "case": "api_header_getWorkstationMenu-employee",
+   "result": {
+    "ok": true,
+    "run_id": "run-20261130T102341Z-9f7b28",
+    "entry_url_safe": {
+     "scheme": "https",
+     "host": "trusteeship.link.lianjia.com",
+     "path": "/api/header/getWorkstationMenu"
+    },
+    "chain": [
+     {
+      "seq": 0,
+      "attempt_id": "api_header_getWorkstationMenu-employee-h0",
+      "method": "GET",
+      "scheme": "https",
+      "host": "trusteeship.link.lianjia.com",
+      "path": "/api/header/getWorkstationMenu",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "body_bytes": 1218,
+      "decision": "terminal"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "trusteeship.link.lianjia.com",
+    "final_path": "/api/header/getWorkstationMenu",
+    "final_url_safe": {
+     "scheme": "https",
+     "host": "trusteeship.link.lianjia.com",
+     "path": "/api/header/getWorkstationMenu"
+    },
+    "host_changed": false,
+    "hop_count": 1,
+    "blocked_reason": null,
+    "tls_verify_failed": false,
+    "tls_diagnostic_retry": false,
+    "urlopen_calls": 1,
+    "error_class": null,
+    "error_chain": [],
+    "error_generic": null,
+    "classification": {
+     "classification": "api_json",
+     "classification_confidence": "high",
+     "login_page": false,
+     "login_gate": null,
+     "page_title": null,
+     "markers": [],
+     "json_parsed_without_content_type": false,
+     "json_shape": {
+      "code": 100000,
+      "data": {
+       "_list_len": 6,
+       "_item_shape": {
+        "childrenMenus": "list",
+        "code": "str",
+        "icon": "str",
+        "id": "int",
+        "name": "str",
+        "url": "str"
+       }
+      },
+      "traceId": "str",
+      "msg": "str",
+      "nodeRequestId": "str"
+     },
+     "business_codes": {
+      "code": 100000,
+      "msg_len": 4
+     },
+     "authz_signal": "http_200_json_semantics_unconfirmed"
+    },
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "application/json; charset=utf-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": "true"
+    },
+    "set_cookies": [
+     {
+      "name": "csrfSecret",
+      "secure": true,
+      "httponly": true,
+      "samesite": "unspecified",
+      "domain": "(host-only)",
+      "has_value": true,
+      "path_attr": "/"
+     },
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".lianjia.com",
+      "has_value": true,
+      "path_attr": "/"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".lianjia.com",
+      "has_value": true,
+      "path_attr": "/"
+     },
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".lianjia.com",
+      "has_value": true,
+      "path_attr": "/"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".lianjia.com",
+      "has_value": true,
+      "path_attr": "/"
+     }
+    ],
+    "body_bytes": 1218
+   }
+  },
+  {
+   "case": "api_home_getNoticeConfig-employee",
+   "result": {
+    "ok": true,
+    "run_id": "run-20261130T102341Z-9f7b28",
+    "entry_url_safe": {
+     "scheme": "https",
+     "host": "trusteeship.link.lianjia.com",
+     "path": "/api/home/getNoticeConfig"
+    },
+    "chain": [
+     {
+      "seq": 0,
+      "attempt_id": "api_home_getNoticeConfig-employee-h0",
+      "method": "GET",
+      "scheme": "https",
+      "host": "trusteeship.link.lianjia.com",
+      "path": "/api/home/getNoticeConfig",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "body_bytes": 114,
+      "decision": "terminal"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "trusteeship.link.lianjia.com",
+    "final_path": "/api/home/getNoticeConfig",
+    "final_url_safe": {
+     "scheme": "https",
+     "host": "trusteeship.link.lianjia.com",
+     "path": "/api/home/getNoticeConfig"
+    },
+    "host_changed": false,
+    "hop_count": 1,
+    "blocked_reason": null,
+    "tls_verify_failed": false,
+    "tls_diagnostic_retry": false,
+    "urlopen_calls": 1,
+    "error_class": null,
+    "error_chain": [],
+    "error_generic": null,
+    "classification": {
+     "classification": "api_json",
+     "classification_confidence": "high",
+     "login_page": false,
+     "login_gate": null,
+     "page_title": null,
+     "markers": [],
+     "json_parsed_without_content_type": false,
+     "json_shape": {
+      "code": 100000,
+      "data": {
+       "error": "str"
+      },
+      "msg": "str",
+      "nodeRequestId": "str"
+     },
+     "business_codes": {
+      "code": 100000,
+      "msg_len": 4
+     },
+     "authz_signal": "http_200_json_semantics_unconfirmed"
+    },
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "application/json; charset=utf-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": "true"
+    },
+    "set_cookies": [
+     {
+      "name": "csrfSecret",
+      "secure": true,
+      "httponly": true,
+      "samesite": "unspecified",
+      "domain": "(host-only)",
+      "has_value": true,
+      "path_attr": "/"
+     },
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".lianjia.com",
+      "has_value": true,
+      "path_attr": "/"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".lianjia.com",
+      "has_value": true,
+      "path_attr": "/"
+     },
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".lianjia.com",
+      "has_value": true,
+      "path_attr": "/"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".lianjia.com",
+      "has_value": true,
+      "path_attr": "/"
+     }
+    ],
+    "body_bytes": 114
+   }
+  }
+ ]
+}

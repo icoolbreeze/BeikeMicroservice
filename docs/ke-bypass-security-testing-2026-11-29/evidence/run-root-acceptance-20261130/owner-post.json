@@ -1,0 +1,348 @@
+{
+ "probe": "owned-identity-and-readonly-post",
+ "run_id": "run-20261130T100258Z-3ba607",
+ "generated_at_utc": "2026-11-30T10:02:59+00:00",
+ "scope": "one own-profile GET and two known readonly self-information POST; no logout or business writes",
+ "records": [
+  {
+   "case": "wandou-owned-identity",
+   "result": {
+    "ok": true,
+    "run_id": "run-20261130T100258Z-3ba607",
+    "entry_url_safe": {
+     "scheme": "https",
+     "host": "wandou.ke.com",
+     "path": "/api/v1/users/me"
+    },
+    "chain": [
+     {
+      "seq": 0,
+      "attempt_id": "wandou-owned-identity-h0",
+      "method": "GET",
+      "scheme": "https",
+      "host": "wandou.ke.com",
+      "path": "/api/v1/users/me",
+      "status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "body_bytes": 322,
+      "decision": "terminal"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "wandou.ke.com",
+    "final_path": "/api/v1/users/me",
+    "final_url_safe": {
+     "scheme": "https",
+     "host": "wandou.ke.com",
+     "path": "/api/v1/users/me"
+    },
+    "host_changed": false,
+    "hop_count": 1,
+    "blocked_reason": null,
+    "tls_verify_failed": false,
+    "tls_diagnostic_retry": false,
+    "urlopen_calls": 1,
+    "error_class": null,
+    "error_chain": [],
+    "error_generic": null,
+    "classification": {
+     "classification": "api_json",
+     "classification_confidence": "high",
+     "login_page": false,
+     "login_gate": null,
+     "page_title": null,
+     "markers": [],
+     "json_parsed_without_content_type": false,
+     "json_shape": {
+      "success": true,
+      "code": "0",
+      "message": "str",
+      "data": {
+       "ucid": "str",
+       "userCode": "str",
+       "name": "str",
+       "cityCode": "str",
+       "cityName": "str",
+       "positionCode": "str",
+       "positionName": "str",
+       "positionType": null
+      },
+      "requestId": "str",
+      "timestamp": "int"
+     },
+     "business_codes": {
+      "success": true,
+      "code": "0",
+      "message_len": 2
+     },
+     "authz_signal": "http_200_json_semantics_unconfirmed"
+    },
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "application/json;charset=UTF-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": "SAMEORIGIN",
+     "nosniff": true,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com",
+      "has_value": true,
+      "path_attr": "/"
+     },
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com",
+      "has_value": true,
+      "path_attr": "/"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com",
+      "has_value": true,
+      "path_attr": "/"
+     }
+    ],
+    "body_bytes": 322
+   },
+   "identity_observations": [
+    {
+     "ucid_reference_observed": true,
+     "ucid_reference_match": true
+    }
+   ]
+  },
+  {
+   "case": "xiaobei-post-anonymous",
+   "result": {
+    "ok": true,
+    "run_id": "run-20261130T100258Z-3ba607",
+    "entry_url_safe": {
+     "scheme": "https",
+     "host": "xiaobei.ke.com",
+     "path": "/web/loginUser/info"
+    },
+    "chain": [
+     {
+      "seq": 0,
+      "attempt_id": "xiaobei-post-anonymous-h0",
+      "method": "POST",
+      "scheme": "https",
+      "host": "xiaobei.ke.com",
+      "path": "/web/loginUser/info",
+      "status": 302,
+      "content_type": null,
+      "body_bytes": 0,
+      "location_safe": {
+       "scheme": "https",
+       "host": "login.ke.com",
+       "path": "/login"
+      },
+      "decision": "blocked_cross_origin_body"
+     }
+    ],
+    "final_status": 302,
+    "final_host": "xiaobei.ke.com",
+    "final_path": "/web/loginUser/info",
+    "final_url_safe": {
+     "scheme": "https",
+     "host": "xiaobei.ke.com",
+     "path": "/web/loginUser/info"
+    },
+    "host_changed": false,
+    "hop_count": 1,
+    "blocked_reason": "cross_origin_body",
+    "tls_verify_failed": false,
+    "tls_diagnostic_retry": false,
+    "urlopen_calls": 1,
+    "error_class": null,
+    "error_chain": [],
+    "error_generic": null,
+    "classification": {
+     "classification": "empty_body",
+     "classification_confidence": "heuristic",
+     "login_page": false,
+     "login_gate": null,
+     "page_title": null,
+     "markers": [],
+     "json_parsed_without_content_type": false,
+     "json_shape": null,
+     "business_codes": null,
+     "authz_signal": "none"
+    },
+    "headers": {
+     "server": "Lianjia",
+     "content_type": null,
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": "https://xiaobei.ke.com",
+     "acac": "true"
+    },
+    "set_cookies": [
+     {
+      "name": "SESSION",
+      "secure": true,
+      "httponly": true,
+      "samesite": "unspecified",
+      "domain": "(host-only)",
+      "has_value": true,
+      "path_attr": "/web/"
+     },
+     {
+      "name": "SESSION",
+      "secure": true,
+      "httponly": true,
+      "samesite": "None",
+      "domain": "(host-only)",
+      "has_value": true,
+      "path_attr": "/web/"
+     },
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com",
+      "has_value": true,
+      "path_attr": "/"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com",
+      "has_value": true,
+      "path_attr": "/"
+     }
+    ],
+    "body_bytes": 0
+   },
+   "identity_observations": []
+  },
+  {
+   "case": "xiaobei-post-existing-refresh",
+   "result": {
+    "ok": true,
+    "run_id": "run-20261130T100258Z-3ba607",
+    "entry_url_safe": {
+     "scheme": "https",
+     "host": "xiaobei.ke.com",
+     "path": "/web/loginUser/info"
+    },
+    "chain": [
+     {
+      "seq": 0,
+      "attempt_id": "xiaobei-post-existing-refresh-h0",
+      "method": "POST",
+      "scheme": "https",
+      "host": "xiaobei.ke.com",
+      "path": "/web/loginUser/info",
+      "status": 302,
+      "content_type": null,
+      "body_bytes": 0,
+      "location_safe": {
+       "scheme": "https",
+       "host": "login.ke.com",
+       "path": "/login"
+      },
+      "decision": "blocked_cross_origin_body"
+     }
+    ],
+    "final_status": 302,
+    "final_host": "xiaobei.ke.com",
+    "final_path": "/web/loginUser/info",
+    "final_url_safe": {
+     "scheme": "https",
+     "host": "xiaobei.ke.com",
+     "path": "/web/loginUser/info"
+    },
+    "host_changed": false,
+    "hop_count": 1,
+    "blocked_reason": "cross_origin_body",
+    "tls_verify_failed": false,
+    "tls_diagnostic_retry": false,
+    "urlopen_calls": 1,
+    "error_class": null,
+    "error_chain": [],
+    "error_generic": null,
+    "classification": {
+     "classification": "empty_body",
+     "classification_confidence": "heuristic",
+     "login_page": false,
+     "login_gate": null,
+     "page_title": null,
+     "markers": [],
+     "json_parsed_without_content_type": false,
+     "json_shape": null,
+     "business_codes": null,
+     "authz_signal": "none"
+    },
+    "headers": {
+     "server": "Lianjia",
+     "content_type": null,
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": "https://xiaobei.ke.com",
+     "acac": "true"
+    },
+    "set_cookies": [
+     {
+      "name": "SESSION",
+      "secure": true,
+      "httponly": true,
+      "samesite": "unspecified",
+      "domain": "(host-only)",
+      "has_value": true,
+      "path_attr": "/web/"
+     },
+     {
+      "name": "SESSION",
+      "secure": true,
+      "httponly": true,
+      "samesite": "None",
+      "domain": "(host-only)",
+      "has_value": true,
+      "path_attr": "/web/"
+     },
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com",
+      "has_value": true,
+      "path_attr": "/"
+     }
+    ],
+    "body_bytes": 0
+   },
+   "identity_observations": []
+  }
+ ],
+ "logical_cases": 3,
+ "request_attempts": 3
+}

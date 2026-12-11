@@ -1,0 +1,739 @@
+{
+  "schema_version": "six_none_api_coverage_2026-11-30_v1",
+  "review_date": "2026-11-30",
+  "scope": "SEC-06/SEC-07/SEC-40 subtask: real API coverage for the six sso_type=none hosts; read-only evidence reuse plus one bounded three-state server probe",
+  "observation_vs_policy": {
+    "observations": "measured HTTP states, classifications, business codes and whitelisted shapes only",
+    "permission_expectation_default": "unconfirmed: no system owner or authorization-policy evidence is available for any of the six hosts; expectations are not inferred from page behavior or cookie names",
+    "page_is_not_api": "HTML 200 shell/landing/playground pages are recorded as page observations and never counted as business API coverage"
+  },
+  "budget": {
+    "max_logical_cases": 12,
+    "max_http_attempts": 24,
+    "logical_cases_used": 6,
+    "http_attempts_used": 6,
+    "includes_redirects_and_retries": true,
+    "new_doh_queries": 0,
+    "enforced_in": "scripts/security/bypass_six_none_probe_2026_11_30.py"
+  },
+  "states": {
+    "anonymous": "no cookies or authorization header",
+    "synthetic_invalid": "fixed harmless synthetic cookie marker zcode-synthetic-invalid-20261130-0001; represents no real person",
+    "employee": "current authorized CRM archive account material read in memory on beike-server; credential values never written to evidence"
+  },
+  "new_run": {
+    "run_id": "run-20261130T102341Z-9f7b28",
+    "evidence": "evidence/run-20261130T102341Z-9f7b28/six_none_three_state.json",
+    "vantage": "beike-server",
+    "tls": "strict verification, no untrusted-TLS retry, no credential-bearing downgrade",
+    "probe": "scripts/security/bypass_six_none_probe_2026_11_30.py"
+  },
+  "evidence_index": {
+    "E1": "evidence/w1_exposure_sweep_2026-11-29.json",
+    "E2": "evidence/w2_w3_w4_backend_anon_2026-11-29.json",
+    "E3": "evidence/w5_w6_intranet_anon_2026-11-29.json",
+    "E4": "evidence/run-root-server-20261130/intranet.json",
+    "E5": "evidence/run-root-acceptance-20261130/server-acceptance.json",
+    "E6": "evidence/run-20261130T102341Z-9f7b28/six_none_three_state.json",
+    "X1": "external machine-local ledger outside repo: ke-arch-20261127/online-coverage-2026-11-29/online_coverage_overlay_20261129.json",
+    "X2": "external machine-local ledger outside repo: ke-arch-20261127/online-coverage-2026-11-29/coverage-2026-11-29/authenticated_browser_v2.jsonl",
+    "X3": "external machine-local ledger outside repo: ke-arch-20261127/online-coverage-2026-11-29/coverage-2026-11-29/anonymous_checks.json",
+    "X4": "external machine-local ledger outside repo: ke-arch-20261127/online-coverage-2026-11-29/coverage-2026-11-29/focused_pairs.jsonl"
+  },
+  "hosts": [
+    {
+      "host": "aiglasses.ke.com",
+      "name": "智眸AI眼镜",
+      "baseline_grade": "B",
+      "cohorts": [
+        "sso_none",
+        "weak_b"
+      ],
+      "real_api_located": false,
+      "located_apis": [],
+      "states": {
+        "anonymous": {
+          "observed": true,
+          "result": "HTTP 200 text/html page shell, 3238 bytes, no JSON",
+          "evidence": [
+            "E2",
+            "X3"
+          ]
+        },
+        "synthetic_invalid": {
+          "observed": false,
+          "result": "not run: no real API path located",
+          "evidence": []
+        },
+        "employee": {
+          "observed": true,
+          "result": "employee browser reached entry URL; captured JSON responses = 0",
+          "evidence": [
+            "X1",
+            "X2"
+          ]
+        }
+      },
+      "response_shapes": [
+        "text/html shell only"
+      ],
+      "business_codes": [],
+      "permission_expectation": "unconfirmed",
+      "gaps": [
+        "real backend API path not located",
+        "no owner/policy evidence",
+        "native host or frontend build artifact needed to discover business calls"
+      ],
+      "next_step": "obtain API inventory from system owner or capture business calls from the actual client runtime; pages alone cannot close SEC-06/07"
+    },
+    {
+      "host": "chat-excel.ke.com",
+      "name": "CHAT-EXCEL",
+      "baseline_grade": "B",
+      "cohorts": [
+        "sso_none",
+        "weak_b"
+      ],
+      "real_api_located": false,
+      "located_apis": [],
+      "states": {
+        "anonymous": {
+          "observed": true,
+          "result": "workstation vantage: SSLEOFError transport failure; server vantage GET /: HTTP 200 text/html 823 bytes page only",
+          "evidence": [
+            "E2",
+            "E5",
+            "X3"
+          ]
+        },
+        "synthetic_invalid": {
+          "observed": false,
+          "result": "not run: no real API path located",
+          "evidence": []
+        },
+        "employee": {
+          "observed": true,
+          "result": "employee browser reached entry URL; captured JSON responses = 0",
+          "evidence": [
+            "X1",
+            "X2"
+          ]
+        }
+      },
+      "response_shapes": [
+        "text/html small landing page (server vantage)"
+      ],
+      "business_codes": [],
+      "permission_expectation": "unconfirmed",
+      "gaps": [
+        "workstation/server network path difference (rfc1918 CNAME i.matrix-higw.ke.com)",
+        "real business API not located",
+        "no owner/policy evidence"
+      ],
+      "next_step": "use internal vantage frontend capture or owner-provided API spec; do not treat the landing page as an API"
+    },
+    {
+      "host": "speechhub.ke.com",
+      "name": "贝壳语音",
+      "baseline_grade": "B",
+      "cohorts": [
+        "sso_none"
+      ],
+      "real_api_located": false,
+      "located_apis": [],
+      "states": {
+        "anonymous": {
+          "observed": true,
+          "result": "workstation /playground and /docs: SSLEOFError; server vantage GET /playground: HTTP 200 text/html 37621 bytes playground page",
+          "evidence": [
+            "E2",
+            "E5",
+            "X3"
+          ]
+        },
+        "synthetic_invalid": {
+          "observed": false,
+          "result": "not run: no real API path located",
+          "evidence": []
+        },
+        "employee": {
+          "observed": false,
+          "result": "employee browser not attempted in online-coverage ledger; business permission not retested",
+          "evidence": [
+            "X1"
+          ]
+        }
+      },
+      "response_shapes": [
+        "text/html playground page"
+      ],
+      "business_codes": [],
+      "permission_expectation": "unconfirmed",
+      "gaps": [
+        "playground/docs are pages not APIs",
+        "employee browser capture missing",
+        "no owner/policy evidence"
+      ],
+      "next_step": "locate real speech business endpoints via gateway/whitelist evidence or owner interview; schedule employee-vantage capture"
+    },
+    {
+      "host": "mobile.lianjia.com",
+      "name": "LINK-APP",
+      "baseline_grade": "B",
+      "cohorts": [
+        "sso_none",
+        "weak_b",
+        "public_untested_ab"
+      ],
+      "real_api_located": false,
+      "located_apis": [],
+      "states": {
+        "anonymous": {
+          "observed": true,
+          "result": "HTTP 200 text/html 107640 bytes mobile shell (fragment stripped), no JSON",
+          "evidence": [
+            "E2",
+            "E4",
+            "X3"
+          ]
+        },
+        "synthetic_invalid": {
+          "observed": false,
+          "result": "not run: no real API path located",
+          "evidence": []
+        },
+        "employee": {
+          "observed": true,
+          "result": "employee browser reached shell; captured JSON responses = 0",
+          "evidence": [
+            "X1",
+            "X2"
+          ]
+        }
+      },
+      "response_shapes": [
+        "text/html mobile app shell"
+      ],
+      "business_codes": [],
+      "permission_expectation": "unconfirmed",
+      "gaps": [
+        "business APIs live behind native app/H5 runtime",
+        "no owner/policy evidence"
+      ],
+      "next_step": "capture API calls from a managed device/runtime or obtain mobile API registry; shell page is out of scope as business evidence"
+    },
+    {
+      "host": "vprivacy.ke.com",
+      "name": "数据合规",
+      "baseline_grade": "C",
+      "cohorts": [
+        "sso_none",
+        "grade_c"
+      ],
+      "real_api_located": false,
+      "located_apis": [],
+      "states": {
+        "anonymous": {
+          "observed": true,
+          "result": "workstation: SSLEOFError/timeout; server vantage GET /: HTTP 200 text/html 19506 bytes service-hall shell",
+          "evidence": [
+            "E2",
+            "E4",
+            "X3"
+          ]
+        },
+        "synthetic_invalid": {
+          "observed": false,
+          "result": "not run: no real API path located",
+          "evidence": []
+        },
+        "employee": {
+          "observed": true,
+          "result": "employee browser timed out (TimeoutError); captured JSON responses = 0",
+          "evidence": [
+            "X1",
+            "X2"
+          ]
+        }
+      },
+      "response_shapes": [
+        "text/html service-hall shell"
+      ],
+      "business_codes": [],
+      "permission_expectation": "unconfirmed",
+      "gaps": [
+        "restricted path (rfc1918 CNAME i.sec-gateway.ke.com)",
+        "employee capture timed out",
+        "no owner/policy evidence"
+      ],
+      "next_step": "retry employee-vantage capture from a stable internal path and request compliance-system API inventory from owner"
+    },
+    {
+      "host": "trusteeship.link.lianjia.com",
+      "name": "托管业务系统",
+      "baseline_grade": "A",
+      "cohorts": [
+        "sso_none",
+        "priority_permissions",
+        "public_untested_ab"
+      ],
+      "real_api_located": true,
+      "located_apis": [
+        {
+          "method": "GET",
+          "path": "/api/home/getNoticeConfig",
+          "employee_browser_code": 100000,
+          "evidence": [
+            "X2"
+          ],
+          "direct_http_states": {
+            "anonymous": {
+              "observed": true,
+              "evidence": "E6",
+              "record_selector": {
+                "case": "api_home_getNoticeConfig-anonymous"
+              },
+              "http": 200,
+              "content_type": "text/html",
+              "classification": "risk_control_challenge",
+              "business_code": null
+            },
+            "synthetic_invalid": {
+              "observed": true,
+              "evidence": "E6",
+              "record_selector": {
+                "case": "api_home_getNoticeConfig-synthetic-invalid"
+              },
+              "http": 200,
+              "content_type": "text/html",
+              "classification": "risk_control_challenge",
+              "business_code": null
+            },
+            "employee": {
+              "observed": true,
+              "evidence": "E6",
+              "record_selector": {
+                "case": "api_home_getNoticeConfig-employee"
+              },
+              "http": 200,
+              "content_type": "application/json",
+              "classification": "api_json",
+              "business_code": 100000,
+              "shape": "data object with single key error(str); envelope code 100000, inner business semantics unconfirmed"
+            }
+          },
+          "permission_expectation": "unconfirmed"
+        },
+        {
+          "method": "POST",
+          "path": "/api/header/headerData",
+          "employee_browser_code": 100000,
+          "evidence": [
+            "X2"
+          ],
+          "note": "POST excluded from this read-only probe",
+          "direct_http_states": {
+            "anonymous": {
+              "observed": false,
+              "reason": "not tested in direct HTTP controls"
+            },
+            "synthetic_invalid": {
+              "observed": false,
+              "reason": "not tested in direct HTTP controls"
+            },
+            "employee": {
+              "observed": false,
+              "reason": "not tested in direct HTTP controls"
+            }
+          },
+          "permission_expectation": "unconfirmed"
+        },
+        {
+          "method": "GET",
+          "path": "/api/saasSession/getRoleSwitchOptions",
+          "employee_browser_code": 100000,
+          "evidence": [
+            "X2"
+          ],
+          "direct_http_states": {
+            "anonymous": {
+              "observed": true,
+              "evidence": "E4",
+              "record_selector": {
+                "host": "trusteeship.link.lianjia.com",
+                "path": "/api/saasSession/getRoleSwitchOptions"
+              },
+              "http": 200,
+              "classification": "risk_control_challenge",
+              "business_json_observed": false
+            },
+            "synthetic_invalid": {
+              "observed": false,
+              "reason": "not tested in direct HTTP controls"
+            },
+            "employee": {
+              "observed": false,
+              "reason": "not tested in direct HTTP controls"
+            }
+          },
+          "permission_expectation": "unconfirmed"
+        },
+        {
+          "method": "GET",
+          "path": "/api/header/getWorkstationMenu",
+          "employee_browser_code": 100000,
+          "evidence": [
+            "X2"
+          ],
+          "direct_http_states": {
+            "anonymous": {
+              "observed": true,
+              "evidence": "E6",
+              "record_selector": {
+                "case": "api_header_getWorkstationMenu-anonymous"
+              },
+              "http": 200,
+              "content_type": "text/html",
+              "classification": "risk_control_challenge",
+              "business_code": null
+            },
+            "synthetic_invalid": {
+              "observed": true,
+              "evidence": "E6",
+              "record_selector": {
+                "case": "api_header_getWorkstationMenu-synthetic-invalid"
+              },
+              "http": 200,
+              "content_type": "text/html",
+              "classification": "risk_control_challenge",
+              "business_code": null
+            },
+            "employee": {
+              "observed": true,
+              "evidence": "E6",
+              "record_selector": {
+                "case": "api_header_getWorkstationMenu-employee"
+              },
+              "http": 200,
+              "content_type": "application/json",
+              "classification": "api_json",
+              "business_code": 100000,
+              "shape": "data list_len=6; item keys childrenMenus(list), code(str), icon(str), id(int), name(str), url(str)"
+            }
+          },
+          "permission_expectation": "unconfirmed"
+        },
+        {
+          "method": "GET",
+          "path": "/api/permission/checkPermBatchByRole",
+          "employee_browser_code": 100000,
+          "evidence": [
+            "X2"
+          ],
+          "direct_http_states": {
+            "anonymous": {
+              "observed": true,
+              "evidence": "E4",
+              "record_selector": {
+                "host": "trusteeship.link.lianjia.com",
+                "path": "/api/permission/checkPermBatchByRole"
+              },
+              "http": 200,
+              "classification": "risk_control_challenge",
+              "business_json_observed": false
+            },
+            "synthetic_invalid": {
+              "observed": false,
+              "reason": "not tested in direct HTTP controls"
+            },
+            "employee": {
+              "observed": false,
+              "reason": "not tested in direct HTTP controls"
+            }
+          },
+          "permission_expectation": "unconfirmed"
+        },
+        {
+          "method": "GET",
+          "path": "/api/home/getOrg",
+          "employee_browser_code": 100000,
+          "employee_browser_data_nonempty": false,
+          "evidence": [
+            "X2"
+          ],
+          "direct_http_states": {
+            "anonymous": {
+              "observed": true,
+              "evidence": "E4",
+              "record_selector": {
+                "host": "trusteeship.link.lianjia.com",
+                "path": "/api/home/getOrg"
+              },
+              "http": 200,
+              "classification": "risk_control_challenge",
+              "business_json_observed": false
+            },
+            "synthetic_invalid": {
+              "observed": false,
+              "reason": "not tested in direct HTTP controls"
+            },
+            "employee": {
+              "observed": false,
+              "reason": "not tested in direct HTTP controls"
+            }
+          },
+          "permission_expectation": "unconfirmed"
+        },
+        {
+          "method": "GET",
+          "path": "/api/home/getTodoData",
+          "employee_browser_code": 100000,
+          "evidence": [
+            "X2"
+          ],
+          "direct_http_states": {
+            "anonymous": {
+              "observed": true,
+              "evidence": "E4",
+              "record_selector": {
+                "host": "trusteeship.link.lianjia.com",
+                "path": "/api/home/getTodoData"
+              },
+              "http": 200,
+              "classification": "risk_control_challenge",
+              "business_json_observed": false
+            },
+            "synthetic_invalid": {
+              "observed": false,
+              "reason": "not tested in direct HTTP controls"
+            },
+            "employee": {
+              "observed": false,
+              "reason": "not tested in direct HTTP controls"
+            }
+          },
+          "permission_expectation": "unconfirmed"
+        },
+        {
+          "method": "GET",
+          "path": "/api/home/hasDataCenterPermission",
+          "employee_browser_code": 100000,
+          "evidence": [
+            "X2"
+          ],
+          "direct_http_states": {
+            "anonymous": {
+              "observed": true,
+              "evidence": "E4",
+              "record_selector": {
+                "host": "trusteeship.link.lianjia.com",
+                "path": "/api/home/hasDataCenterPermission"
+              },
+              "http": 200,
+              "classification": "risk_control_challenge",
+              "business_json_observed": false
+            },
+            "synthetic_invalid": {
+              "observed": false,
+              "reason": "not tested in direct HTTP controls"
+            },
+            "employee": {
+              "observed": false,
+              "reason": "not tested in direct HTTP controls"
+            }
+          },
+          "permission_expectation": "unconfirmed"
+        },
+        {
+          "method": "GET",
+          "path": "/api/appeal/queryAppealPermissionPoint",
+          "employee_browser_code": 100000,
+          "evidence": [
+            "X2"
+          ],
+          "direct_http_states": {
+            "anonymous": {
+              "observed": true,
+              "evidence": "E4",
+              "record_selector": {
+                "host": "trusteeship.link.lianjia.com",
+                "path": "/api/appeal/queryAppealPermissionPoint"
+              },
+              "http": 200,
+              "classification": "risk_control_challenge",
+              "business_json_observed": false
+            },
+            "synthetic_invalid": {
+              "observed": false,
+              "reason": "not tested in direct HTTP controls"
+            },
+            "employee": {
+              "observed": false,
+              "reason": "not tested in direct HTTP controls"
+            }
+          },
+          "permission_expectation": "unconfirmed"
+        },
+        {
+          "method": "GET",
+          "path": "/api/home/getStatisticsData",
+          "employee_browser_code": 100000,
+          "evidence": [
+            "X2",
+            "X4"
+          ],
+          "direct_http_states": {
+            "anonymous": {
+              "observed": true,
+              "evidence": "E5",
+              "record_selector": {
+                "case": "trusteeship-anonymous"
+              },
+              "http": 200,
+              "classification": "risk_control_challenge",
+              "business_json_observed": false
+            },
+            "synthetic_invalid": {
+              "observed": false,
+              "reason": "not tested in direct HTTP controls"
+            },
+            "employee": {
+              "observed": true,
+              "evidence": "E5",
+              "record_selector": {
+                "case": "trusteeship-employee"
+              },
+              "http": 200,
+              "business_code": 100000,
+              "semantics": "structured statistics envelope; owner-policy expectation unconfirmed"
+            }
+          },
+          "permission_expectation": "unconfirmed"
+        }
+      ],
+      "states": {
+        "anonymous": {
+          "observed": true,
+          "result": "nine no-param GETs on server vantage: HTTP 200 text/html risk-control challenge (~3.4KB each), classification risk_control_challenge marker risk_marker, authz_signal none; no business JSON",
+          "evidence": [
+            "E3",
+            "E4",
+            "E5"
+          ]
+        },
+        "synthetic_invalid": {
+          "observed": true,
+          "result": "two GETs returned risk-control HTML and no business JSON; backend rejection of invalid credentials was not independently demonstrated behind the challenge",
+          "evidence": [
+            "E6"
+          ]
+        },
+        "employee": {
+          "observed": true,
+          "result": "getStatisticsData (prior run) and getWorkstationMenu/getNoticeConfig (new run): HTTP 200 application/json envelope code 100000",
+          "evidence": [
+            "E5",
+            "E6"
+          ]
+        }
+      },
+      "new_run_three_state_pairs": [
+        {
+          "path": "/api/header/getWorkstationMenu",
+          "anonymous": {
+            "http": 200,
+            "content_type": "text/html",
+            "classification": "risk_control_challenge",
+            "business_code": null
+          },
+          "synthetic_invalid": {
+            "http": 200,
+            "content_type": "text/html",
+            "classification": "risk_control_challenge",
+            "business_code": null
+          },
+          "employee": {
+            "http": 200,
+            "content_type": "application/json",
+            "classification": "api_json",
+            "business_code": 100000,
+            "shape": "data list_len=6; item keys childrenMenus(list), code(str), icon(str), id(int), name(str), url(str)"
+          }
+        },
+        {
+          "path": "/api/home/getNoticeConfig",
+          "anonymous": {
+            "http": 200,
+            "content_type": "text/html",
+            "classification": "risk_control_challenge",
+            "business_code": null
+          },
+          "synthetic_invalid": {
+            "http": 200,
+            "content_type": "text/html",
+            "classification": "risk_control_challenge",
+            "business_code": null
+          },
+          "employee": {
+            "http": 200,
+            "content_type": "application/json",
+            "classification": "api_json",
+            "business_code": 100000,
+            "shape": "data object with single key error(str); envelope code 100000, inner business semantics unconfirmed"
+          }
+        }
+      ],
+      "response_shapes": [
+        "risk-control challenge HTML under anonymous/invalid states",
+        "JSON envelope {code,data,msg/traceId,nodeRequestId} under employee state"
+      ],
+      "business_codes": [
+        100000
+      ],
+      "permission_expectation": "unconfirmed",
+      "gaps": [
+        "six GETs lack fresh direct employee controls; getStatisticsData still lacks a synthetic-invalid control; one captured POST has not had its request semantics independently reviewed in this round",
+        "cross-store/cross-tenant isolation not tested (single account; B01)",
+        "envelope code 100000 on getNoticeConfig carries data.error shape; business semantics unconfirmed",
+        "no owner/policy evidence for module and field-level expectations"
+      ],
+      "next_step": "extend three-state pairs to the remaining read-only GETs under a later budget window, and request the role/store authorization matrix from the trusteeship owner",
+      "post_condition_note": "The captured POST is excluded from this GET-only round pending semantics review. A confirmed read-only POST may use the current session; only mutation needs suitable samples and cleanup, while an independently revocable session is required for logout/revocation testing."
+    }
+  ],
+  "totals": {
+    "hosts": 6,
+    "hosts_with_located_real_api": 1,
+    "hosts_without_located_real_api": 5,
+    "located_api_calls_total": 10,
+    "new_logical_cases": 6,
+    "new_http_attempts": 6,
+    "negative_branch_observations_new": 4,
+    "permission_expectations_confirmed_by_policy": 0,
+    "employee_json_observations_new": 2,
+    "employee_menu_read_observations_new": 1,
+    "employee_inner_business_semantics_unconfirmed_new": 1,
+    "get_apis_without_complete_direct_three_state_controls": 7
+  },
+  "prohibitions_honored": [
+    "no logout or revocation of shared CRM archive session",
+    "no messages, uploads, registration, creation, business writes, bulk RPC or password operations",
+    "no object-ID enumeration or guessing",
+    "no desktop browser or other executor",
+    "strict TLS; no credential-bearing downgrade or untrusted retry",
+    "no credentials, business bodies, employee IDs, PII or environment files in evidence"
+  ],
+  "tooling_acceptance": {
+    "probe_guard_at_collection": "post-request accounting; actual measured run used 6 cases / 6 HTTP attempts and stayed within 12 / 24",
+    "accepted_guard": "pre-transport reservation, abort evidence retained, budget exceptions are not swallowed as credential errors",
+    "offline_regression": "evidence/run-root-six-none-acceptance-20261130/budget-regression.json",
+    "offline_cases": 3,
+    "network_requests_during_offline_acceptance": 0,
+    "live_evidence_preserved": true
+  },
+  "execution": {
+    "zcode_job_id": "7a188c7a-100c-4789-bc6b-cb95fb664d14",
+    "zcode_status": "completed",
+    "primary_assistant_acceptance": "three offline budget cases passed on workstation; report conclusions and per-API selectors corrected"
+  }
+}

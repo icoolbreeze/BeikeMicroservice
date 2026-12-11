@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "scanned_files": [
+    "evidence/w0_summary.json",
+    "evidence/w1_exposure_sweep_2026-11-29.json",
+    "evidence/w2_w3_w4_backend_anon_2026-11-29.json",
+    "evidence/w2b_cors_confirm.json",
+    "evidence/w5_w6_intranet_anon_2026-11-29.json",
+    "README.md"
+  ],
+  "scanned_file_count": 6,
+  "findings": []
+}

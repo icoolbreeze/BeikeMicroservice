@@ -1,0 +1,7269 @@
+{
+ "probe": "bypass_exposure_sweep_w1",
+ "generated_at_utc": "2026-11-30T03:51:05+00:00",
+ "vantage": "workstation_egress_anonymous_no_cookies",
+ "target_count": 173,
+ "records": [
+  {
+   "host": "8.lianjia.com",
+   "name": "积分提佣",
+   "grade": "D",
+   "entry_url": "http://8.lianjia.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "denied_403",
+   "dataset_network": "restricted_or_unavailable",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "RemoteDisconnected",
+    "error_generic": "Remote end closed connection without response"
+   },
+   "checked_at_utc": "2026-11-30T03:46:27+00:00"
+  },
+  {
+   "host": "admin-huaqiao.ke.com",
+   "name": "花桥学堂",
+   "grade": "B",
+   "entry_url": "https://admin-huaqiao.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:46:27+00:00"
+  },
+  {
+   "host": "admin-study.ke.com",
+   "name": "贝好学管理端",
+   "grade": "D",
+   "entry_url": "https://admin-study.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "denied_403",
+   "dataset_network": "restricted_or_unavailable",
+   "direct_tested": false,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-prod20.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "admin-study.ke.com",
+      "path": "/"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "admin-study.ke.com",
+    "final_path": "/",
+    "body_bytes": 1127,
+    "title": "登录",
+    "login_page": true,
+    "login_gate": "login_title",
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html;charset=UTF-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:46:23+00:00"
+  },
+  {
+   "host": "admin-sunshine.ke.com",
+   "name": "阳光贝壳",
+   "grade": "F",
+   "entry_url": "https://admin-sunshine.ke.com/web/#/login",
+   "source": "deep_profiled",
+   "dataset_verdict": "login_required",
+   "dataset_network": "restricted_or_unavailable",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:46:29+00:00"
+  },
+  {
+   "host": "admin.uc.lianjia.com",
+   "name": "UC 权限",
+   "grade": "screen_out",
+   "entry_url": "http://admin.uc.lianjia.com/",
+   "source": "screened_out",
+   "dataset_verdict": "denied_403",
+   "dataset_network": null,
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "RemoteDisconnected",
+    "error_generic": "Remote end closed connection without response"
+   },
+   "checked_at_utc": "2026-11-30T03:46:34+00:00"
+  },
+  {
+   "host": "ai-sec.ke.com",
+   "name": "贝壳安全AI助手",
+   "grade": "E",
+   "entry_url": "https://ai-sec.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "denied_403",
+   "dataset_network": "dual_network_hip_blocked",
+   "direct_tested": true,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-prod20.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "ai-sec.ke.com",
+      "path": "/"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "ai-sec.ke.com",
+    "final_path": "/",
+    "body_bytes": 1127,
+    "title": "登录",
+    "login_page": true,
+    "login_gate": "login_title",
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html;charset=UTF-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:46:29+00:00"
+  },
+  {
+   "host": "aiglasses.ke.com",
+   "name": "智眸AI眼镜",
+   "grade": "B",
+   "entry_url": "https://aiglasses.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "public_direct_ab",
+   "direct_tested": true,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-mars6-outer-standard.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "aiglasses.ke.com",
+      "path": "/"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "aiglasses.ke.com",
+    "final_path": "/",
+    "body_bytes": 3238,
+    "title": "智眸 - 镜在眼前，智慧搭伴",
+    "login_page": false,
+    "login_gate": null,
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html; charset=UTF-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:46:31+00:00"
+  },
+  {
+   "host": "apollo.portal.life.ke.com",
+   "name": "Apollo 配置中心",
+   "grade": "A",
+   "entry_url": "http://apollo.portal.life.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_verified",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "RemoteDisconnected",
+    "error_generic": "Remote end closed connection without response"
+   },
+   "checked_at_utc": "2026-11-30T03:46:36+00:00"
+  },
+  {
+   "host": "app-fly.ke.com",
+   "name": "员工文化应用（员工关系/新文化内核/品牌资源）",
+   "grade": "E",
+   "entry_url": "https://app-fly.ke.com/employee-relations-hub",
+   "source": "deep_profiled",
+   "dataset_verdict": "denied_403",
+   "dataset_network": "direct_failed_intranet_hip_blocked",
+   "direct_tested": true,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:46:38+00:00"
+  },
+  {
+   "host": "app-moma.ke.com",
+   "name": "Moma 轻应用（page_only_unverified）",
+   "grade": "C",
+   "entry_url": "https://app-moma.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "restricted_or_unavailable",
+   "direct_tested": true,
+   "doh": {
+    "class": "public",
+    "cname": [],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "app-moma.ke.com",
+      "path": "/"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "app-moma.ke.com",
+    "final_path": "/",
+    "body_bytes": 20058,
+    "title": "MOMA",
+    "login_page": false,
+    "login_gate": null,
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html; charset=utf-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:46:36+00:00"
+  },
+  {
+   "host": "b.ke.com",
+   "name": "币平台",
+   "grade": "A",
+   "entry_url": "https://b.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_verified",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-mars6-outer-standard.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "b.ke.com",
+      "path": "/"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "b.ke.com",
+    "final_path": "/",
+    "body_bytes": 1127,
+    "title": "登录",
+    "login_page": true,
+    "login_gate": "login_title",
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html;charset=UTF-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:46:37+00:00"
+  },
+  {
+   "host": "be-admin.ke.com",
+   "name": "新经纪榜样",
+   "grade": "D",
+   "entry_url": "https://be-admin.ke.com/pc/example/activitylist",
+   "source": "deep_profiled",
+   "dataset_verdict": "denied_403",
+   "dataset_network": "restricted_or_unavailable",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:46:42+00:00"
+  },
+  {
+   "host": "bella.ke.com",
+   "name": "Bella（招聘与面试 AI 助手）",
+   "grade": "E",
+   "entry_url": "https://bella.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "denied_403",
+   "dataset_network": "dual_network_hip_blocked",
+   "direct_tested": true,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-prod20.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "bella.ke.com",
+      "path": "/"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "bella.ke.com",
+    "final_path": "/",
+    "body_bytes": 6876,
+    "title": "bella应用中心",
+    "login_page": false,
+    "login_gate": null,
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html; charset=utf-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:46:39+00:00"
+  },
+  {
+   "host": "bfa.ke.com",
+   "name": "财务+",
+   "grade": "B",
+   "entry_url": "https://bfa.ke.com/home",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:46:44+00:00"
+  },
+  {
+   "host": "biz-data.ke.com",
+   "name": "业务事件平台",
+   "grade": "B",
+   "entry_url": "https://biz-data.ke.com/event",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:46:46+00:00"
+  },
+  {
+   "host": "bpm-m.ke.com",
+   "name": "离职申请",
+   "grade": "C",
+   "entry_url": "https://bpm-m.ke.com/portal/r/w?cmd=com.actionsoft.apps.workbench_mobile_process_start&groupId=obj_395fd2a3ea4d4f8f840a30c67f1e33b5&processDefId=obj_b37027b10dc54826aafeb952727664f3",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "restricted_or_unavailable",
+   "direct_tested": false,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-mars6-outer-standard.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:46:49+00:00"
+  },
+  {
+   "host": "bpm.ke.com",
+   "name": "HR 权限申请/礼品申报",
+   "grade": "C",
+   "entry_url": "https://bpm.ke.com/portal/r/w?cmd=com.actionsoft.apps.workbench_mobile_process_start&groupId=obj_1ca3700b12884bbcadd04da70bb8d0b2&processDefId=obj_ddc46144c54d4d66ad3e6a7ae65a057f",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "restricted_or_unavailable",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:46:50+00:00"
+  },
+  {
+   "host": "brand.ke.com",
+   "name": "金贝展位推广平台",
+   "grade": "A",
+   "entry_url": "https://brand.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_verified",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-mars6-outer-standard.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "brand.ke.com",
+      "path": "/"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "brand.ke.com",
+    "final_path": "/",
+    "body_bytes": 1234,
+    "title": "登录",
+    "login_page": true,
+    "login_gate": "login_title",
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html;charset=UTF-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:46:49+00:00"
+  },
+  {
+   "host": "budget-control.ke.com",
+   "name": "预算",
+   "grade": "A",
+   "entry_url": "http://budget-control.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_verified",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "RemoteDisconnected",
+    "error_generic": "Remote end closed connection without response"
+   },
+   "checked_at_utc": "2026-11-30T03:46:55+00:00"
+  },
+  {
+   "host": "caigou.ke.com",
+   "name": "采购系统",
+   "grade": "D",
+   "entry_url": "http://caigou.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "denied_403",
+   "dataset_network": "restricted_or_unavailable",
+   "direct_tested": false,
+   "doh": {
+    "class": "public",
+    "cname": [],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "caigou.ke.com",
+      "path": "/"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "caigou.ke.com",
+    "final_path": "/",
+    "body_bytes": 901,
+    "title": "",
+    "login_page": false,
+    "login_gate": null,
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html;charset=UTF-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": "*",
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "POTATO",
+      "secure": false,
+      "httponly": true,
+      "samesite": "unspecified",
+      "domain": "(host-only)"
+     },
+     {
+      "name": "loginWay",
+      "secure": false,
+      "httponly": true,
+      "samesite": "unspecified",
+      "domain": "(host-only)"
+     },
+     {
+      "name": "language",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": "(host-only)"
+     },
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:46:52+00:00"
+  },
+  {
+   "host": "case-legal.ke.com",
+   "name": "诉讼管理",
+   "grade": "E",
+   "entry_url": "http://case-legal.ke.com/index",
+   "source": "deep_profiled",
+   "dataset_verdict": "denied_403",
+   "dataset_network": "intranet_hip_blocked_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-prod20.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "case-legal.ke.com",
+      "path": "/index"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "case-legal.ke.com",
+    "final_path": "/index",
+    "body_bytes": 9956,
+    "title": "贝壳诉讼管理",
+    "login_page": false,
+    "login_gate": null,
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html;charset=UTF-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": true,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:46:53+00:00"
+  },
+  {
+   "host": "cb.ke.com",
+   "name": "基薪管理",
+   "grade": "D",
+   "entry_url": "https://cb.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "denied_403",
+   "dataset_network": "restricted_or_unavailable",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:46:59+00:00"
+  },
+  {
+   "host": "chat-excel.ke.com",
+   "name": "CHAT-EXCEL",
+   "grade": "B",
+   "entry_url": "https://chat-excel.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "dual_network_direct_failed_intranet_ab",
+   "direct_tested": true,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:47:00+00:00"
+  },
+  {
+   "host": "chatbi.ke.com",
+   "name": "Chat BI",
+   "grade": "B",
+   "entry_url": "https://chatbi.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "public_direct_ab",
+   "direct_tested": true,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-mars6-outer-standard.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "chatbi.ke.com",
+      "path": "/"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "chatbi.ke.com",
+    "final_path": "/",
+    "body_bytes": 398,
+    "title": "Chat BI",
+    "login_page": false,
+    "login_gate": null,
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html; charset=utf-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "csrfSecret",
+      "secure": true,
+      "httponly": true,
+      "samesite": "unspecified",
+      "domain": "(host-only)"
+     },
+     {
+      "name": "bigdata_bicopilot_token",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": "chatbi.ke.com"
+     },
+     {
+      "name": "bigdata_bicopilot_token",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".lianjia.com"
+     },
+     {
+      "name": "bigdata_bicopilot_token",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:46:57+00:00"
+  },
+  {
+   "host": "chip.ke.com",
+   "name": "电子合同下载校验",
+   "grade": "E",
+   "entry_url": "https://chip.ke.com/hr/verify?type=contract&d=%7B%22tip%22%3A%22%E8%AF%B7%E6%82%A8%E5%A6%A5%E5%96%84%E4%BF%9D%E7%AE%A1%E7%94%B5%E5%AD%90%E5%90%88%E5%90%8C%EF%BC%8C%E5%A6%82%E6%9C%89%E7%96%91%E9%97%AE%E5%8F%AF%E8%81%94%E7%B3%BBHR%E5%92%A8%E8%AF%A2%22%2C%22title%22%3A%22%E7%94%B5%E5%AD%90%E5%90%88%E5%90%8C%22%2C%22originUrl%22%3A%22https%3A%2F%2Ffamily.ke.com%2FmyInfo%2Fprofile%23contractInfo%22%7D",
+   "source": "deep_profiled",
+   "dataset_verdict": "denied_403",
+   "dataset_network": "intranet_hip_blocked_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-prod20.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "chip.ke.com",
+      "path": "/hr/verify"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "chip.ke.com",
+    "final_path": "/hr/verify",
+    "body_bytes": 1548,
+    "title": "人事",
+    "login_page": false,
+    "login_gate": null,
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html; charset=utf-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "chip_token",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": "chip.ke.com"
+     },
+     {
+      "name": "chip_token",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".lianjia.com"
+     },
+     {
+      "name": "chip_token",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:46:59+00:00"
+  },
+  {
+   "host": "cloud.intra.ke.com",
+   "name": "贝壳云、产品树",
+   "grade": "A",
+   "entry_url": "https://cloud.intra.ke.com/home",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_verified",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:47:05+00:00"
+  },
+  {
+   "host": "clue.a.ke.com",
+   "name": "客户公海 / 我的潜在客户",
+   "grade": "A",
+   "entry_url": "https://clue.a.ke.com/page/thread",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_verified",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:47:06+00:00"
+  },
+  {
+   "host": "cms-tv.ke.com",
+   "name": "大屏二手房源/新房视频轮播",
+   "grade": "B",
+   "entry_url": "https://cms-tv.ke.com/carousel/new",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-mars6-outer-standard.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "cms-tv.ke.com",
+      "path": "/carousel/new"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "cms-tv.ke.com",
+    "final_path": "/carousel/new",
+    "body_bytes": 4649,
+    "title": "门店培训大屏-内容管理系统",
+    "login_page": false,
+    "login_gate": null,
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html; charset=utf-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "csrfSecret",
+      "secure": true,
+      "httponly": true,
+      "samesite": "unspecified",
+      "domain": "(host-only)"
+     },
+     {
+      "name": "cms-tv_ke_com",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": "cms-tv.ke.com"
+     },
+     {
+      "name": "cms-tv_ke_com",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".lianjia.com"
+     },
+     {
+      "name": "cms-tv_ke_com",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:47:03+00:00"
+  },
+  {
+   "host": "cms.newhouse-bd.ke.com",
+   "name": "客发工作台",
+   "grade": "B",
+   "entry_url": "http://cms.newhouse-bd.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-mars6-outer-standard.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "cms.newhouse-bd.ke.com",
+      "path": "/"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "cms.newhouse-bd.ke.com",
+    "final_path": "/",
+    "body_bytes": 9517,
+    "title": "客发CRM项目",
+    "login_page": false,
+    "login_gate": null,
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html; charset=utf-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "CMS_NEWHOUSE_BD_TOKEN",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": "cms.newhouse-bd.ke.com"
+     },
+     {
+      "name": "CMS_NEWHOUSE_BD_TOKEN",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".lianjia.com"
+     },
+     {
+      "name": "CMS_NEWHOUSE_BD_TOKEN",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:47:04+00:00"
+  },
+  {
+   "host": "codelink.ke.com",
+   "name": "CodeLink",
+   "grade": "G",
+   "entry_url": "https://codelink.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "error",
+   "dataset_network": "restricted_or_unavailable",
+   "direct_tested": true,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:47:11+00:00"
+  },
+  {
+   "host": "codin.ke.com",
+   "name": "CHO 驾驶舱",
+   "grade": "A",
+   "entry_url": "https://codin.ke.com/portal/3956/49460",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_verified",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:47:12+00:00"
+  },
+  {
+   "host": "company-legal.ke.com",
+   "name": "股权管理",
+   "grade": "E",
+   "entry_url": "https://company-legal.ke.com/companyManage",
+   "source": "deep_profiled",
+   "dataset_verdict": "denied_403",
+   "dataset_network": "intranet_hip_blocked_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-prod20.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "company-legal.ke.com",
+      "path": "/companyManage"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "company-legal.ke.com",
+    "final_path": "/companyManage",
+    "body_bytes": 1127,
+    "title": "登录",
+    "login_page": true,
+    "login_gate": "login_title",
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html;charset=UTF-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:47:08+00:00"
+  },
+  {
+   "host": "compass.ke.com",
+   "name": "埋点平台 / 罗盘",
+   "grade": "B",
+   "entry_url": "http://compass.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "RemoteDisconnected",
+    "error_generic": "Remote end closed connection without response"
+   },
+   "checked_at_utc": "2026-11-30T03:47:15+00:00"
+  },
+  {
+   "host": "content.lianjia.com",
+   "name": "便民服务",
+   "grade": "A",
+   "entry_url": "https://content.lianjia.com/service/order/print",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_verified",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:47:18+00:00"
+  },
+  {
+   "host": "contract.ke.com",
+   "name": "合同管理",
+   "grade": "B",
+   "entry_url": "https://contract.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:47:19+00:00"
+  },
+  {
+   "host": "data.ke.com",
+   "name": "新房业务、每日关注",
+   "grade": "B",
+   "entry_url": "https://data.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-mars6-outer-standard.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "data.ke.com",
+      "path": "/"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "data.ke.com",
+    "final_path": "/",
+    "body_bytes": 4644,
+    "title": "看板",
+    "login_page": false,
+    "login_gate": null,
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html; charset=utf-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "board_data_unify",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": "data.ke.com"
+     },
+     {
+      "name": "board_data_unify",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".lianjia.com"
+     },
+     {
+      "name": "board_data_unify",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:47:17+00:00"
+  },
+  {
+   "host": "dawei.ke.com",
+   "name": "知产管理 / 专利系统",
+   "grade": "screen_out",
+   "entry_url": "https://dawei.ke.com/",
+   "source": "screened_out",
+   "dataset_verdict": "login_required",
+   "dataset_network": null,
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:47:24+00:00"
+  },
+  {
+   "host": "deal.fang.lianjia.com",
+   "name": "新房成交管理系统",
+   "grade": "A",
+   "entry_url": "https://deal.fang.lianjia.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_verified",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-mars6-outer-standard.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "deal.fang.lianjia.com",
+      "path": "/"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "deal.fang.lianjia.com",
+    "final_path": "/",
+    "body_bytes": 1127,
+    "title": "登录",
+    "login_page": true,
+    "login_gate": "login_title",
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html;charset=UTF-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:47:20+00:00"
+  },
+  {
+   "host": "design.ke.com",
+   "name": "KeDesign",
+   "grade": "screen_out",
+   "entry_url": "http://design.ke.com/page/home",
+   "source": "screened_out",
+   "dataset_verdict": "unreachable_or_error",
+   "dataset_network": null,
+   "direct_tested": false,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-mars6-outer-standard.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 404,
+      "host": "design.ke.com",
+      "path": "/page/home"
+     }
+    ],
+    "final_status": 404,
+    "final_host": "design.ke.com",
+    "final_path": "/page/home",
+    "body_bytes": 36,
+    "title": "",
+    "login_page": false,
+    "login_gate": null,
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/plain; charset=utf-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": []
+   },
+   "checked_at_utc": "2026-11-30T03:47:21+00:00"
+  },
+  {
+   "host": "e-contract.ke.com",
+   "name": "上海合同系统",
+   "grade": "E",
+   "entry_url": "https://e-contract.ke.com/contract/list?pageNo=1",
+   "source": "deep_profiled",
+   "dataset_verdict": "denied_403",
+   "dataset_network": "intranet_hip_blocked_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-prod20.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "e-contract.ke.com",
+      "path": "/contract/list"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "e-contract.ke.com",
+    "final_path": "/contract/list",
+    "body_bytes": 1127,
+    "title": "登录",
+    "login_page": true,
+    "login_gate": "login_title",
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html;charset=UTF-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:47:23+00:00"
+  },
+  {
+   "host": "easy.intra.lianjia.com",
+   "name": "链家网 EASY",
+   "grade": "B",
+   "entry_url": "http://easy.intra.lianjia.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "RemoteDisconnected",
+    "error_generic": "Remote end closed connection without response"
+   },
+   "checked_at_utc": "2026-11-30T03:47:28+00:00"
+  },
+  {
+   "host": "esghub.ke.com",
+   "name": "碳管理",
+   "grade": "C",
+   "entry_url": "https://esghub.ke.com/hub/beke/request",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "restricted_or_unavailable",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:47:29+00:00"
+  },
+  {
+   "host": "family.ke.com",
+   "name": "员工门户",
+   "grade": "A",
+   "entry_url": "https://family.ke.com/home/portal",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_verified",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:47:31+00:00"
+  },
+  {
+   "host": "fast.ke.com",
+   "name": "天眼系统",
+   "grade": "B",
+   "entry_url": "http://fast.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "RemoteDisconnected",
+    "error_generic": "Remote end closed connection without response"
+   },
+   "checked_at_utc": "2026-11-30T03:47:35+00:00"
+  },
+  {
+   "host": "finops.ke.com",
+   "name": "贝壳费控平台",
+   "grade": "C",
+   "entry_url": "https://finops.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "restricted_or_unavailable",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:47:36+00:00"
+  },
+  {
+   "host": "flint.lianjia.com",
+   "name": "火石作业物料",
+   "grade": "B",
+   "entry_url": "https://flint.lianjia.com/?from=link_home",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:47:38+00:00"
+  },
+  {
+   "host": "fssc.lianjia.com",
+   "name": "老费控",
+   "grade": "F",
+   "entry_url": "http://fssc.lianjia.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "login_required",
+   "dataset_network": "restricted_or_unavailable",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "RemoteDisconnected",
+    "error_generic": "Remote end closed connection without response"
+   },
+   "checked_at_utc": "2026-11-30T03:47:41+00:00"
+  },
+  {
+   "host": "ganbu.ke.com",
+   "name": "干部画像",
+   "grade": "E",
+   "entry_url": "https://ganbu.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "denied_403",
+   "dataset_network": "intranet_hip_blocked_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-prod20.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "ganbu.ke.com",
+      "path": "/"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "ganbu.ke.com",
+    "final_path": "/",
+    "body_bytes": 1127,
+    "title": "登录",
+    "login_page": true,
+    "login_gate": "login_title",
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html;charset=UTF-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:47:38+00:00"
+  },
+  {
+   "host": "gongwei.ke.com",
+   "name": "工位系统",
+   "grade": "screen_out",
+   "entry_url": "https://gongwei.ke.com/#/no-access",
+   "source": "screened_out",
+   "dataset_verdict": "unreachable_or_error",
+   "dataset_network": null,
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "web-a.ztna.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:47:44+00:00"
+  },
+  {
+   "host": "gongyi.ke.com",
+   "name": "贝壳公益",
+   "grade": "E",
+   "entry_url": "https://gongyi.ke.com/web/pc/dataKanban",
+   "source": "deep_profiled",
+   "dataset_verdict": "denied_403",
+   "dataset_network": "intranet_hip_blocked_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-prod20.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "gongyi.ke.com",
+      "path": "/web/pc/dataKanban"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "gongyi.ke.com",
+    "final_path": "/web/pc/dataKanban",
+    "body_bytes": 17699,
+    "title": "贝壳公益",
+    "login_page": false,
+    "login_gate": null,
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html; charset=utf-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": "SAMEORIGIN",
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:47:40+00:00"
+  },
+  {
+   "host": "gte.lianjia.com",
+   "name": "北京交易系统",
+   "grade": "B",
+   "entry_url": "https://gte.lianjia.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:47:47+00:00"
+  },
+  {
+   "host": "haoma.lianjia.com",
+   "name": "免打扰电话查询",
+   "grade": "B",
+   "entry_url": "https://haoma.lianjia.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-mars6-outer-standard.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "haoma.lianjia.com",
+      "path": "/"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "haoma.lianjia.com",
+    "final_path": "/",
+    "body_bytes": 2030,
+    "title": "号码通",
+    "login_page": false,
+    "login_gate": null,
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html; charset=utf-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "helper_lianjia_com",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": "haoma.lianjia.com"
+     },
+     {
+      "name": "helper_lianjia_com",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".lianjia.com"
+     },
+     {
+      "name": "helper_lianjia_com",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".lianjia.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".lianjia.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:47:44+00:00"
+  },
+  {
+   "host": "hecapp.homelink.com.cn",
+   "name": "AFA 爱发",
+   "grade": "screen_out",
+   "entry_url": "http://hecapp.homelink.com.cn/",
+   "source": "screened_out",
+   "dataset_verdict": "login_required",
+   "dataset_network": null,
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "RemoteDisconnected",
+    "error_generic": "Remote end closed connection without response"
+   },
+   "checked_at_utc": "2026-11-30T03:47:51+00:00"
+  },
+  {
+   "host": "heimingdan.lianjia.com",
+   "name": "黑名单",
+   "grade": "A",
+   "entry_url": "http://heimingdan.lianjia.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_verified",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "RemoteDisconnected",
+    "error_generic": "Remote end closed connection without response"
+   },
+   "checked_at_utc": "2026-11-30T03:47:51+00:00"
+  },
+  {
+   "host": "helper.ke.com",
+   "name": "客服中心 / 业绩争议",
+   "grade": "A",
+   "entry_url": "https://helper.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_verified",
+   "dataset_network": "public_direct_ab",
+   "direct_tested": true,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-mars6-outer-standard.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "helper.ke.com",
+      "path": "/"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "helper.ke.com",
+    "final_path": "/",
+    "body_bytes": 7390,
+    "title": "我的客服",
+    "login_page": false,
+    "login_gate": null,
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html; charset=utf-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": "*",
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:47:48+00:00"
+  },
+  {
+   "host": "hetong.link.lianjia.com",
+   "name": "签约合同系统",
+   "grade": "A",
+   "entry_url": "https://hetong.link.lianjia.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_verified",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:47:55+00:00"
+  },
+  {
+   "host": "homeworld-front.ke.com",
+   "name": "日常用品申请/公司菜单",
+   "grade": "E",
+   "entry_url": "https://homeworld-front.ke.com/showmenu",
+   "source": "deep_profiled",
+   "dataset_verdict": "denied_403",
+   "dataset_network": "intranet_hip_blocked_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-prod20.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "homeworld-front.ke.com",
+      "path": "/showmenu"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "homeworld-front.ke.com",
+    "final_path": "/showmenu",
+    "body_bytes": 2858,
+    "title": "行政服务",
+    "login_page": false,
+    "login_gate": null,
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html; charset=utf-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "csrfSecret",
+      "secure": true,
+      "httponly": true,
+      "samesite": "unspecified",
+      "domain": "(host-only)"
+     },
+     {
+      "name": "homeworld_front_ke_token",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": "homeworld-front.ke.com"
+     },
+     {
+      "name": "homeworld_front_ke_token",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".lianjia.com"
+     },
+     {
+      "name": "homeworld_front_ke_token",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:47:53+00:00"
+  },
+  {
+   "host": "homeworld.ke.com",
+   "name": "行政服务",
+   "grade": "B",
+   "entry_url": "https://homeworld.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:47:57+00:00"
+  },
+  {
+   "host": "house.link.lianjia.com",
+   "name": "房源系统",
+   "grade": "A",
+   "entry_url": "https://house.link.lianjia.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_verified",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:47:59+00:00"
+  },
+  {
+   "host": "hr.ke.com",
+   "name": "HR 门户（KeHR）",
+   "grade": "B",
+   "entry_url": "https://hr.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:48:02+00:00"
+  },
+  {
+   "host": "hrlearn.ke.com",
+   "name": "HR价值流",
+   "grade": "D",
+   "entry_url": "http://hrlearn.ke.com/home",
+   "source": "deep_profiled",
+   "dataset_verdict": "denied_403",
+   "dataset_network": "restricted_or_unavailable",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "RemoteDisconnected",
+    "error_generic": "Remote end closed connection without response"
+   },
+   "checked_at_utc": "2026-11-30T03:48:04+00:00"
+  },
+  {
+   "host": "hx.ke.com",
+   "name": "红星运营平台",
+   "grade": "C",
+   "entry_url": "http://hx.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "restricted_or_unavailable",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "RemoteDisconnected",
+    "error_generic": "Remote end closed connection without response"
+   },
+   "checked_at_utc": "2026-11-30T03:48:06+00:00"
+  },
+  {
+   "host": "inrecruit.ke.com",
+   "name": "内部活水",
+   "grade": "E",
+   "entry_url": "https://inrecruit.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "denied_403",
+   "dataset_network": "intranet_hip_blocked_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-prod20.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "inrecruit.ke.com",
+      "path": "/"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "inrecruit.ke.com",
+    "final_path": "/",
+    "body_bytes": 2696,
+    "title": "活水计划",
+    "login_page": false,
+    "login_gate": null,
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html; charset=utf-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "csrfSecret",
+      "secure": true,
+      "httponly": true,
+      "samesite": "unspecified",
+      "domain": "(host-only)"
+     },
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:48:04+00:00"
+  },
+  {
+   "host": "intcms.jiaoyi.lianjia.com",
+   "name": "交易配置平台",
+   "grade": "B",
+   "entry_url": "http://intcms.jiaoyi.lianjia.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "RemoteDisconnected",
+    "error_generic": "Remote end closed connection without response"
+   },
+   "checked_at_utc": "2026-11-30T03:48:11+00:00"
+  },
+  {
+   "host": "ireport.lianjia.com",
+   "name": "数据收集平台",
+   "grade": "screen_out",
+   "entry_url": "http://ireport.lianjia.com/",
+   "source": "screened_out",
+   "dataset_verdict": "denied_403",
+   "dataset_network": null,
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "RemoteDisconnected",
+    "error_generic": "Remote end closed connection without response"
+   },
+   "checked_at_utc": "2026-11-30T03:48:11+00:00"
+  },
+  {
+   "host": "is-prod.ke.com",
+   "name": "闹海 / 小伯乐",
+   "grade": "B",
+   "entry_url": "https://is-prod.ke.com/pages/chat",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "public_direct_ab",
+   "direct_tested": true,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-mars6-outer-standard.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "is-prod.ke.com",
+      "path": "/pages/chat"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "is-prod.ke.com",
+    "final_path": "/pages/chat",
+    "body_bytes": 1127,
+    "title": "登录",
+    "login_page": true,
+    "login_gate": "login_title",
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html;charset=UTF-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:48:08+00:00"
+  },
+  {
+   "host": "ishop.lianjia.com",
+   "name": "智慧门店",
+   "grade": "B",
+   "entry_url": "https://ishop.lianjia.com/admin/area",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-mars6-outer-standard.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "ishop.lianjia.com",
+      "path": "/admin/area"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "ishop.lianjia.com",
+    "final_path": "/admin/area",
+    "body_bytes": 1127,
+    "title": "登录",
+    "login_page": true,
+    "login_gate": "login_title",
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html;charset=UTF-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:48:10+00:00"
+  },
+  {
+   "host": "its.ke.com",
+   "name": "IT 服务、视频会议",
+   "grade": "B",
+   "entry_url": "https://its.ke.com/article/articledetail?cid=9&aid=80",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:48:17+00:00"
+  },
+  {
+   "host": "its.lianjia.com",
+   "name": "软件下载",
+   "grade": "B",
+   "entry_url": "https://its.lianjia.com/software/windows",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:48:17+00:00"
+  },
+  {
+   "host": "jianli.ke.com",
+   "name": "聘多多系统",
+   "grade": "E",
+   "entry_url": "https://jianli.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "denied_403",
+   "dataset_network": "dual_network_hip_blocked",
+   "direct_tested": true,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-prod20.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "jianli.ke.com",
+      "path": "/"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "jianli.ke.com",
+    "final_path": "/",
+    "body_bytes": 1127,
+    "title": "登录",
+    "login_page": true,
+    "login_gate": "login_title",
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html;charset=UTF-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:48:13+00:00"
+  },
+  {
+   "host": "jingyingshe-admin.ke.com",
+   "name": "精英社",
+   "grade": "D",
+   "entry_url": "https://jingyingshe-admin.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "denied_403",
+   "dataset_network": "restricted_or_unavailable",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:48:20+00:00"
+  },
+  {
+   "host": "jixiao.ke.com",
+   "name": "绩效与试用期系统",
+   "grade": "B",
+   "entry_url": "https://jixiao.ke.com/p/home",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "dual_network_direct_failed_intranet_ab",
+   "direct_tested": true,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:48:23+00:00"
+  },
+  {
+   "host": "kaoqin.hr.ke.com",
+   "name": "查看假期余额 / 查看出勤记录",
+   "grade": "B",
+   "entry_url": "http://kaoqin.hr.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "RemoteDisconnected",
+    "error_generic": "Remote end closed connection without response"
+   },
+   "checked_at_utc": "2026-11-30T03:48:23+00:00"
+  },
+  {
+   "host": "ke-map.ke.com",
+   "name": "壳慧图",
+   "grade": "B",
+   "entry_url": "https://ke-map.ke.com/admin/home",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:48:26+00:00"
+  },
+  {
+   "host": "ke.deyoulife.com",
+   "name": "德佑客源系统",
+   "grade": "A",
+   "entry_url": "https://ke.deyoulife.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_verified",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:48:30+00:00"
+  },
+  {
+   "host": "ke.link.lianjia.com",
+   "name": "客源系统",
+   "grade": "A",
+   "entry_url": "https://ke.link.lianjia.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_verified",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:48:30+00:00"
+  },
+  {
+   "host": "kehome-cms.ke.com",
+   "name": "贝壳之家",
+   "grade": "D",
+   "entry_url": "https://kehome-cms.ke.com/columnManagement/columnList",
+   "source": "deep_profiled",
+   "dataset_verdict": "denied_403",
+   "dataset_network": "restricted_or_unavailable",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:48:33+00:00"
+  },
+  {
+   "host": "kemcc.ke.com",
+   "name": "通知中心（kemcc）",
+   "grade": "B",
+   "entry_url": "https://kemcc.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:48:36+00:00"
+  },
+  {
+   "host": "kepler.ke.com",
+   "name": "税务平台",
+   "grade": "B",
+   "entry_url": "https://kepler.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:48:37+00:00"
+  },
+  {
+   "host": "ketalk.ke.com",
+   "name": "贝壳圈",
+   "grade": "screen_out",
+   "entry_url": "https://ketalk.ke.com/",
+   "source": "screened_out",
+   "dataset_verdict": "denied_403",
+   "dataset_network": null,
+   "direct_tested": false,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-mars6-outer-standard.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "ketalk.ke.com",
+      "path": "/"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "ketalk.ke.com",
+    "final_path": "/",
+    "body_bytes": 1127,
+    "title": "登录",
+    "login_page": true,
+    "login_gate": "login_title",
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html;charset=UTF-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:48:35+00:00"
+  },
+  {
+   "host": "ketest-pro.ke.com",
+   "name": "Ketest Copilot",
+   "grade": "B",
+   "entry_url": "https://ketest-pro.ke.com/#/keTest-copilot",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "dual_network_direct_failed_intranet_ab",
+   "direct_tested": true,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:48:42+00:00"
+  },
+  {
+   "host": "lcm.ke.com",
+   "name": "预实管理",
+   "grade": "B",
+   "entry_url": "https://lcm.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:48:43+00:00"
+  },
+  {
+   "host": "lead.ke.com",
+   "name": "口袋楼盘",
+   "grade": "A",
+   "entry_url": "https://lead.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_verified",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-mars6-outer-standard.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "lead.ke.com",
+      "path": "/"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "lead.ke.com",
+    "final_path": "/",
+    "body_bytes": 266,
+    "title": "hobber -- with ♥︎ by ke-fe",
+    "login_page": false,
+    "login_gate": null,
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html; charset=utf-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "ke_lead_token",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": "lead.ke.com"
+     },
+     {
+      "name": "ke_lead_token",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".lianjia.com"
+     },
+     {
+      "name": "ke_lead_token",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:48:39+00:00"
+  },
+  {
+   "host": "leader.ke.com",
+   "name": "管理者工作台",
+   "grade": "D",
+   "entry_url": "https://leader.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "denied_403",
+   "dataset_network": "restricted_or_unavailable",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:48:45+00:00"
+  },
+  {
+   "host": "lease-pz.link.lianjia.com",
+   "name": "普租租赁系统",
+   "grade": "B",
+   "entry_url": "https://lease-pz.link.lianjia.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:48:49+00:00"
+  },
+  {
+   "host": "legal-compliance.ke.com",
+   "name": "合规工作台",
+   "grade": "E",
+   "entry_url": "https://legal-compliance.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "denied_403",
+   "dataset_network": "intranet_hip_blocked_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-prod20.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "legal-compliance.ke.com",
+      "path": "/"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "legal-compliance.ke.com",
+    "final_path": "/",
+    "body_bytes": 1127,
+    "title": "登录",
+    "login_page": true,
+    "login_gate": "login_title",
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html;charset=UTF-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:48:45+00:00"
+  },
+  {
+   "host": "legal-lawyer-library.ke.com",
+   "name": "律师库",
+   "grade": "G",
+   "entry_url": "http://legal-lawyer-library.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "error",
+   "dataset_network": "restricted_or_unavailable",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "RemoteDisconnected",
+    "error_generic": "Remote end closed connection without response"
+   },
+   "checked_at_utc": "2026-11-30T03:48:52+00:00"
+  },
+  {
+   "host": "letsai.ke.com",
+   "name": "AI 门户",
+   "grade": "B",
+   "entry_url": "https://letsai.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "public_direct_ab",
+   "direct_tested": true,
+   "doh": {
+    "class": "public",
+    "cname": [],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "letsai.ke.com",
+      "path": "/"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "letsai.ke.com",
+    "final_path": "/",
+    "body_bytes": 1127,
+    "title": "登录",
+    "login_page": true,
+    "login_gate": "login_title",
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html;charset=UTF-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:48:48+00:00"
+  },
+  {
+   "host": "limu.ke.com",
+   "name": "立木",
+   "grade": "A",
+   "entry_url": "https://limu.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_verified",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-mars6-outer-standard.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "limu.ke.com",
+      "path": "/"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "limu.ke.com",
+    "final_path": "/",
+    "body_bytes": 1314,
+    "title": "立木系统",
+    "login_page": false,
+    "login_gate": null,
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html; charset=utf-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "limu_ke_token",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": "limu.ke.com"
+     },
+     {
+      "name": "limu_ke_token",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".lianjia.com"
+     },
+     {
+      "name": "limu_ke_token",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:48:50+00:00"
+  },
+  {
+   "host": "lingjing.ke.com",
+   "name": "立木 / lingjing",
+   "grade": "E",
+   "entry_url": "https://lingjing.ke.com/recommend",
+   "source": "deep_profiled",
+   "dataset_verdict": "denied_403",
+   "dataset_network": "intranet_hip_blocked_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-prod20.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "lingjing.ke.com",
+      "path": "/recommend"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "lingjing.ke.com",
+    "final_path": "/recommend",
+    "body_bytes": 1327,
+    "title": "立木系统",
+    "login_page": false,
+    "login_gate": null,
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html; charset=utf-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "limu_ke_token",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": "lingjing.ke.com"
+     },
+     {
+      "name": "limu_ke_token",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".lianjia.com"
+     },
+     {
+      "name": "limu_ke_token",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:48:51+00:00"
+  },
+  {
+   "host": "link.fang.lianjia.com",
+   "name": "新房 / A+ 统一顶栏",
+   "grade": "A",
+   "entry_url": "https://link.fang.lianjia.com/map",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_verified",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:48:56+00:00"
+  },
+  {
+   "host": "link.lianjia.com",
+   "name": "Link",
+   "grade": "A",
+   "entry_url": "https://link.lianjia.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_verified",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:48:58+00:00"
+  },
+  {
+   "host": "listing-de.ke.com",
+   "name": "商铺写字楼",
+   "grade": "A",
+   "entry_url": "https://listing-de.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_verified",
+   "dataset_network": "public_direct_ab",
+   "direct_tested": true,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-mars6-outer-standard.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "listing-de.ke.com",
+      "path": "/"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "listing-de.ke.com",
+    "final_path": "/",
+    "body_bytes": 2444,
+    "title": "",
+    "login_page": false,
+    "login_gate": null,
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html; charset=utf-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "crep-listing-token",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": "listing-de.ke.com"
+     },
+     {
+      "name": "crep-listing-token",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".lianjia.com"
+     },
+     {
+      "name": "crep-listing-token",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:48:54+00:00"
+  },
+  {
+   "host": "liulian.ke.com",
+   "name": "展位管理后台",
+   "grade": "A",
+   "entry_url": "http://liulian.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_verified",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "RemoteDisconnected",
+    "error_generic": "Remote end closed connection without response"
+   },
+   "checked_at_utc": "2026-11-30T03:49:01+00:00"
+  },
+  {
+   "host": "loushu.lianjia.com",
+   "name": "链楼书",
+   "grade": "B",
+   "entry_url": "https://loushu.lianjia.com/admin/home?mineTab=history&storyTab=storeHouse",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:49:03+00:00"
+  },
+  {
+   "host": "luoshu.ke.com",
+   "name": "洛书动态表单（首看保护/印章/访客/干部）",
+   "grade": "A",
+   "entry_url": "https://luoshu.ke.com/dynamicFormRender?definitionCode=[REDACTED]&mode=run&params=%7B%7D",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_verified",
+   "dataset_network": "public_direct_ab",
+   "direct_tested": true,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-prod20.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "luoshu.ke.com",
+      "path": "/dynamicFormRender"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "luoshu.ke.com",
+    "final_path": "/dynamicFormRender",
+    "body_bytes": 1797,
+    "title": "",
+    "login_page": false,
+    "login_gate": null,
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html; charset=utf-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:48:59+00:00"
+  },
+  {
+   "host": "m-intelligencecampus-hq.ke.com",
+   "name": "老左图书馆",
+   "grade": "A",
+   "entry_url": "https://m-intelligencecampus-hq.ke.com/LibraryBooking/bookingIndex",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_verified",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-mars6-outer-standard.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "m-intelligencecampus-hq.ke.com",
+      "path": "/LibraryBooking/bookingIndex"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "m-intelligencecampus-hq.ke.com",
+    "final_path": "/LibraryBooking/bookingIndex",
+    "body_bytes": 1127,
+    "title": "登录",
+    "login_page": true,
+    "login_gate": "login_title",
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html;charset=UTF-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:49:01+00:00"
+  },
+  {
+   "host": "m-jury.ke.com",
+   "name": "B端纠纷调解",
+   "grade": "A",
+   "entry_url": "https://m-jury.ke.com/new/mediation/agentList",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_verified",
+   "dataset_network": "public_direct_ab",
+   "direct_tested": true,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-mars6-outer-standard.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "m-jury.ke.com",
+      "path": "/new/mediation/agentList"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "m-jury.ke.com",
+    "final_path": "/new/mediation/agentList",
+    "body_bytes": 1127,
+    "title": "登录",
+    "login_page": true,
+    "login_gate": "login_title",
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html;charset=UTF-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:49:04+00:00"
+  },
+  {
+   "host": "m-legal.ke.com",
+   "name": "合同管理",
+   "grade": "C",
+   "entry_url": "https://m-legal.ke.com/#/contract",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "restricted_or_unavailable",
+   "direct_tested": false,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-prod20.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "m-legal.ke.com",
+      "path": "/"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "m-legal.ke.com",
+    "final_path": "/",
+    "body_bytes": 1127,
+    "title": "登录",
+    "login_page": true,
+    "login_gate": "login_title",
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html;charset=UTF-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:49:04+00:00"
+  },
+  {
+   "host": "mail.ke.com",
+   "name": "贝壳邮箱 / 网页邮箱",
+   "grade": "screen_out",
+   "entry_url": "https://mail.ke.com/",
+   "source": "screened_out",
+   "dataset_verdict": "login_required",
+   "dataset_network": null,
+   "direct_tested": false,
+   "doh": {
+    "class": "public",
+    "cname": [],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "mail.ke.com",
+      "path": "/"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "mail.ke.com",
+    "final_path": "/",
+    "body_bytes": 28781,
+    "title": "Outlook",
+    "login_page": false,
+    "login_gate": null,
+    "headers": {
+     "server": "Microsoft-IIS/10.0",
+     "content_type": "text/html; charset=utf-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": "SAMEORIGIN",
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": []
+   },
+   "checked_at_utc": "2026-11-30T03:49:05+00:00"
+  },
+  {
+   "host": "mcg.ke.com",
+   "name": "CG文化圈",
+   "grade": "B",
+   "entry_url": "https://mcg.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-mars6-outer-standard.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "mcg.ke.com",
+      "path": "/"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "mcg.ke.com",
+    "final_path": "/",
+    "body_bytes": 1127,
+    "title": "登录",
+    "login_page": true,
+    "login_gate": "login_title",
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html;charset=UTF-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:49:06+00:00"
+  },
+  {
+   "host": "mdm.ke.com",
+   "name": "主数据管理平台 MDM",
+   "grade": "C",
+   "entry_url": "https://mdm.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "restricted_or_unavailable",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:49:11+00:00"
+  },
+  {
+   "host": "meeting-assistant.ke.com",
+   "name": "会议室系统",
+   "grade": "E",
+   "entry_url": "https://meeting-assistant.ke.com/qw-room",
+   "source": "deep_profiled",
+   "dataset_verdict": "denied_403",
+   "dataset_network": "intranet_hip_blocked_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-prod20.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "meeting-assistant.ke.com",
+      "path": "/qw-room"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "meeting-assistant.ke.com",
+    "final_path": "/qw-room",
+    "body_bytes": 1127,
+    "title": "登录",
+    "login_page": true,
+    "login_gate": "login_title",
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html;charset=UTF-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:49:08+00:00"
+  },
+  {
+   "host": "mknow.ke.com",
+   "name": "违纪通报",
+   "grade": "A",
+   "entry_url": "https://mknow.ke.com/#/?nodeId=28981&scene=lianjiebeike",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_verified",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-mars6-outer-standard.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "mknow.ke.com",
+      "path": "/"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "mknow.ke.com",
+    "final_path": "/",
+    "body_bytes": 3605,
+    "title": "知识目录",
+    "login_page": false,
+    "login_gate": null,
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html; charset=utf-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": "*",
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:49:08+00:00"
+  },
+  {
+   "host": "mobile.lianjia.com",
+   "name": "LINK-APP",
+   "grade": "B",
+   "entry_url": "https://mobile.lianjia.com/#/detail/link_secondhand",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-mars6-outer-standard.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "mobile.lianjia.com",
+      "path": "/"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "mobile.lianjia.com",
+    "final_path": "/",
+    "body_bytes": 107640,
+    "title": "App下载",
+    "login_page": false,
+    "login_gate": null,
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html; charset=utf-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".lianjia.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".lianjia.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:49:10+00:00"
+  },
+  {
+   "host": "moma.ke.com",
+   "name": "Moma 轻应用平台",
+   "grade": "A",
+   "entry_url": "https://moma.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_verified",
+   "dataset_network": "public_direct_ab",
+   "direct_tested": true,
+   "doh": {
+    "class": "public",
+    "cname": [],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "moma.ke.com",
+      "path": "/"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "moma.ke.com",
+    "final_path": "/",
+    "body_bytes": 20058,
+    "title": "MOMA",
+    "login_page": false,
+    "login_gate": null,
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html; charset=utf-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:49:11+00:00"
+  },
+  {
+   "host": "morg.lianjia.com",
+   "name": "银行管理平台",
+   "grade": "D",
+   "entry_url": "https://morg.lianjia.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "denied_403",
+   "dataset_network": "restricted_or_unavailable",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:49:17+00:00"
+  },
+  {
+   "host": "mzichan.ke.com",
+   "name": "我的资产/资产申请",
+   "grade": "B",
+   "entry_url": "https://mzichan.ke.com/asset/list",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-mars6-outer-standard.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "mzichan.ke.com",
+      "path": "/asset/list"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "mzichan.ke.com",
+    "final_path": "/asset/list",
+    "body_bytes": 1433,
+    "title": "贝壳资产",
+    "login_page": false,
+    "login_gate": null,
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html; charset=utf-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "zichan_m",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": "mzichan.ke.com"
+     },
+     {
+      "name": "zichan_m",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".lianjia.com"
+     },
+     {
+      "name": "zichan_m",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:49:12+00:00"
+  },
+  {
+   "host": "naturaloppty.ke.com",
+   "name": "二手自然商机展位",
+   "grade": "D",
+   "entry_url": "http://naturaloppty.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "denied_403",
+   "dataset_network": "restricted_or_unavailable",
+   "direct_tested": false,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-mars6-outer-standard.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "naturaloppty.ke.com",
+      "path": "/"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "naturaloppty.ke.com",
+    "final_path": "/",
+    "body_bytes": 1127,
+    "title": "登录",
+    "login_page": true,
+    "login_gate": "login_title",
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html;charset=UTF-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:49:13+00:00"
+  },
+  {
+   "host": "ncrm.lianjia.com",
+   "name": "小贝知道",
+   "grade": "G",
+   "entry_url": "http://ncrm.lianjia.com/crm#/handbook",
+   "source": "deep_profiled",
+   "dataset_verdict": "error",
+   "dataset_network": "restricted_or_unavailable",
+   "direct_tested": false,
+   "doh": {
+    "class": "nxdomain",
+    "cname": [],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "RemoteDisconnected",
+    "error_generic": "Remote end closed connection without response"
+   },
+   "checked_at_utc": "2026-11-30T03:49:14+00:00"
+  },
+  {
+   "host": "new-meeting.ke.com",
+   "name": "会议室预定",
+   "grade": "F",
+   "entry_url": "https://new-meeting.ke.com/reserve",
+   "source": "deep_profiled",
+   "dataset_verdict": "login_required",
+   "dataset_network": "restricted_or_unavailable",
+   "direct_tested": false,
+   "doh": {
+    "class": "public",
+    "cname": [],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "new-meeting.ke.com",
+      "path": "/reserve"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "new-meeting.ke.com",
+    "final_path": "/reserve",
+    "body_bytes": 5505,
+    "title": "会议系统",
+    "login_page": false,
+    "login_gate": null,
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:49:15+00:00"
+  },
+  {
+   "host": "newcms.fang.lianjia.com",
+   "name": "新房内容配置后台 CMS",
+   "grade": "E",
+   "entry_url": "http://newcms.fang.lianjia.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "denied_403",
+   "dataset_network": "intranet_hip_blocked_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-prod60.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "newcms.fang.lianjia.com",
+      "path": "/"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "newcms.fang.lianjia.com",
+    "final_path": "/",
+    "body_bytes": 1127,
+    "title": "登录",
+    "login_page": true,
+    "login_gate": "login_title",
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html;charset=UTF-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:49:16+00:00"
+  },
+  {
+   "host": "newhouse-cps.ke.com",
+   "name": "商圈房源聚焦",
+   "grade": "B",
+   "entry_url": "https://newhouse-cps.ke.com/grid/focus/admineActivity",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-mars6-outer-standard.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "newhouse-cps.ke.com",
+      "path": "/grid/focus/admineActivity"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "newhouse-cps.ke.com",
+    "final_path": "/grid/focus/admineActivity",
+    "body_bytes": 1127,
+    "title": "登录",
+    "login_page": true,
+    "login_gate": "login_title",
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html;charset=UTF-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:49:17+00:00"
+  },
+  {
+   "host": "nltx.ke.com",
+   "name": "职级平台",
+   "grade": "A",
+   "entry_url": "https://nltx.ke.com/pageo/integral-detail",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_verified",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:49:24+00:00"
+  },
+  {
+   "host": "notice.ke.com",
+   "name": "任务模块 / 新个人信息模块",
+   "grade": "B",
+   "entry_url": "https://notice.ke.com/sasspc/profile",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:49:24+00:00"
+  },
+  {
+   "host": "odin.ke.com",
+   "name": "Odin 数据平台 / 管理驾驶舱",
+   "grade": "A",
+   "entry_url": "https://odin.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_verified",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:49:24+00:00"
+  },
+  {
+   "host": "okr.ke.com",
+   "name": "OKR",
+   "grade": "E",
+   "entry_url": "https://okr.ke.com/p/okr",
+   "source": "deep_profiled",
+   "dataset_verdict": "denied_403",
+   "dataset_network": "intranet_hip_blocked_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-prod20.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "okr.ke.com",
+      "path": "/p/okr"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "okr.ke.com",
+    "final_path": "/p/okr",
+    "body_bytes": 1127,
+    "title": "登录",
+    "login_page": true,
+    "login_gate": "login_title",
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html;charset=UTF-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:49:26+00:00"
+  },
+  {
+   "host": "ones.ke.com",
+   "name": "KeOnes 项目管理",
+   "grade": "E",
+   "entry_url": "http://ones.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "denied_403",
+   "dataset_network": "intranet_hip_blocked_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-prod20.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "ones.ke.com",
+      "path": "/"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "ones.ke.com",
+    "final_path": "/",
+    "body_bytes": 972,
+    "title": "KeOnes",
+    "login_page": false,
+    "login_gate": null,
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html; charset=utf-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "csrfSecret",
+      "secure": true,
+      "httponly": true,
+      "samesite": "none",
+      "domain": "ones.ke.com"
+     },
+     {
+      "name": "ones_ke_token",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": "ones.ke.com"
+     },
+     {
+      "name": "ones_ke_token",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".lianjia.com"
+     },
+     {
+      "name": "ones_ke_token",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:49:26+00:00"
+  },
+  {
+   "host": "oomp.ke.com",
+   "name": "二手自然商机展位",
+   "grade": "D",
+   "entry_url": "https://oomp.ke.com/#/naturalOppty/businessopp/focus/overview",
+   "source": "deep_profiled",
+   "dataset_verdict": "denied_403",
+   "dataset_network": "restricted_or_unavailable",
+   "direct_tested": false,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-mars6-outer-standard.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "oomp.ke.com",
+      "path": "/"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "oomp.ke.com",
+    "final_path": "/",
+    "body_bytes": 1127,
+    "title": "登录",
+    "login_page": true,
+    "login_gate": "login_title",
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html;charset=UTF-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:49:27+00:00"
+  },
+  {
+   "host": "opengpt.ke.com",
+   "name": "ChatGPT 4",
+   "grade": "E",
+   "entry_url": "https://opengpt.ke.com/#/intelligentChat/54961496895488",
+   "source": "deep_profiled",
+   "dataset_verdict": "denied_403",
+   "dataset_network": "dual_network_hip_blocked",
+   "direct_tested": true,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-prod20.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "opengpt.ke.com",
+      "path": "/"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "opengpt.ke.com",
+    "final_path": "/",
+    "body_bytes": 6876,
+    "title": "bella应用中心",
+    "login_page": false,
+    "login_gate": null,
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html; charset=utf-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:49:27+00:00"
+  },
+  {
+   "host": "owa.lianjia.com",
+   "name": "邮箱",
+   "grade": "screen_out",
+   "entry_url": "https://owa.lianjia.com/",
+   "source": "screened_out",
+   "dataset_verdict": "login_required",
+   "dataset_network": null,
+   "direct_tested": false,
+   "doh": {
+    "class": "public",
+    "cname": [],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "owa.lianjia.com",
+      "path": "/"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "owa.lianjia.com",
+    "final_path": "/",
+    "body_bytes": 28789,
+    "title": "Outlook",
+    "login_page": false,
+    "login_gate": null,
+    "headers": {
+     "server": "Microsoft-IIS/10.0",
+     "content_type": "text/html; charset=utf-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": "SAMEORIGIN",
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": []
+   },
+   "checked_at_utc": "2026-11-30T03:49:28+00:00"
+  },
+  {
+   "host": "pan.fang.lianjia.com",
+   "name": "贝壳新房录盘系统 lupan",
+   "grade": "E",
+   "entry_url": "https://pan.fang.lianjia.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "denied_403",
+   "dataset_network": "intranet_hip_blocked_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-prod60.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "pan.fang.lianjia.com",
+      "path": "/"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "pan.fang.lianjia.com",
+    "final_path": "/",
+    "body_bytes": 5786,
+    "title": "贝壳新房录盘系统",
+    "login_page": false,
+    "login_gate": null,
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html; charset=utf-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".lianjia.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".lianjia.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:49:29+00:00"
+  },
+  {
+   "host": "pay.ke.com",
+   "name": "Kepay",
+   "grade": "B",
+   "entry_url": "https://pay.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:49:34+00:00"
+  },
+  {
+   "host": "pm.ke.com",
+   "name": "人月系统",
+   "grade": "screen_out",
+   "entry_url": "https://pm.ke.com/",
+   "source": "screened_out",
+   "dataset_verdict": "unreachable_or_error",
+   "dataset_network": null,
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:49:36+00:00"
+  },
+  {
+   "host": "pref.merlin.lianjia.com",
+   "name": "Merlin 数据",
+   "grade": "G",
+   "entry_url": "http://pref.merlin.lianjia.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "error",
+   "dataset_network": "restricted_or_unavailable",
+   "direct_tested": false,
+   "doh": {
+    "class": "nxdomain",
+    "cname": [],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "RemoteDisconnected",
+    "error_generic": "Remote end closed connection without response"
+   },
+   "checked_at_utc": "2026-11-30T03:49:31+00:00"
+  },
+  {
+   "host": "price.lianjia.com",
+   "name": "成交价管理",
+   "grade": "D",
+   "entry_url": "https://price.lianjia.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "denied_403",
+   "dataset_network": "restricted_or_unavailable",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:49:37+00:00"
+  },
+  {
+   "host": "profile-h5.ke.com",
+   "name": "人才标准",
+   "grade": "E",
+   "entry_url": "https://profile-h5.ke.com/talent/development-channel",
+   "source": "deep_profiled",
+   "dataset_verdict": "denied_403",
+   "dataset_network": "intranet_hip_blocked_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-prod20.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "profile-h5.ke.com",
+      "path": "/talent/development-channel"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "profile-h5.ke.com",
+    "final_path": "/talent/development-channel",
+    "body_bytes": 1127,
+    "title": "登录",
+    "login_page": true,
+    "login_gate": "login_title",
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html;charset=UTF-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:49:36+00:00"
+  },
+  {
+   "host": "profile.ke.com",
+   "name": "人才管理",
+   "grade": "B",
+   "entry_url": "https://profile.ke.com/talent",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:49:43+00:00"
+  },
+  {
+   "host": "recruit-ops.ke.com",
+   "name": "招聘调研系统",
+   "grade": "screen_out",
+   "entry_url": "http://recruit-ops.ke.com/intelligence-library",
+   "source": "screened_out",
+   "dataset_verdict": "unreachable_or_error",
+   "dataset_network": null,
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "RemoteDisconnected",
+    "error_generic": "Remote end closed connection without response"
+   },
+   "checked_at_utc": "2026-11-30T03:49:43+00:00"
+  },
+  {
+   "host": "recruit.ke.com",
+   "name": "招聘/入职 / 入职管理系统",
+   "grade": "B",
+   "entry_url": "https://recruit.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:49:44+00:00"
+  },
+  {
+   "host": "renshi.ehr.lianjia.com",
+   "name": "LinkHR / 个人电子档案",
+   "grade": "D",
+   "entry_url": "http://renshi.ehr.lianjia.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "denied_403",
+   "dataset_network": "restricted_or_unavailable",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "RemoteDisconnected",
+    "error_generic": "Remote end closed connection without response"
+   },
+   "checked_at_utc": "2026-11-30T03:49:49+00:00"
+  },
+  {
+   "host": "report.ke.com",
+   "name": "小贝汇报",
+   "grade": "E",
+   "entry_url": "https://report.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "denied_403",
+   "dataset_network": "intranet_hip_blocked_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-prod20.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "report.ke.com",
+      "path": "/"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "report.ke.com",
+    "final_path": "/",
+    "body_bytes": 1127,
+    "title": "登录",
+    "login_page": true,
+    "login_gate": "login_title",
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html;charset=UTF-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:49:45+00:00"
+  },
+  {
+   "host": "resume-agc.ke.com",
+   "name": "聘多多",
+   "grade": "B",
+   "entry_url": "https://resume-agc.ke.com/talent/candidateList",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-mars6-outer-standard.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "resume-agc.ke.com",
+      "path": "/talent/candidateList"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "resume-agc.ke.com",
+    "final_path": "/talent/candidateList",
+    "body_bytes": 1127,
+    "title": "登录",
+    "login_page": true,
+    "login_gate": "login_title",
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html;charset=UTF-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:49:46+00:00"
+  },
+  {
+   "host": "risk-platform.ke.com",
+   "name": "风控平台",
+   "grade": "B",
+   "entry_url": "https://risk-platform.ke.com/personal",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:49:52+00:00"
+  },
+  {
+   "host": "rpm.ke.com",
+   "name": "报账平台",
+   "grade": "C",
+   "entry_url": "https://rpm.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "restricted_or_unavailable",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:49:53+00:00"
+  },
+  {
+   "host": "rulemanage.ke.com",
+   "name": "同业经纪人查询",
+   "grade": "B",
+   "entry_url": "https://rulemanage.ke.com/#/widget/common/black/list",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-mars6-outer-standard.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "rulemanage.ke.com",
+      "path": "/"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "rulemanage.ke.com",
+    "final_path": "/",
+    "body_bytes": 3402,
+    "title": "蓝鲸",
+    "login_page": false,
+    "login_gate": null,
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html; charset=utf-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:49:51+00:00"
+  },
+  {
+   "host": "saas.a.ke.com",
+   "name": "A+ 客户端认证服务",
+   "grade": "C",
+   "entry_url": "https://saas.a.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "restricted_or_unavailable",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:49:58+00:00"
+  },
+  {
+   "host": "salary-middle.ke.com",
+   "name": "薪酬中心",
+   "grade": "B",
+   "entry_url": "https://salary-middle.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:49:59+00:00"
+  },
+  {
+   "host": "salary-monitor.ke.com",
+   "name": "服务监控",
+   "grade": "B",
+   "entry_url": "https://salary-monitor.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:50:00+00:00"
+  },
+  {
+   "host": "salary-tax.ke.com",
+   "name": "税友平台",
+   "grade": "B",
+   "entry_url": "https://salary-tax.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:50:05+00:00"
+  },
+  {
+   "host": "shandian.lianjia.com",
+   "name": "闪店",
+   "grade": "D",
+   "entry_url": "http://shandian.lianjia.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "denied_403",
+   "dataset_network": "restricted_or_unavailable",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "RemoteDisconnected",
+    "error_generic": "Remote end closed connection without response"
+   },
+   "checked_at_utc": "2026-11-30T03:50:06+00:00"
+  },
+  {
+   "host": "shebao.ke.com",
+   "name": "社保系统",
+   "grade": "C",
+   "entry_url": "https://shebao.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "restricted_or_unavailable",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:50:07+00:00"
+  },
+  {
+   "host": "shouye.link.lianjia.com",
+   "name": "工作台首页",
+   "grade": "A",
+   "entry_url": "https://shouye.link.lianjia.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_verified",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:50:11+00:00"
+  },
+  {
+   "host": "sis.lianjia.com",
+   "name": "SIS 门店损益",
+   "grade": "C",
+   "entry_url": "https://sis.lianjia.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "restricted_or_unavailable",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:50:12+00:00"
+  },
+  {
+   "host": "solicitude.hr.lianjia.com",
+   "name": "员工关怀",
+   "grade": "screen_out",
+   "entry_url": "http://solicitude.hr.lianjia.com/",
+   "source": "screened_out",
+   "dataset_verdict": "unreachable_or_error",
+   "dataset_network": null,
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "RemoteDisconnected",
+    "error_generic": "Remote end closed connection without response"
+   },
+   "checked_at_utc": "2026-11-30T03:50:14+00:00"
+  },
+  {
+   "host": "speechhub.ke.com",
+   "name": "贝壳语音",
+   "grade": "B",
+   "entry_url": "http://speechhub.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "dual_network_direct_failed_intranet_ab",
+   "direct_tested": true,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "RemoteDisconnected",
+    "error_generic": "Remote end closed connection without response"
+   },
+   "checked_at_utc": "2026-11-30T03:50:19+00:00"
+  },
+  {
+   "host": "spi.ke.com",
+   "name": "运营绩效系统",
+   "grade": "E",
+   "entry_url": "https://spi.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "denied_403",
+   "dataset_network": "intranet_hip_blocked_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-prod20.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "spi.ke.com",
+      "path": "/"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "spi.ke.com",
+    "final_path": "/",
+    "body_bytes": 1127,
+    "title": "登录",
+    "login_page": true,
+    "login_gate": "login_title",
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html;charset=UTF-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:50:15+00:00"
+  },
+  {
+   "host": "storm.link.lianjia.com",
+   "name": "业绩排名",
+   "grade": "A",
+   "entry_url": "https://storm.link.lianjia.com/middle/yeji/index",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_verified",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:50:21+00:00"
+  },
+  {
+   "host": "study.ke.com",
+   "name": "贝壳学堂 / 在线学习",
+   "grade": "A",
+   "entry_url": "https://study.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_verified",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-prod20.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "study.ke.com",
+      "path": "/"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "study.ke.com",
+    "final_path": "/",
+    "body_bytes": 1127,
+    "title": "登录",
+    "login_page": true,
+    "login_gate": "login_title",
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html;charset=UTF-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:50:17+00:00"
+  },
+  {
+   "host": "trusteeship.link.lianjia.com",
+   "name": "托管业务系统",
+   "grade": "A",
+   "entry_url": "https://trusteeship.link.lianjia.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_verified",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:50:24+00:00"
+  },
+  {
+   "host": "user-ntcs.gte.lianjia.com",
+   "name": "郑州交易可视化系统",
+   "grade": "B",
+   "entry_url": "https://user-ntcs.gte.lianjia.com/list",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-mars6-outer-standard.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "user-ntcs.gte.lianjia.com",
+      "path": "/list"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "user-ntcs.gte.lianjia.com",
+    "final_path": "/list",
+    "body_bytes": 8123,
+    "title": "我的交易",
+    "login_page": false,
+    "login_gate": null,
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html; charset=utf-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "csrfSecret",
+      "secure": true,
+      "httponly": true,
+      "samesite": "unspecified",
+      "domain": "(host-only)"
+     },
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".lianjia.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".lianjia.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:50:21+00:00"
+  },
+  {
+   "host": "vm.ke.com",
+   "name": "价值观评分",
+   "grade": "D",
+   "entry_url": "https://vm.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "denied_403",
+   "dataset_network": "restricted_or_unavailable",
+   "direct_tested": false,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-mars6-outer-standard.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "vm.ke.com",
+      "path": "/"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "vm.ke.com",
+    "final_path": "/",
+    "body_bytes": 1127,
+    "title": "登录",
+    "login_page": true,
+    "login_gate": "login_title",
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html;charset=UTF-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:50:23+00:00"
+  },
+  {
+   "host": "vote-admin.ke.com",
+   "name": "荣誉评选系统",
+   "grade": "B",
+   "entry_url": "https://vote-admin.ke.com/pc/values/activityList",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:50:28+00:00"
+  },
+  {
+   "host": "vprivacy.ke.com",
+   "name": "数据合规",
+   "grade": "C",
+   "entry_url": "https://vprivacy.ke.com/#/ServiceHall/index",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "restricted_or_unavailable",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.sec-gateway.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:50:30+00:00"
+  },
+  {
+   "host": "wandou.ke.com",
+   "name": "豌豆（CRM 普租 IM）",
+   "grade": "A",
+   "entry_url": "https://wandou.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_verified",
+   "dataset_network": "public_direct_ab",
+   "direct_tested": true,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-mars6-outer2-standard.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "wandou.ke.com",
+      "path": "/"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "wandou.ke.com",
+    "final_path": "/",
+    "body_bytes": 1419,
+    "title": "豌豆 PC",
+    "login_page": false,
+    "login_gate": null,
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html; charset=utf-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:50:25+00:00"
+  },
+  {
+   "host": "weapons.ke.com",
+   "name": "落兵台",
+   "grade": "screen_out",
+   "entry_url": "http://weapons.ke.com/group/75428",
+   "source": "screened_out",
+   "dataset_verdict": "login_required",
+   "dataset_network": null,
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "RemoteDisconnected",
+    "error_generic": "Remote end closed connection without response"
+   },
+   "checked_at_utc": "2026-11-30T03:50:33+00:00"
+  },
+  {
+   "host": "wen.ke.com",
+   "name": "贝壳问卷",
+   "grade": "A",
+   "entry_url": "https://wen.ke.com/home/create",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_verified",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:50:34+00:00"
+  },
+  {
+   "host": "wi.ke.com",
+   "name": "WI 分",
+   "grade": "D",
+   "entry_url": "https://wi.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "denied_403",
+   "dataset_network": "restricted_or_unavailable",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:50:37+00:00"
+  },
+  {
+   "host": "wiki.lianjia.com",
+   "name": "WIKI",
+   "grade": "screen_out",
+   "entry_url": "https://wiki.lianjia.com/",
+   "source": "screened_out",
+   "dataset_verdict": "login_required",
+   "dataset_network": null,
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.sec-gateway.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:50:40+00:00"
+  },
+  {
+   "host": "workflow.lianjia.com",
+   "name": "通用审批流",
+   "grade": "B",
+   "entry_url": "http://workflow.lianjia.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "RemoteDisconnected",
+    "error_generic": "Remote end closed connection without response"
+   },
+   "checked_at_utc": "2026-11-30T03:50:41+00:00"
+  },
+  {
+   "host": "wrule.ke.com",
+   "name": "贝壳规则",
+   "grade": "A",
+   "entry_url": "https://wrule.ke.com/#/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_verified",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-mars6-outer-standard.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "wrule.ke.com",
+      "path": "/"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "wrule.ke.com",
+    "final_path": "/",
+    "body_bytes": 8296,
+    "title": "贝壳规则",
+    "login_page": false,
+    "login_gate": null,
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html; charset=utf-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:50:39+00:00"
+  },
+  {
+   "host": "xfp.ke.com",
+   "name": "上海新房提佣核算",
+   "grade": "C",
+   "entry_url": "https://xfp.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "restricted_or_unavailable",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:50:46+00:00"
+  },
+  {
+   "host": "xiaobei.ke.com",
+   "name": "小贝知道 / 财务制度&财务指引",
+   "grade": "A",
+   "entry_url": "https://xiaobei.ke.com/#/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_verified",
+   "dataset_network": "public_direct_ab",
+   "direct_tested": true,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-mars6-outer-standard.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "xiaobei.ke.com",
+      "path": "/"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "xiaobei.ke.com",
+    "final_path": "/",
+    "body_bytes": 1160,
+    "title": "帮助",
+    "login_page": false,
+    "login_gate": null,
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html; charset=utf-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": "*",
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:50:41+00:00"
+  },
+  {
+   "host": "xiaoxi.link.lianjia.com",
+   "name": "消息系统",
+   "grade": "B",
+   "entry_url": "https://xiaoxi.link.lianjia.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:50:48+00:00"
+  },
+  {
+   "host": "xinchou-data.ke.com",
+   "name": "薪酬预处理平台",
+   "grade": "D",
+   "entry_url": "https://xinchou-data.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "denied_403",
+   "dataset_network": "restricted_or_unavailable",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:50:48+00:00"
+  },
+  {
+   "host": "xinchou.ke.com",
+   "name": "薪酬核算系统",
+   "grade": "B",
+   "entry_url": "https://xinchou.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:50:52+00:00"
+  },
+  {
+   "host": "xinfang.a.ke.com",
+   "name": "新房工作台",
+   "grade": "A",
+   "entry_url": "https://xinfang.a.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_verified",
+   "dataset_network": "intranet_ab_direct_untested",
+   "direct_tested": false,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-mars6-outer-standard.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "xinfang.a.ke.com",
+      "path": "/"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "xinfang.a.ke.com",
+    "final_path": "/",
+    "body_bytes": 1127,
+    "title": "登录",
+    "login_page": true,
+    "login_gate": "login_title",
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html;charset=UTF-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:50:50+00:00"
+  },
+  {
+   "host": "yes-or-no.ke.com",
+   "name": "Yes or No 员工交流",
+   "grade": "C",
+   "entry_url": "https://yes-or-no.ke.com/p/posts",
+   "source": "deep_profiled",
+   "dataset_verdict": "authenticated_page",
+   "dataset_network": "restricted_or_unavailable",
+   "direct_tested": false,
+   "doh": {
+    "class": "public",
+    "cname": [
+     "matrix-mars6-outer-standard.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": true,
+    "tls_verify_failed": false,
+    "chain": [
+     {
+      "status": 200,
+      "host": "yes-or-no.ke.com",
+      "path": "/p/posts"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "yes-or-no.ke.com",
+    "final_path": "/p/posts",
+    "body_bytes": 3524,
+    "title": "Yes or No",
+    "login_page": false,
+    "login_gate": null,
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "text/html; charset=utf-8",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "yes-or-no-token",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": "yes-or-no.ke.com"
+     },
+     {
+      "name": "yes-or-no-token",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".lianjia.com"
+     },
+     {
+      "name": "yes-or-no-token",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com"
+     }
+    ]
+   },
+   "checked_at_utc": "2026-11-30T03:50:50+00:00"
+  },
+  {
+   "host": "yezhu.link.lianjia.com",
+   "name": "业主",
+   "grade": "G",
+   "entry_url": "https://yezhu.link.lianjia.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "error",
+   "dataset_network": "restricted_or_unavailable",
+   "direct_tested": false,
+   "doh": {
+    "class": "nxdomain",
+    "cname": [],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:50:52+00:00"
+  },
+  {
+   "host": "yunpan.lianjia.com",
+   "name": "贝壳云盘",
+   "grade": "screen_out",
+   "entry_url": "https://yunpan.lianjia.com/",
+   "source": "screened_out",
+   "dataset_verdict": "unreachable_or_error",
+   "dataset_network": null,
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:50:58+00:00"
+  },
+  {
+   "host": "zhidao.ke.com",
+   "name": "贝经堂",
+   "grade": "screen_out",
+   "entry_url": "https://zhidao.ke.com/",
+   "source": "screened_out",
+   "dataset_verdict": "login_required",
+   "dataset_network": null,
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:50:59+00:00"
+  },
+  {
+   "host": "zichan.ke.com",
+   "name": "资产 2.0",
+   "grade": "D",
+   "entry_url": "https://zichan.ke.com/",
+   "source": "deep_profiled",
+   "dataset_verdict": "denied_403",
+   "dataset_network": "restricted_or_unavailable",
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [
+     "i.matrix-higw.ke.com"
+    ],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "SSLEOFError",
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)"
+   },
+   "checked_at_utc": "2026-11-30T03:50:58+00:00"
+  },
+  {
+   "host": "zjjg.homelink.com.cn",
+   "name": "理房通",
+   "grade": "screen_out",
+   "entry_url": "http://zjjg.homelink.com.cn/escrow/login.html",
+   "source": "screened_out",
+   "dataset_verdict": "unreachable_or_error",
+   "dataset_network": null,
+   "direct_tested": false,
+   "doh": {
+    "class": "rfc1918",
+    "cname": [],
+    "resolver": "cloudflare-doh"
+   },
+   "http": {
+    "ok": false,
+    "tls_verify_failed": false,
+    "chain": [],
+    "error_class": "RemoteDisconnected",
+    "error_generic": "Remote end closed connection without response"
+   },
+   "checked_at_utc": "2026-11-30T03:51:05+00:00"
+  }
+ ]
+}

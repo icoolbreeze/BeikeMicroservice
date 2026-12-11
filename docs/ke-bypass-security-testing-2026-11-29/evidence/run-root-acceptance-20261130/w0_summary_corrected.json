@@ -1,0 +1,229 @@
+{
+ "schema_version": "2026-11-30-corrected",
+ "run_id": "run-root-acceptance-20261130",
+ "generated_at_utc": "2026-11-30T10:13:06+00:00",
+ "inputs_immutable": [
+  "w1_exposure_sweep_2026-11-29.json",
+  "w2_w3_w4_backend_anon_2026-11-29.json",
+  "w2b_cors_confirm.json",
+  "w5_w6_intranet_anon_2026-11-29.json"
+ ],
+ "legacy": {
+  "section": "legacy_2026-11-29_offline_rebuild_corrected",
+  "w1_records": 173,
+  "w2_w3_w4_records": 33,
+  "w2b_records": 4,
+  "w5_w6_records": 38,
+  "logical_primary_probes": 248,
+  "logical_probe_methods": {
+   "GET": 246,
+   "OPTIONS": 2
+  },
+  "logical_probe_caveat": "248 为逻辑探针数；v1 采集器未禁用自动重定向，实际 urlopen 调用数（含自动跳数）未完整计入，不能称为完整实际 HTTP 请求数",
+  "dns_classes": {
+   "rfc1918": 101,
+   "public": 69,
+   "nxdomain": 3
+  },
+  "dns_http_crosstab": {
+   "nxdomain|error": 3,
+   "public|error": 1,
+   "public|response": 68,
+   "rfc1918|error": 101
+  },
+  "w1_reachable": 68,
+  "w1_failures": 105,
+  "failure_breakdown_corrected": {
+   "rfc1918_error": 101,
+   "public_error": 1,
+   "nxdomain_error": 3
+  },
+  "failure_correction_note": "105 失败 = 101 rfc1918 + 1 public(bpm-m.ke.com) + 3 nxdomain；旧报告“与 101 个 rfc1918 完全重合”不成立",
+  "w1_error_classes": {
+   "RemoteDisconnected": 27,
+   "SSLEOFError": 78
+  },
+  "w1_login_page_records": 31,
+  "e_grade_total": 22,
+  "e_grade_login_pages": [
+   "ai-sec.ke.com",
+   "company-legal.ke.com",
+   "e-contract.ke.com",
+   "ganbu.ke.com",
+   "jianli.ke.com",
+   "legal-compliance.ke.com",
+   "meeting-assistant.ke.com",
+   "newcms.fang.lianjia.com",
+   "okr.ke.com",
+   "profile-h5.ke.com",
+   "report.ke.com",
+   "spi.ke.com"
+  ],
+  "e_grade_other_html": [
+   "bella.ke.com",
+   "case-legal.ke.com",
+   "chip.ke.com",
+   "gongyi.ke.com",
+   "homeworld-front.ke.com",
+   "inrecruit.ke.com",
+   "lingjing.ke.com",
+   "ones.ke.com",
+   "opengpt.ke.com",
+   "pan.fang.lianjia.com"
+  ],
+  "e_grade_correction_note": "22 条 E 级响应 = 12 登录页 + 10 其他 HTML；旧命名 e_grade_public_shells 已作废，终态归属仍受 v1 重定向缺陷影响，API 级绕过未证",
+  "ke37_archived_facts": [
+   {
+    "group": "W6-test-domains",
+    "ok": false,
+    "status": null,
+    "location": null,
+    "error_class": "SSLCertVerificationError",
+    "tls_verify_failed": null
+   }
+  ],
+  "ke37_http_downgrade_chain_evidence_present": false,
+  "ke37_status": "部分证实（仅证书失败）；302/HTTP 回跳/第三测试资产退回待证",
+  "legacy_redirect_chains_observed": 0,
+  "legacy_redirect_note": "v1 归档全部为单跳记录；自动重定向缺陷仅有合成复现证据，生产目标是否发生跳转须由 v2 采集器定向补采建立"
+ },
+ "v2_runs": [
+  {
+   "run_id": "run-20261130T093905Z-cd5a6b",
+   "files": [
+    "offline_regression.json"
+   ],
+   "total_urlopen_calls": 0,
+   "records": 0,
+   "classification_counts": {},
+   "blocked": {},
+   "tls_diagnostic_retries": 0,
+   "offline_regression": {
+    "total": 26,
+    "passed": 26,
+    "failed": 0
+   }
+  },
+  {
+   "run_id": "run-20261130T094048Z-cb49d0",
+   "files": [
+    "reconciliation_185_vs_173.json",
+    "w0_summary_corrected.json"
+   ],
+   "total_urlopen_calls": 0,
+   "records": 0,
+   "classification_counts": {},
+   "blocked": {},
+   "tls_diagnostic_retries": 0
+  },
+  {
+   "run_id": "run-20261130T094208Z-9a8c7d",
+   "files": [
+    "targeted_recollect.json"
+   ],
+   "total_urlopen_calls": 1,
+   "records": 1,
+   "classification_counts": {
+    "transport_error": 1
+   },
+   "blocked": {},
+   "tls_diagnostic_retries": 0
+  },
+  {
+   "run_id": "run-20261130T095140Z-e8ceca",
+   "files": [
+    "offline_regression.json"
+   ],
+   "total_urlopen_calls": 0,
+   "records": 0,
+   "classification_counts": {},
+   "blocked": {},
+   "tls_diagnostic_retries": 0,
+   "offline_regression": {
+    "total": 40,
+    "passed": 40,
+    "failed": 0
+   }
+  },
+  {
+   "run_id": "run-20261130T095554Z-f8644a",
+   "files": [
+    "offline_regression.json"
+   ],
+   "total_urlopen_calls": 0,
+   "records": 0,
+   "classification_counts": {},
+   "blocked": {},
+   "tls_diagnostic_retries": 0,
+   "offline_regression": {
+    "total": 42,
+    "passed": 42,
+    "failed": 0
+   }
+  },
+  {
+   "run_id": "run-20261130T100720Z-31a6e9",
+   "files": [
+    "offline_regression.json"
+   ],
+   "total_urlopen_calls": 0,
+   "records": 0,
+   "classification_counts": {},
+   "blocked": {},
+   "tls_diagnostic_retries": 0,
+   "offline_regression": {
+    "total": 42,
+    "passed": 42,
+    "failed": 0
+   }
+  },
+  {
+   "run_id": "run-root-acceptance-20261130",
+   "files": [
+    "final-redaction-checked.json",
+    "final-redaction-v3.json",
+    "owner-post-cas.json",
+    "owner-post.json",
+    "pre-report-redaction.json",
+    "server-acceptance.json",
+    "workstation.json"
+   ],
+   "total_urlopen_calls": 36,
+   "records": 29,
+   "classification_counts": {
+    "api_json": 7,
+    "empty_body": 6,
+    "transport_error": 5,
+    "public_html": 3,
+    "login_page": 4,
+    "risk_control_challenge": 2,
+    "error_envelope": 2
+   },
+   "blocked": {
+    "cross_origin_body": 4,
+    "external_redirect": 1,
+    "scheme_downgrade": 2
+   },
+   "tls_diagnostic_retries": 1
+  },
+  {
+   "run_id": "run-root-server-20261130",
+   "files": [
+    "intranet.json"
+   ],
+   "total_urlopen_calls": 14,
+   "records": 14,
+   "classification_counts": {
+    "risk_control_challenge": 10,
+    "public_html": 2,
+    "app_shell_html": 1,
+    "transport_error": 1
+   },
+   "blocked": {},
+   "tls_diagnostic_retries": 0
+  }
+ ],
+ "cors_dedupe_note": "KE-34 反射观察保留；Moma 同站兄弟域根因继承第六轮浏览器证据并与 KE-18 去重，新宿主（smart-mo-api/xiaobei/prd-assistant）为扩展实例，全 Origin/带凭据利用链未收口；两个合成 Origin 仅证明样本反射",
+ "cookie_note": "KE-40 仅成立名称与响应头属性；三域同值/host-only/浏览器接受/活性均未证，签发来源受 v1 重定向缺陷影响，须按 v2 终态重新归属",
+ "metadata_vs_vuln_note": "KE-35/36/38/41/42 保留为差分/元数据/DNS/配置/台账事实，不直接等同可利用漏洞"
+}

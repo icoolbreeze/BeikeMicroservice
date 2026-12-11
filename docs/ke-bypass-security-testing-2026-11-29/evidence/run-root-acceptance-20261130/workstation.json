@@ -1,0 +1,182 @@
+{
+ "probe": "bounded-correction-acceptance",
+ "run_id": "run-20261130T095834Z-4aa934",
+ "generated_at_utc": "2026-11-30T09:58:47+00:00",
+ "vantage": "workstation",
+ "credential_state": {
+  "accessed": false
+ },
+ "scope": "known read-only GET only; no logout, messages, uploads or business writes",
+ "logical_cases": 2,
+ "request_attempts": 2,
+ "records": [
+  {
+   "case": "public-moma-anonymous",
+   "result": {
+    "ok": true,
+    "run_id": "run-20261130T095834Z-4aa934",
+    "entry_url_safe": {
+     "scheme": "https",
+     "host": "prd-assistant-backend.ke.com",
+     "path": "/api/user/info"
+    },
+    "chain": [
+     {
+      "seq": 0,
+      "attempt_id": "public-moma-anonymous-h0",
+      "method": "GET",
+      "scheme": "https",
+      "host": "prd-assistant-backend.ke.com",
+      "path": "/api/user/info",
+      "status": 200,
+      "content_type": "application/json",
+      "body_bytes": 64,
+      "decision": "terminal"
+     }
+    ],
+    "final_status": 200,
+    "final_host": "prd-assistant-backend.ke.com",
+    "final_path": "/api/user/info",
+    "final_url_safe": {
+     "scheme": "https",
+     "host": "prd-assistant-backend.ke.com",
+     "path": "/api/user/info"
+    },
+    "host_changed": false,
+    "hop_count": 1,
+    "blocked_reason": null,
+    "tls_verify_failed": false,
+    "tls_diagnostic_retry": false,
+    "urlopen_calls": 1,
+    "error_class": null,
+    "error_chain": [],
+    "error_generic": null,
+    "classification": {
+     "classification": "error_envelope",
+     "classification_confidence": "high",
+     "login_page": false,
+     "login_gate": null,
+     "page_title": null,
+     "markers": [
+      "auth_required_business_code"
+     ],
+     "json_parsed_without_content_type": false,
+     "json_shape": {
+      "errno": 401,
+      "errmsg": "str",
+      "data": null
+     },
+     "business_codes": {
+      "errno": 401,
+      "errmsg_len": 9
+     },
+     "authz_signal": "business_code_auth_required"
+    },
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "application/json",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [
+     {
+      "name": "lianjia_ssid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com",
+      "has_value": true,
+      "path_attr": "/"
+     },
+     {
+      "name": "lianjia_uuid",
+      "secure": false,
+      "httponly": false,
+      "samesite": "unspecified",
+      "domain": ".ke.com",
+      "has_value": true,
+      "path_attr": "/"
+     }
+    ],
+    "body_bytes": 64
+   }
+  },
+  {
+   "case": "public-smartmo-anonymous",
+   "result": {
+    "ok": true,
+    "run_id": "run-20261130T095834Z-4aa934",
+    "entry_url_safe": {
+     "scheme": "https",
+     "host": "smart-mo-api.ke.com",
+     "path": "/api/auth/me"
+    },
+    "chain": [
+     {
+      "seq": 0,
+      "attempt_id": "public-smartmo-anonymous-h0",
+      "method": "GET",
+      "scheme": "https",
+      "host": "smart-mo-api.ke.com",
+      "path": "/api/auth/me",
+      "status": 401,
+      "content_type": "application/json",
+      "body_bytes": 34,
+      "decision": "terminal"
+     }
+    ],
+    "final_status": 401,
+    "final_host": "smart-mo-api.ke.com",
+    "final_path": "/api/auth/me",
+    "final_url_safe": {
+     "scheme": "https",
+     "host": "smart-mo-api.ke.com",
+     "path": "/api/auth/me"
+    },
+    "host_changed": false,
+    "hop_count": 1,
+    "blocked_reason": null,
+    "tls_verify_failed": false,
+    "tls_diagnostic_retry": false,
+    "urlopen_calls": 1,
+    "error_class": null,
+    "error_chain": [],
+    "error_generic": null,
+    "classification": {
+     "classification": "error_envelope",
+     "classification_confidence": "high",
+     "login_page": false,
+     "login_gate": null,
+     "page_title": null,
+     "markers": [],
+     "json_parsed_without_content_type": false,
+     "json_shape": {
+      "detail": "str"
+     },
+     "business_codes": null,
+     "authz_signal": "http_401_auth_required"
+    },
+    "headers": {
+     "server": "Lianjia",
+     "content_type": "application/json",
+     "hsts_present": false,
+     "csp_present": false,
+     "frame_ancestors": false,
+     "x_frame_options": null,
+     "nosniff": false,
+     "referrer_policy": null,
+     "acao": null,
+     "acac": null
+    },
+    "set_cookies": [],
+    "body_bytes": 34
+   }
+  }
+ ]
+}

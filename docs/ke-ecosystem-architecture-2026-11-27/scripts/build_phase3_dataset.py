@@ -11,7 +11,7 @@ cross-site backend API topologies, and 7-domain groupings, and writes the single
 authoritative source of truth: final_ecosystem_dataset.json.
 
 Strictly offline: 0 network requests, 0 SSH, 0 browser launches, 0 credential reads,
-zero writes outside C:\\Users\\shipi\\AI-work\\ke-arch-20261127\\.
+zero writes outside WORKSPACE_ROOT.
 """
 
 from __future__ import annotations
@@ -36,13 +36,23 @@ TARGETS_P1P2_ALL_PATH = WORKSPACE_ROOT / "phase2b_p1p2_targets.json"
 TARGETS_P1P2_DEEP_PATH = WORKSPACE_ROOT / "phase2b_p1p2_deep_targets.json"
 HANDOFF_2A_PATH = WORKSPACE_ROOT / "phase2a_handoff_to_2b.json"
 
+READONLY_SUMMARY_REL = "crm-sso-entry-review-2026-11-26/summary.json"
+READONLY_AUDIT_REPORT_REL = (
+    "kecom-security-audit-2026-11-20/kecom-security-audit-report-2026-11-20.md"
+)
+
+
+def resolve_readonly_baseline(rel_to_docs: str) -> Path:
+    """Resolve read-only historical baseline paths across archive and workspace."""
+    sibling = WORKSPACE_ROOT.parent / rel_to_docs
+    if sibling.exists():
+        return sibling
+    return Path(r"C:\Users\shipi\vswp\BeikeMicroservice\docs") / rel_to_docs
+
+
 # Read-only historical baselines (never modified)
-READONLY_SUMMARY_PATH = Path(
-    WORKSPACE_ROOT.parent / "crm-sso-entry-review-2026-11-26" / "summary.json"
-)
-READONLY_AUDIT_REPORT_PATH = Path(
-    WORKSPACE_ROOT.parent / "kecom-security-audit-2026-11-20" / "kecom-security-audit-report-2026-11-20.md"
-)
+READONLY_SUMMARY_PATH = resolve_readonly_baseline(READONLY_SUMMARY_REL)
+READONLY_AUDIT_REPORT_PATH = resolve_readonly_baseline(READONLY_AUDIT_REPORT_REL)
 
 OUTPUT_DATASET_PATH = WORKSPACE_ROOT / "final_ecosystem_dataset.json"
 
@@ -449,6 +459,268 @@ def classify_grade(rec: dict[str, Any]) -> tuple[str, str]:
     return "G", f"传输不可达或 HTTP 错误（http_status={rec.get('http_status')}）"
 
 
+def classify_network_observation_status(
+    r_2a: dict[str, Any] | None,
+    r_2b: dict[str, Any] | None,
+    grade: str,
+) -> str:
+    """Classify direct vs intranet observation state without marking direct-untested as unreachable."""
+    direct_tested = r_2a is not None
+    intranet_tested = r_2b is not None
+    if grade in ("A", "B"):
+        if direct_tested and not intranet_tested:
+            return "public_direct_ab"
+        if (
+            direct_tested
+            and intranet_tested
+            and r_2a is not None
+            and r_2a.get("access_verdict") == "direct_blocked_handoff_2b"
+        ):
+            return "dual_network_direct_failed_intranet_ab"
+        if not direct_tested and intranet_tested:
+            return "intranet_ab_direct_untested"
+    elif grade == "E":
+        if direct_tested and intranet_tested and r_2a is not None:
+            if r_2a.get("access_verdict") == "denied_403":
+                return "dual_network_hip_blocked"
+            if r_2a.get("access_verdict") == "direct_blocked_handoff_2b":
+                return "direct_failed_intranet_hip_blocked"
+        if not direct_tested and intranet_tested:
+            return "intranet_hip_blocked_direct_untested"
+    return "restricted_or_unavailable"
+
+
+def build_calibration_meta() -> dict[str, Any]:
+    """Return top-level calibration provenance and legacy field replacement map."""
+    return {
+        "base_schema_version": "phase3_v1",
+        "calibration_version": "2026-11-28_r2",
+        "calibration_sources": [
+            "04-independent-review-2026-11-28.md",
+            "05-correction-verification-2026-11-28.md",
+        ],
+        "preferred_authoritative_view": "calibrated_review_view",
+        "legacy_compatibility_policy": (
+            "保留全部 phase3_v1 历史分级与既有顶层/逐站字段以兼容历史追溯；"
+            "下游 Agent 与脚本应优先读取 calibrated_review_view 及逐站校准字段"
+            "（direct_tested、intranet_tested、network_observation_status、"
+            "screen_accessible_hard_rejected、screen_accessible_non_ab、"
+            "screen_needs_browser_queue_non_ab）。"
+        ),
+        "legacy_fields": {
+            "deep_profiled_sites[*].network_exposure": {
+                "status": "legacy",
+                "issue": "将 76 个无 direct_profile 的内网观测 A/B 入口与 4 个双网实测公网失败入口混标为 intranet_only_usable。",
+                "replacement": "deep_profiled_sites[*].network_observation_status, direct_tested, intranet_tested",
+            },
+            "accounting_reconciliation.availability_totals.intranet_only_usable_ab": {
+                "status": "legacy",
+                "issue": "80 为内网观测 A/B 入口数，不能证明仅限内网访问（其中 76 站公网未测）。",
+                "replacement": "calibrated_review_view.network_ab_breakdown",
+            },
+            "accounting_reconciliation.availability_totals.usable_ab_unique_entities_after_redirect_dedup": {
+                "status": "legacy",
+                "issue": "89 仅为两组终态重定向合并后的候选入口组，尚未按系统所有者/产品标识核验独立系统实体。",
+                "replacement": "calibrated_review_view.candidate_entry_groups_after_redirect_dedup",
+            },
+            "accounting_reconciliation.confirmed_28_reconciliation.unique_usable_entities_after_dedup": {
+                "status": "legacy",
+                "issue": "24/89 = 27.0% 仅代表本轮门户抽样样本覆盖率，非全企业覆盖率。",
+                "replacement": "calibrated_review_view.sample_coverage_of_original_28",
+            },
+            "deep_profiled_sites[*].is_screen_hard_false_pass": {
+                "status": "legacy",
+                "issue": "旧标志混入了 12 个原标签为 spa_shell_needs_browser 的目标（未曾被快筛判通过）。",
+                "replacement": "deep_profiled_sites[*].screen_accessible_hard_rejected, screen_accessible_non_ab, screen_needs_browser_queue_non_ab",
+            },
+            "phase2b_p1p2_summary_stats.hard_false_pass_count": {
+                "status": "legacy",
+                "issue": "31/72 为复核队列终态 D–G，快筛判可访问项（47 站）硬拒绝为 19/47 = 40.43%。",
+                "replacement": "calibrated_review_view.screen_calibrated_matrix",
+            },
+        },
+    }
+
+
+def build_calibrated_review_view(
+    deep_sites: list[dict[str, Any]],
+    p1p2_deep_sites: list[dict[str, Any]],
+    all_usable_ab: list[dict[str, Any]],
+    all_usable_ab_dedup: list[dict[str, Any]],
+    confirmed_28_ab_dedup: list[dict[str, Any]],
+    new_ab_dedup: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """Derive exact calibrated metrics from verified raw observations."""
+    obs_status_counts = Counter(s["network_observation_status"] for s in deep_sites)
+    public_direct_ab_sites = [
+        s for s in deep_sites if s["network_observation_status"] == "public_direct_ab"
+    ]
+    intranet_ab_untested_sites = [
+        s for s in deep_sites if s["network_observation_status"] == "intranet_ab_direct_untested"
+    ]
+    dual_fail_intranet_ab_sites = [
+        s
+        for s in deep_sites
+        if s["network_observation_status"] == "dual_network_direct_failed_intranet_ab"
+    ]
+
+    both_hip_sites = [
+        s for s in deep_sites if s["network_observation_status"] == "dual_network_hip_blocked"
+    ]
+    direct_fail_intranet_hip_sites = [
+        s
+        for s in deep_sites
+        if s["network_observation_status"] == "direct_failed_intranet_hip_blocked"
+    ]
+    direct_untested_intranet_hip_sites = [
+        s
+        for s in deep_sites
+        if s["network_observation_status"] == "intranet_hip_blocked_direct_untested"
+    ]
+    hip_total_sites = both_hip_sites + direct_fail_intranet_hip_sites + direct_untested_intranet_hip_sites
+
+    scr_acc = [
+        s for s in p1p2_deep_sites if s["screen_verdict"] == "accessible_verified_or_page"
+    ]
+    scr_spa = [s for s in p1p2_deep_sites if s["screen_verdict"] == "spa_shell_needs_browser"]
+    scr_acc_grades = Counter(s["grade"] for s in scr_acc)
+    scr_spa_grades = Counter(s["grade"] for s in scr_spa)
+
+    scr_acc_ab = sum(1 for s in scr_acc if s["usable_ab"])
+    scr_acc_c = scr_acc_grades.get("C", 0)
+    scr_acc_hard_rej = sum(1 for s in scr_acc if s["screen_accessible_hard_rejected"])
+    scr_acc_non_ab = sum(1 for s in scr_acc if s["screen_accessible_non_ab"])
+
+    scr_spa_ab = sum(1 for s in scr_spa if s["usable_ab"])
+    scr_spa_c = scr_spa_grades.get("C", 0)
+    scr_spa_defg = sum(1 for s in scr_spa if s["grade"] in ("D", "E", "F", "G"))
+    scr_spa_non_ab = sum(1 for s in scr_spa if s["screen_needs_browser_queue_non_ab"])
+
+    # Invariant checks against independent review evidence
+    assert len(all_usable_ab) == 91
+    assert len(all_usable_ab_dedup) == 89
+    assert len(confirmed_28_ab_dedup) == 24
+    assert len(new_ab_dedup) == 65
+    assert len(public_direct_ab_sites) == 11
+    assert len(intranet_ab_untested_sites) == 76
+    assert len(dual_fail_intranet_ab_sites) == 4
+    assert len(both_hip_sites) == 4
+    assert len(direct_fail_intranet_hip_sites) == 1
+    assert len(direct_untested_intranet_hip_sites) == 18
+    assert len(hip_total_sites) == 23
+    assert obs_status_counts["restricted_or_unavailable"] == 42
+    assert sum(obs_status_counts.values()) == 156
+    assert len(scr_acc) == 47
+    assert scr_acc_ab == 21
+    assert scr_acc_c == 7
+    assert scr_acc_hard_rej == 19
+    assert scr_acc_non_ab == 26
+    assert len(scr_spa) == 25
+    assert scr_spa_ab == 9
+    assert scr_spa_c == 4
+    assert scr_spa_defg == 12
+    assert scr_spa_non_ab == 16
+
+    queue_defg = scr_acc_hard_rej + scr_spa_defg
+    queue_non_ab = scr_acc_non_ab + scr_spa_non_ab
+    cov_pct = round(len(confirmed_28_ab_dedup) * 100.0 / len(all_usable_ab_dedup), 1)
+
+    return {
+        "candidate_entry_groups_after_redirect_dedup": len(all_usable_ab_dedup),
+        "candidate_entry_groups_note": (
+            "91 个原判 A/B 入口按两组已观测终态重定向（ke.link.lianjia.com->ke.deyoulife.com、"
+            "link.lianjia.com->shouye.link.lianjia.com）合并后为 89 个候选业务入口组；"
+            "尚未按系统所有者、产品标识、权限模型、租户或部署边界核验独立系统实体。"
+        ),
+        "sample_coverage_of_original_28": {
+            "ratio_text": f"{len(confirmed_28_ab_dedup)}/{len(all_usable_ab_dedup)} = {cov_pct:.1f}%",
+            "original_28_retained_candidate_groups": len(confirmed_28_ab_dedup),
+            "sample_candidate_entry_groups": len(all_usable_ab_dedup),
+            "coverage_percent": cov_pct,
+            "net_new_candidate_entry_groups": len(new_ab_dedup),
+            "scope_note": (
+                "仅为原 28 入口清单（纠偏后余 24 个候选业务入口组 / 25 个入口主机）对本轮七大员工门户抽样样本 "
+                "89 个候选业务入口组的样本覆盖率，不是对全企业系统总量的覆盖率。"
+            ),
+        },
+        "network_observation_status_counts": dict(sorted(obs_status_counts.items())),
+        "network_ab_breakdown": {
+            "total_original_ab": len(all_usable_ab),
+            "public_direct_ab": len(public_direct_ab_sites),
+            "intranet_observed_ab": len(intranet_ab_untested_sites) + len(dual_fail_intranet_ab_sites),
+            "direct_untested": len(intranet_ab_untested_sites),
+            "direct_failed_intranet_b": len(dual_fail_intranet_ab_sites),
+            "public_direct_ab_hosts": [s["host"] for s in public_direct_ab_sites],
+            "direct_untested_hosts": [s["host"] for s in intranet_ab_untested_sites],
+            "direct_failed_intranet_b_hosts": [s["host"] for s in dual_fail_intranet_ab_sites],
+            "note": (
+                "80 个内网观测 A/B 入口中 76 站没有 direct_profile（公网未测），不得判定为公网不可用；"
+                "仅 chat-excel、jixiao、ketest-pro、speechhub 4 站记录了本次测试环境下公网失败、内网进入 B 类页面的可达性差异。"
+            ),
+        },
+        "hip_breakdown": {
+            "total": len(hip_total_sites),
+            "both_networks_hip": len(both_hip_sites),
+            "direct_failed_intranet_hip": len(direct_fail_intranet_hip_sites),
+            "direct_untested_intranet_hip": len(direct_untested_intranet_hip_sites),
+            "both_networks_hip_hosts": [s["host"] for s in both_hip_sites],
+            "direct_failed_intranet_hip_hosts": [s["host"] for s in direct_fail_intranet_hip_sites],
+            "direct_untested_intranet_hip_hosts": [s["host"] for s in direct_untested_intranet_hip_sites],
+            "note": (
+                "23 个 HIP 终态中仅 4 站双网均明确记录 HIP 拒绝；app-fly.ke.com 为公网建连失败、内网 HIP 拒绝；"
+                "其余 18 站公网未测。"
+            ),
+        },
+        "screen_calibrated_matrix": {
+            "accessible_verified_or_page": {
+                "total": len(scr_acc),
+                "grade_counts": {g: scr_acc_grades.get(g, 0) for g in "ABCDEFG"},
+                "ab_count": scr_acc_ab,
+                "c_count": scr_acc_c,
+                "hard_rejected_defg_count": scr_acc_hard_rej,
+                "hard_rejection_rate_percent": round(scr_acc_hard_rej * 100.0 / len(scr_acc), 2),
+                "hard_rejection_display": f"{scr_acc_hard_rej}/{len(scr_acc)} = {scr_acc_hard_rej * 100.0 / len(scr_acc):.2f}%",
+                "non_ab_count": scr_acc_non_ab,
+                "non_ab_rate_percent": round(scr_acc_non_ab * 100.0 / len(scr_acc), 2),
+                "non_ab_display": f"{scr_acc_non_ab}/{len(scr_acc)} = {scr_acc_non_ab * 100.0 / len(scr_acc):.2f}%",
+            },
+            "spa_shell_needs_browser": {
+                "total": len(scr_spa),
+                "grade_counts": {g: scr_spa_grades.get(g, 0) for g in "ABCDEFG"},
+                "ab_count": scr_spa_ab,
+                "c_count": scr_spa_c,
+                "defg_count": scr_spa_defg,
+                "non_ab_count": scr_spa_non_ab,
+                "note": "该 25 站原快筛标签本即为 spa_shell_needs_browser（待浏览器确认），未曾判通过，不计入快筛假通过率。",
+            },
+            "browser_queue_total": {
+                "total": len(p1p2_deep_sites),
+                "ab_count": scr_acc_ab + scr_spa_ab,
+                "c_count": scr_acc_c + scr_spa_c,
+                "defg_count": queue_defg,
+                "defg_rate_percent": round(queue_defg * 100.0 / len(p1p2_deep_sites), 2),
+                "defg_display": f"{queue_defg}/{len(p1p2_deep_sites)} = {queue_defg * 100.0 / len(p1p2_deep_sites):.2f}%",
+                "non_ab_count": queue_non_ab,
+                "non_ab_rate_percent": round(queue_non_ab * 100.0 / len(p1p2_deep_sites), 2),
+            },
+        },
+        "legacy_field_notices": {
+            "guidance": (
+                "旧字段均保留为历史兼容（legacy），下游 Agent 与脚本应以 calibrated_review_view "
+                "与逐站校准字段为准，不再沿用旧语义。"
+            ),
+            "deprecated_or_legacy_fields": {
+                'network_exposure="intranet_only_usable"': "legacy：含 76 站公网未测，请改用 network_observation_status 与 direct_tested / intranet_tested。",
+                "intranet_only_usable_ab": "legacy：80 为内网观测 A/B 数，请改用 calibrated_review_view.network_ab_breakdown。",
+                "usable_ab_unique_entities_after_redirect_dedup": "legacy：89 为重定向合并后候选入口组，尚未核验独立系统实体，请改用 calibrated_review_view.candidate_entry_groups_after_redirect_dedup。",
+                "unique_usable_entities_after_dedup": "legacy：24/89=27.0% 为本轮门户抽样样本覆盖率，请改用 calibrated_review_view.sample_coverage_of_original_28。",
+                "is_screen_hard_false_pass": "legacy：混入 12 个 spa_shell_needs_browser 目标，请改用 screen_accessible_hard_rejected（19）、screen_accessible_non_ab（26）、screen_needs_browser_queue_non_ab（16）及 calibrated_review_view.screen_calibrated_matrix。",
+                "hard_false_pass_count": "legacy：31 为复核队列总 D–G 数，请改用 calibrated_review_view.screen_calibrated_matrix。",
+            },
+        },
+    }
+
+
 def summarize_profile(rec: dict[str, Any]) -> dict[str, Any]:
     return {
         "batch": rec.get("batch"),
@@ -482,8 +754,13 @@ def extract_audit_findings_summary(audit_md: str) -> dict[str, Any]:
             if not m.group(1).lower().startswith("evil.")
         }
     )
+    source_file = (
+        f"../{READONLY_AUDIT_REPORT_REL}"
+        if (WORKSPACE_ROOT.parent / READONLY_AUDIT_REPORT_REL).exists()
+        else str(READONLY_AUDIT_REPORT_PATH)
+    )
     return {
-        "source_file": "../kecom-security-audit-2026-11-20/kecom-security-audit-report-2026-11-20.md",
+        "source_file": source_file,
         "documented_internal_and_cdn_hosts": hosts,
         "key_architectural_facts": [
             "app-moma.ke.com 托管多租户轻应用，同源共享 localStorage 与 path=/ Cookie（ke_sess_bak），依托后端 /falcon/* 网关代理 Supabase PostgREST/GoTrue 与 AI 端点。",
@@ -618,6 +895,10 @@ def main() -> None:
         else:
             network_exposure = "restricted_or_unavailable"
 
+        direct_tested = r_2a is not None
+        intranet_tested = r_2b is not None
+        network_observation_status = classify_network_observation_status(r_2a, r_2b, grade)
+
         domain_key = HOST_TO_DOMAIN[host]
         domain_name = DOMAIN_NAME_BY_KEY[domain_key]
 
@@ -630,6 +911,15 @@ def main() -> None:
         screen_verdict = scr_rec.get("verdict") if scr_rec else None
         is_screen_false_pass = bool(scr_rec and grade in ("C", "D", "E", "F", "G"))
         is_screen_hard_false_pass = bool(scr_rec and grade in ("D", "E", "F", "G"))
+        screen_accessible_hard_rejected = bool(
+            screen_verdict == "accessible_verified_or_page" and grade in ("D", "E", "F", "G")
+        )
+        screen_accessible_non_ab = bool(
+            screen_verdict == "accessible_verified_or_page" and grade in ("C", "D", "E", "F", "G")
+        )
+        screen_needs_browser_queue_non_ab = bool(
+            screen_verdict == "spa_shell_needs_browser" and grade in ("C", "D", "E", "F", "G")
+        )
 
         # API hosts (excluding login)
         api_hosts = final_rec.get("backend_api_hosts", [])
@@ -650,6 +940,9 @@ def main() -> None:
             "final_batch": final_rec.get("batch"),
             "final_network_mode": final_rec.get("network_mode"),
             "network_exposure": network_exposure,
+            "direct_tested": direct_tested,
+            "intranet_tested": intranet_tested,
+            "network_observation_status": network_observation_status,
             "direct_verdict": r_2a["access_verdict"] if r_2a else None,
             "intranet_verdict": r_2b["access_verdict"] if r_2b else None,
             "dual_network_tested": r_2a is not None and r_2b is not None,
@@ -685,6 +978,9 @@ def main() -> None:
             "screen_verdict": screen_verdict,
             "is_screen_false_pass": is_screen_false_pass,
             "is_screen_hard_false_pass": is_screen_hard_false_pass,
+            "screen_accessible_hard_rejected": screen_accessible_hard_rejected,
+            "screen_accessible_non_ab": screen_accessible_non_ab,
+            "screen_needs_browser_queue_non_ab": screen_needs_browser_queue_non_ab,
             "hub_appearances": {
                 "hub_keys": sorted(hm.get("hub_keys", set())),
                 "hub_names": sorted(hm.get("hub_names", set())),
@@ -951,9 +1247,20 @@ def main() -> None:
             }
         )
 
+    calibrated_view = build_calibrated_review_view(
+        deep_sites=deep_sites,
+        p1p2_deep_sites=p1p2_deep_sites,
+        all_usable_ab=all_usable_ab,
+        all_usable_ab_dedup=all_usable_ab_dedup,
+        confirmed_28_ab_dedup=confirmed_28_ab_dedup,
+        new_ab_dedup=new_ab_dedup,
+    )
+
     dataset: dict[str, Any] = {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
-        "schema_version": "phase3_v1",
+        "schema_version": "phase3_v1.1_calibrated",
+        "calibration_meta": build_calibration_meta(),
+        "calibrated_review_view": calibrated_view,
         "accounting_reconciliation": {
             "raw_profile_rows": {
                 "site_profiles_2a_jsonl": len(recs_2a),
@@ -988,6 +1295,10 @@ def main() -> None:
             "deep_156_verdict_counts": dict(sorted(verdict_counts_all.items())),
             "deep_156_grade_counts": {g: grade_counts_all.get(g, 0) for g in "ABCDEFG"},
             "availability_totals": {
+                "_legacy_notice": (
+                    "legacy 兼容汇总区：usable_ab_unique_entities_after_redirect_dedup=89 为未核验独立实体的候选入口组；"
+                    "intranet_only_usable_ab=80 为内网观测 A/B 入口总数（含 76 站公网未测）；请优先以 calibrated_review_view 为准。"
+                ),
                 "usable_ab_hosts": len(all_usable_ab),
                 "usable_ab_unique_entities_after_redirect_dedup": len(all_usable_ab_dedup),
                 "redirect_consolidated_pairs_in_usable_ab": [
@@ -1014,6 +1325,10 @@ def main() -> None:
                 ),
             },
             "confirmed_28_reconciliation": {
+                "_legacy_notice": (
+                    "legacy 兼容汇总区：unique_usable_entities_after_dedup=24 对应本轮门户抽样样本覆盖率 24/89=27.0%，"
+                    "非全企业覆盖率；请以 calibrated_review_view.sample_coverage_of_original_28 为准。"
+                ),
                 "original_confirmed_count": len(confirmed_28_map),
                 "phase2_grade_counts": {g: confirmed_28_grade_counts.get(g, 0) for g in "ABCDEFG"},
                 "usable_ab_entries": len(confirmed_28_ab),
@@ -1025,6 +1340,10 @@ def main() -> None:
                 },
             },
             "net_new_discovery_summary": {
+                "_legacy_notice": (
+                    "legacy 兼容汇总区：new_unique_usable_entities_after_dedup=65 为本轮样本候选入口组净新增数，"
+                    "尚未按系统所有者核验独立系统实体；请以 calibrated_review_view 为准。"
+                ),
                 "newly_deep_profiled_hosts": len(new_128_sites),
                 "new_grade_counts": {g: new_grade_counts.get(g, 0) for g in "ABCDEFG"},
                 "new_usable_ab_entries": len(new_ab),
@@ -1049,6 +1368,10 @@ def main() -> None:
             if s["dual_network_tested"]
         ],
         "phase2b_p1p2_summary_stats": {
+            "_legacy_notice": (
+                "legacy 兼容汇总区：hard_false_pass_count=31 混入了 12 个原标签为 spa_shell_needs_browser 的目标；"
+                "快筛判可访问 47 站硬拒绝 19/47 (40.43%) 与 SPA 队列分流请以 calibrated_review_view.screen_calibrated_matrix 为准。"
+            ),
             "screen_total": screen_p1p2.get("total_targets"),
             "screen_verdict_counts": screen_p1p2.get("verdict_counts"),
             "screen_by_priority": screen_p1p2.get("by_priority"),

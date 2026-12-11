@@ -1,0 +1,1564 @@
+{
+  "gate": "unified-redaction-gate",
+  "version": "2026-11-30-v3-exact-span-complete-scan",
+  "scan_roots": [
+    "kecom-security-audit-2026-11-20",
+    "ke-bypass-security-testing-2026-11-29"
+  ],
+  "suffixes": [
+    ".json",
+    ".jsonl",
+    ".md",
+    ".txt"
+  ],
+  "scanned_files": [
+    "kecom-security-audit-2026-11-20/audit-followup-tasklist.md",
+    "kecom-security-audit-2026-11-20/evidence/cross-account-probe.json",
+    "kecom-security-audit-2026-11-20/evidence/idor-probe.json",
+    "kecom-security-audit-2026-11-20/evidence/injection-matrix.json",
+    "kecom-security-audit-2026-11-20/evidence/injection-probe.json",
+    "kecom-security-audit-2026-11-20/evidence/ke-authz-followup-2026-11-23.json",
+    "kecom-security-audit-2026-11-20/evidence/minimal-post-correction-2026-11-23.json",
+    "kecom-security-audit-2026-11-20/evidence/minimal-round-2026-11-23.json",
+    "kecom-security-audit-2026-11-20/evidence/moma-directory-boundary.json",
+    "kecom-security-audit-2026-11-20/evidence/moma-directory-confirm.json",
+    "kecom-security-audit-2026-11-20/evidence/moma-directory-dedupe.json",
+    "kecom-security-audit-2026-11-20/evidence/moma-directory-enum-path.json",
+    "kecom-security-audit-2026-11-20/evidence/moma-directory-sampling.json",
+    "kecom-security-audit-2026-11-20/evidence/property-auth-audit-evidence-2026-11-20.json",
+    "kecom-security-audit-2026-11-20/evidence/review-fix-facts.json",
+    "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-2026-11-23.json",
+    "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-followup-a-2026-11-23.json",
+    "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-followup-b-2026-11-23.json",
+    "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-followup-c-2026-11-23.json",
+    "kecom-security-audit-2026-11-20/evidence/round2/round2-browser-harness-2026-11-23-csrf-rerun2.json",
+    "kecom-security-audit-2026-11-20/evidence/round2/round2-browser-harness-2026-11-23-csrf.json",
+    "kecom-security-audit-2026-11-20/evidence/round2/round2-cleanup-probe-2026-11-23.json",
+    "kecom-security-audit-2026-11-20/evidence/round2/round2-dom-sink-proof-2026-11-23.json",
+    "kecom-security-audit-2026-11-20/evidence/round2/round2-redaction-selfcheck.json",
+    "kecom-security-audit-2026-11-20/evidence/round2/round2-reflection-bool-2026-11-23.json",
+    "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-burst.json",
+    "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-logout.json",
+    "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-read.json",
+    "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-sms.json",
+    "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-write.json",
+    "kecom-security-audit-2026-11-20/evidence/round2/round2-static-verification-2026-11-23.json",
+    "kecom-security-audit-2026-11-20/evidence/round3/r3-cookie-runtime-2026-11-24.json",
+    "kecom-security-audit-2026-11-20/evidence/round3/r3-cookie-static-2026-11-24.json",
+    "kecom-security-audit-2026-11-20/evidence/round3/r3-decrypt-crosschat-2026-11-24.json",
+    "kecom-security-audit-2026-11-20/evidence/round3/r3-expert-gate-2026-11-24.json",
+    "kecom-security-audit-2026-11-20/evidence/round3/r3-runtime-probe-2026-11-24.json",
+    "kecom-security-audit-2026-11-20/evidence/round3/r3-surface-fetch-2026-11-24.json",
+    "kecom-security-audit-2026-11-20/evidence/round3/round3-redaction-selfcheck.json",
+    "kecom-security-audit-2026-11-20/evidence/round4/r4-cas-probe-dryrun.json",
+    "kecom-security-audit-2026-11-20/evidence/round4/r4-evidence-stats.json",
+    "kecom-security-audit-2026-11-20/evidence/round4/r4-idor-token-probe-dryrun.json",
+    "kecom-security-audit-2026-11-20/evidence/round4/r4-ratelimit-coverage-dryrun.json",
+    "kecom-security-audit-2026-11-20/evidence/round4/r4-sms-probe-dryrun.json",
+    "kecom-security-audit-2026-11-20/evidence/round4/round4-redaction-selfcheck.json",
+    "kecom-security-audit-2026-11-20/evidence/round5/r5-anon-deep-2026-11-24.json",
+    "kecom-security-audit-2026-11-20/evidence/round5/r5-anon-write-2026-11-24.json",
+    "kecom-security-audit-2026-11-20/evidence/round5/r5-logout-confirm-2026-11-24.json",
+    "kecom-security-audit-2026-11-20/evidence/round5/r5-logout-revoke-2026-11-24.json",
+    "kecom-security-audit-2026-11-20/evidence/round5/r5-session-deep-2026-11-24.json",
+    "kecom-security-audit-2026-11-20/evidence/round5/r5-session-probe2-2026-11-24.json",
+    "kecom-security-audit-2026-11-20/evidence/sidechannel-anon-probe.json",
+    "kecom-security-audit-2026-11-20/evidence/sidechannel-authed-probe.json",
+    "kecom-security-audit-2026-11-20/evidence/sidechannel-focus-probe.json",
+    "kecom-security-audit-2026-11-20/evidence/staging-critical.json",
+    "kecom-security-audit-2026-11-20/evidence/staging-map.json",
+    "kecom-security-audit-2026-11-20/evidence/token-form.json",
+    "kecom-security-audit-2026-11-20/evidence/wandou-param-shapes.txt",
+    "kecom-security-audit-2026-11-20/kecom-security-audit-report-2026-11-20.md",
+    "kecom-security-audit-2026-11-20/redaction-gate-selfcheck.json",
+    "kecom-security-audit-2026-11-20/round3-verification-report-2026-11-24.md",
+    "kecom-security-audit-2026-11-20/round4-deep-dive-2026-11-24.md",
+    "ke-bypass-security-testing-2026-11-29/evidence/run-20261130T093905Z-cd5a6b/offline_regression.json",
+    "ke-bypass-security-testing-2026-11-29/evidence/run-20261130T094048Z-cb49d0/reconciliation_185_vs_173.json",
+    "ke-bypass-security-testing-2026-11-29/evidence/run-20261130T094048Z-cb49d0/w0_summary_corrected.json",
+    "ke-bypass-security-testing-2026-11-29/evidence/run-20261130T094208Z-9a8c7d/targeted_recollect.json",
+    "ke-bypass-security-testing-2026-11-29/evidence/run-20261130T095140Z-e8ceca/offline_regression.json",
+    "ke-bypass-security-testing-2026-11-29/evidence/w0_summary.json",
+    "ke-bypass-security-testing-2026-11-29/evidence/w1_exposure_sweep_2026-11-29.json",
+    "ke-bypass-security-testing-2026-11-29/evidence/w2_w3_w4_backend_anon_2026-11-29.json",
+    "ke-bypass-security-testing-2026-11-29/evidence/w2b_cors_confirm.json",
+    "ke-bypass-security-testing-2026-11-29/evidence/w5_w6_intranet_anon_2026-11-29.json",
+    "ke-bypass-security-testing-2026-11-29/README.md",
+    "ke-bypass-security-testing-2026-11-29/redaction_check.json"
+  ],
+  "file_count": 73,
+  "excluded_gate_artifacts": [],
+  "env_secrets_loaded": 0,
+  "rules": [
+    "bearer_literal",
+    "cas_service_ticket",
+    "cookie_value_literal",
+    "email_address",
+    "generic_hex_64",
+    "hmac_sig_hex_64",
+    "ipv4_literal",
+    "jwt_like",
+    "local_user_path",
+    "long_hex_secret",
+    "openrouter_key",
+    "standalone_11_digit",
+    "tgc_raw",
+    "known_env_secret"
+  ],
+  "findings": [
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/minimal-post-correction-2026-11-23.json",
+      "line": 48,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "eb59ec30b66c"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/minimal-post-correction-2026-11-23.json",
+      "line": 69,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "2636c368d1c2"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/minimal-post-correction-2026-11-23.json",
+      "line": 90,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "acef3ee2ca91"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/minimal-round-2026-11-23.json",
+      "line": 49,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "8e782eab2222"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/minimal-round-2026-11-23.json",
+      "line": 778,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "015467dd26a9"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/minimal-round-2026-11-23.json",
+      "line": 790,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "8e782eab2222"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/minimal-round-2026-11-23.json",
+      "line": 799,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "6d9f2e9b1e60"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/minimal-round-2026-11-23.json",
+      "line": 811,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "8e782eab2222"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/minimal-round-2026-11-23.json",
+      "line": 820,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "fc94e93202eb"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/minimal-round-2026-11-23.json",
+      "line": 832,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "8e782eab2222"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/minimal-round-2026-11-23.json",
+      "line": 867,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "4ab3041c4712"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/minimal-round-2026-11-23.json",
+      "line": 880,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "4ab3041c4712"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/property-auth-audit-evidence-2026-11-20.json",
+      "line": 23,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "7380b71c5718"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/property-auth-audit-evidence-2026-11-20.json",
+      "line": 61,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "bb958da3313c"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/property-auth-audit-evidence-2026-11-20.json",
+      "line": 101,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "cd372fb85148"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/property-auth-audit-evidence-2026-11-20.json",
+      "line": 141,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "cd372fb85148"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/property-auth-audit-evidence-2026-11-20.json",
+      "line": 160,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "2a84dba29430"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/property-auth-audit-evidence-2026-11-20.json",
+      "line": 207,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "ac6dbb79acde"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/property-auth-audit-evidence-2026-11-20.json",
+      "line": 226,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "cd372fb85148"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/property-auth-audit-evidence-2026-11-20.json",
+      "line": 245,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "cd372fb85148"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/property-auth-audit-evidence-2026-11-20.json",
+      "line": 268,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "86ed65d417b4"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/property-auth-audit-evidence-2026-11-20.json",
+      "line": 291,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "65ff292018d2"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/property-auth-audit-evidence-2026-11-20.json",
+      "line": 321,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "44edcc660915"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/property-auth-audit-evidence-2026-11-20.json",
+      "line": 354,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "5c9059c604f0"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/property-auth-audit-evidence-2026-11-20.json",
+      "line": 374,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "50770485060e"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/property-auth-audit-evidence-2026-11-20.json",
+      "line": 405,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "4ab3041c4712"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/property-auth-audit-evidence-2026-11-20.json",
+      "line": 423,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "489862ef5b4c"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/property-auth-audit-evidence-2026-11-20.json",
+      "line": 446,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "4ab3041c4712"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/property-auth-audit-evidence-2026-11-20.json",
+      "line": 464,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "97a7a6f1bc42"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/property-auth-audit-evidence-2026-11-20.json",
+      "line": 486,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "3d6e7819bd51"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/property-auth-audit-evidence-2026-11-20.json",
+      "line": 508,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "3d6e7819bd51"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/property-auth-audit-evidence-2026-11-20.json",
+      "line": 534,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "4ffd63df5641"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/property-auth-audit-evidence-2026-11-20.json",
+      "line": 577,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "abd81ad490e0"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/property-auth-audit-evidence-2026-11-20.json",
+      "line": 591,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "cd372fb85148"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/property-auth-audit-evidence-2026-11-20.json",
+      "line": 617,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "b6d1e4420fb6"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/property-auth-audit-evidence-2026-11-20.json",
+      "line": 631,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "cd372fb85148"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/property-auth-audit-evidence-2026-11-20.json",
+      "line": 639,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "465bd0ebfa6f"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/property-auth-audit-evidence-2026-11-20.json",
+      "line": 685,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "489862ef5b4c"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/property-auth-audit-evidence-2026-11-20.json",
+      "line": 727,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "97a7a6f1bc42"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/property-auth-audit-evidence-2026-11-20.json",
+      "line": 738,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "77993c3cabaf"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-2026-11-23.json",
+      "line": 52,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "a3bdf6efd665"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-2026-11-23.json",
+      "line": 96,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "373f6b1a59c8"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-2026-11-23.json",
+      "line": 140,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "c7ea975c2e0d"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-2026-11-23.json",
+      "line": 184,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "da56d813f1d8"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-2026-11-23.json",
+      "line": 228,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "18518b9a5402"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-2026-11-23.json",
+      "line": 264,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "7eaa7d54365a"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-2026-11-23.json",
+      "line": 312,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "a117288688ad"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-2026-11-23.json",
+      "line": 351,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "a117288688ad"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-2026-11-23.json",
+      "line": 383,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "c43b81f04d20"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-2026-11-23.json",
+      "line": 418,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "8c183d8e2e7c"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-2026-11-23.json",
+      "line": 446,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "dc667e575b07"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-2026-11-23.json",
+      "line": 508,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "43da52068e4d"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-2026-11-23.json",
+      "line": 566,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "4ab3041c4712"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-2026-11-23.json",
+      "line": 628,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "77993c3cabaf"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-2026-11-23.json",
+      "line": 690,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "a29f76742fa5"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-2026-11-23.json",
+      "line": 752,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "43da52068e4d"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-2026-11-23.json",
+      "line": 814,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "43da52068e4d"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-2026-11-23.json",
+      "line": 876,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "43da52068e4d"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-2026-11-23.json",
+      "line": 910,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "838293feb64e"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-2026-11-23.json",
+      "line": 948,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "5c78b1e2889a"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-2026-11-23.json",
+      "line": 998,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "3d6e7819bd51"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-2026-11-23.json",
+      "line": 1046,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "738f73c0d26c"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-2026-11-23.json",
+      "line": 1078,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "3d6e7819bd51"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-2026-11-23.json",
+      "line": 1113,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "3d6e7819bd51"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-2026-11-23.json",
+      "line": 1148,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "3d6e7819bd51"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-2026-11-23.json",
+      "line": 1205,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "fd2db0607f8b"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-2026-11-23.json",
+      "line": 1255,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "86c05f4b5291"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-2026-11-23.json",
+      "line": 1313,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "9b5f6c7a0539"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-2026-11-23.json",
+      "line": 1371,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "06ef277fc5e5"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-2026-11-23.json",
+      "line": 1437,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "43da52068e4d"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-2026-11-23.json",
+      "line": 1499,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "43da52068e4d"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-2026-11-23.json",
+      "line": 1561,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "4472672cf562"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-2026-11-23.json",
+      "line": 1623,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "50b2cb7cda74"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-2026-11-23.json",
+      "line": 1655,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "3d6e7819bd51"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-2026-11-23.json",
+      "line": 1690,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "adbf9bb923ce"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-2026-11-23.json",
+      "line": 1729,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "556ea8753a8b"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-2026-11-23.json",
+      "line": 1768,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "944b5e31da41"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-2026-11-23.json",
+      "line": 1807,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "d65b7b5e655b"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-2026-11-23.json",
+      "line": 1846,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "f5e28bd953a7"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-2026-11-23.json",
+      "line": 1886,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "ec9d9d733e6b"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-2026-11-23.json",
+      "line": 1916,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "ec9d9d733e6b"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-2026-11-23.json",
+      "line": 2012,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "3d6e7819bd51"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-2026-11-23.json",
+      "line": 2187,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "cd372fb85148"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-2026-11-23.json",
+      "line": 2220,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "3d6e7819bd51"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-2026-11-23.json",
+      "line": 2259,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "212958369d59"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-2026-11-23.json",
+      "line": 2344,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "e3647902a1c5"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-2026-11-23.json",
+      "line": 2383,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "3d6e7819bd51"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-followup-a-2026-11-23.json",
+      "line": 263,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "cd372fb85148"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-followup-a-2026-11-23.json",
+      "line": 302,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "cd372fb85148"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-followup-a-2026-11-23.json",
+      "line": 341,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "cd372fb85148"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-followup-a-2026-11-23.json",
+      "line": 380,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "cd372fb85148"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-followup-a-2026-11-23.json",
+      "line": 412,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "cd372fb85148"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-followup-a-2026-11-23.json",
+      "line": 450,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "cd372fb85148"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-followup-a-2026-11-23.json",
+      "line": 489,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "cd372fb85148"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-followup-a-2026-11-23.json",
+      "line": 522,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "6110715455ca"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-followup-a-2026-11-23.json",
+      "line": 561,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "9eef25e6b2c7"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-followup-a-2026-11-23.json",
+      "line": 599,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "4397e80f135b"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-followup-a-2026-11-23.json",
+      "line": 641,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "7f6b9def6778"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-followup-a-2026-11-23.json",
+      "line": 684,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "54af909325f4"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-followup-a-2026-11-23.json",
+      "line": 725,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "8c183d8e2e7c"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-followup-b-2026-11-23.json",
+      "line": 279,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "a117288688ad"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-followup-b-2026-11-23.json",
+      "line": 309,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "322c3c7ade76"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-followup-b-2026-11-23.json",
+      "line": 352,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "db22a073355d"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-followup-b-2026-11-23.json",
+      "line": 395,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "f08f4605bce9"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-followup-c-2026-11-23.json",
+      "line": 222,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "7f6d5380278a"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-followup-c-2026-11-23.json",
+      "line": 257,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "3bc4c51b9a97"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-followup-c-2026-11-23.json",
+      "line": 292,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "f61228a2a1d7"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-anon-followup-c-2026-11-23.json",
+      "line": 326,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "5e3995c9f6f9"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-cleanup-probe-2026-11-23.json",
+      "line": 39,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "771f1e845611"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-cleanup-probe-2026-11-23.json",
+      "line": 90,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "b20beeba51f4"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-cleanup-probe-2026-11-23.json",
+      "line": 140,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "b923f45cb007"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-cleanup-probe-2026-11-23.json",
+      "line": 195,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "41b2a0ab7029"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-cleanup-probe-2026-11-23.json",
+      "line": 238,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "639ba091a658"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-cleanup-probe-2026-11-23.json",
+      "line": 289,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "8e782eab2222"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-cleanup-probe-2026-11-23.json",
+      "line": 320,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "cd372fb85148"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-cleanup-probe-2026-11-23.json",
+      "line": 352,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "9b5e5b59ccec"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-cleanup-probe-2026-11-23.json",
+      "line": 393,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "09b867ed8846"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-cleanup-probe-2026-11-23.json",
+      "line": 445,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "6cd7370ebc25"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-cleanup-probe-2026-11-23.json",
+      "line": 488,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "bd1d8a71cf46"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-reflection-bool-2026-11-23.json",
+      "line": 62,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "4ab3041c4712"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-reflection-bool-2026-11-23.json",
+      "line": 120,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "4ab3041c4712"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-reflection-bool-2026-11-23.json",
+      "line": 178,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "4ab3041c4712"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-reflection-bool-2026-11-23.json",
+      "line": 236,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "4ab3041c4712"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-reflection-bool-2026-11-23.json",
+      "line": 294,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "4ab3041c4712"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-burst.json",
+      "line": 42,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "41bb93c1b7d8"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-burst.json",
+      "line": 84,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "b3f51edb2712"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-burst.json",
+      "line": 126,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "c8b9ba90a5b9"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-burst.json",
+      "line": 168,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "7d22300e93d5"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-burst.json",
+      "line": 210,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "6db0394e8617"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-burst.json",
+      "line": 249,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "b8412c852f4f"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-logout.json",
+      "line": 36,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "0c339d72d98f"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-logout.json",
+      "line": 98,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "24432468825f"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-logout.json",
+      "line": 153,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "cd372fb85148"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-logout.json",
+      "line": 182,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "f0eb814860b5"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-logout.json",
+      "line": 218,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "1c80b792cf3a"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-logout.json",
+      "line": 246,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "0c339d72d98f"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-logout.json",
+      "line": 308,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "8b376499310c"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-read.json",
+      "line": 54,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "373f6b1a59c8"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-read.json",
+      "line": 100,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "c7ea975c2e0d"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-read.json",
+      "line": 146,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "da78fb941538"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-read.json",
+      "line": 178,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "7eaa7d54365a"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-read.json",
+      "line": 226,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "cd372fb85148"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-read.json",
+      "line": 259,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "cd372fb85148"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-read.json",
+      "line": 298,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "cd372fb85148"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-read.json",
+      "line": 330,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "0528d19f969e"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-read.json",
+      "line": 363,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "83a9021eb9f1"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-read.json",
+      "line": 395,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "de4536fdfd1a"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-read.json",
+      "line": 426,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "699305ede150"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-read.json",
+      "line": 463,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "699305ede150"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-read.json",
+      "line": 500,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "0c339d72d98f"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-read.json",
+      "line": 567,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "4843bfc2b8b2"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-read.json",
+      "line": 623,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "39ee5bf7e1bb"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-read.json",
+      "line": 682,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "6e84bdc61f2f"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-read.json",
+      "line": 735,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "3d6e7819bd51"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-read.json",
+      "line": 777,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "8d65fe39e642"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-read.json",
+      "line": 809,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "212958369d59"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-read.json",
+      "line": 847,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "8d65fe39e642"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-read.json",
+      "line": 878,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "0c339d72d98f"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-read.json",
+      "line": 941,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "8d65fe39e642"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-read.json",
+      "line": 975,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "212958369d59"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-read.json",
+      "line": 1015,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "8d65fe39e642"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-read.json",
+      "line": 1049,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "0c03198392f6"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-read.json",
+      "line": 1093,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "cf7531641a7a"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-write.json",
+      "line": 41,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "8e782eab2222"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-write.json",
+      "line": 72,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "51cbc46903fb"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-write.json",
+      "line": 122,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "9ab6e5455f56"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-write.json",
+      "line": 172,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "aad6c2284666"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-write.json",
+      "line": 259,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "cd372fb85148"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-write.json",
+      "line": 291,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "65279cfe3c85"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-write.json",
+      "line": 332,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "705dd1d68d94"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-write.json",
+      "line": 419,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "cd372fb85148"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-write.json",
+      "line": 451,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "a5bdf0f654c5"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-write.json",
+      "line": 492,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "d60e1a58144d"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-write.json",
+      "line": 579,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "cd372fb85148"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-write.json",
+      "line": 611,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "1e463fc3adb0"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-write.json",
+      "line": 737,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "cd372fb85148"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-write.json",
+      "line": 771,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "d0af0032c13e"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-write.json",
+      "line": 860,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "6c2257e94065"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-write.json",
+      "line": 901,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "1568eebdc89c"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-write.json",
+      "line": 988,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "cd372fb85148"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-write.json",
+      "line": 1020,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "1eae5bfd6e65"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-write.json",
+      "line": 1063,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "010c77f34acf"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-write.json",
+      "line": 1143,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "c92cb0cb6888"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round2/round2-session-2026-11-23-write.json",
+      "line": 1221,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "10156270eea5"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-cookie-runtime-2026-11-24.json",
+      "line": 62,
+      "rule": "standalone_11_digit",
+      "match_sha256_12": "e240aaa45e21"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-cookie-runtime-2026-11-24.json",
+      "line": 77,
+      "rule": "standalone_11_digit",
+      "match_sha256_12": "e240aaa45e21"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-decrypt-crosschat-2026-11-24.json",
+      "line": 351,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "0c10f80eb6be"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-decrypt-crosschat-2026-11-24.json",
+      "line": 386,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "38922b43b8cf"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-decrypt-crosschat-2026-11-24.json",
+      "line": 422,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "38922b43b8cf"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-decrypt-crosschat-2026-11-24.json",
+      "line": 458,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "38922b43b8cf"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-decrypt-crosschat-2026-11-24.json",
+      "line": 493,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "9adbbd9a6138"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-decrypt-crosschat-2026-11-24.json",
+      "line": 533,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "ffb34a0cf929"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-decrypt-crosschat-2026-11-24.json",
+      "line": 568,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "b8832ba9e7b9"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-decrypt-crosschat-2026-11-24.json",
+      "line": 613,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "593ce6d35351"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-decrypt-crosschat-2026-11-24.json",
+      "line": 658,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "75a474fd026f"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-decrypt-crosschat-2026-11-24.json",
+      "line": 703,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "a117288688ad"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-decrypt-crosschat-2026-11-24.json",
+      "line": 748,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "51529e561ac5"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-decrypt-crosschat-2026-11-24.json",
+      "line": 793,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "a117288688ad"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-decrypt-crosschat-2026-11-24.json",
+      "line": 838,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "a117288688ad"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-expert-gate-2026-11-24.json",
+      "line": 83,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "3d6e7819bd51"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-expert-gate-2026-11-24.json",
+      "line": 117,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "3d6e7819bd51"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-expert-gate-2026-11-24.json",
+      "line": 151,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "3d6e7819bd51"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-expert-gate-2026-11-24.json",
+      "line": 185,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "3d6e7819bd51"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-runtime-probe-2026-11-24.json",
+      "line": 389,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "eff2fc2de03e"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-runtime-probe-2026-11-24.json",
+      "line": 434,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "eff2fc2de03e"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-runtime-probe-2026-11-24.json",
+      "line": 479,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "eff2fc2de03e"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-runtime-probe-2026-11-24.json",
+      "line": 524,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "eff2fc2de03e"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-runtime-probe-2026-11-24.json",
+      "line": 569,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "eff2fc2de03e"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-runtime-probe-2026-11-24.json",
+      "line": 616,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "eff2fc2de03e"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-runtime-probe-2026-11-24.json",
+      "line": 667,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "eff2fc2de03e"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-runtime-probe-2026-11-24.json",
+      "line": 712,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "eff2fc2de03e"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-runtime-probe-2026-11-24.json",
+      "line": 757,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "eff2fc2de03e"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-runtime-probe-2026-11-24.json",
+      "line": 802,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "eff2fc2de03e"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-runtime-probe-2026-11-24.json",
+      "line": 847,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "eff2fc2de03e"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-runtime-probe-2026-11-24.json",
+      "line": 894,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "eff2fc2de03e"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-runtime-probe-2026-11-24.json",
+      "line": 942,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "953374b65cb6"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-runtime-probe-2026-11-24.json",
+      "line": 995,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "804712687970"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-runtime-probe-2026-11-24.json",
+      "line": 1047,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "2159f984c421"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-runtime-probe-2026-11-24.json",
+      "line": 1101,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "a641a83eb50f"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-runtime-probe-2026-11-24.json",
+      "line": 1152,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "750b6b26d96f"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-runtime-probe-2026-11-24.json",
+      "line": 1202,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "9460b315c84d"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-runtime-probe-2026-11-24.json",
+      "line": 1239,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "468c9a101abb"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-runtime-probe-2026-11-24.json",
+      "line": 1275,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "5091d137e09a"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-runtime-probe-2026-11-24.json",
+      "line": 1318,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "6e9d26656fc8"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-runtime-probe-2026-11-24.json",
+      "line": 1361,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "e3afeb7f07db"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-runtime-probe-2026-11-24.json",
+      "line": 1403,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "b83aaaa181db"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-runtime-probe-2026-11-24.json",
+      "line": 1466,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "eff2fc2de03e"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-runtime-probe-2026-11-24.json",
+      "line": 1514,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "08f62a6c8a9d"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-runtime-probe-2026-11-24.json",
+      "line": 1566,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "953374b65cb6"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-runtime-probe-2026-11-24.json",
+      "line": 1608,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "17dd65dc5914"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-runtime-probe-2026-11-24.json",
+      "line": 1656,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "8d65fe39e642"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-runtime-probe-2026-11-24.json",
+      "line": 1689,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "212958369d59"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-runtime-probe-2026-11-24.json",
+      "line": 1725,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "212958369d59"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-runtime-probe-2026-11-24.json",
+      "line": 1761,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "212958369d59"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-runtime-probe-2026-11-24.json",
+      "line": 1796,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "212958369d59"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-runtime-probe-2026-11-24.json",
+      "line": 1828,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "9133dddc8ff9"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-runtime-probe-2026-11-24.json",
+      "line": 1857,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "9133dddc8ff9"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-runtime-probe-2026-11-24.json",
+      "line": 1885,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "8c183d8e2e7c"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-runtime-probe-2026-11-24.json",
+      "line": 1914,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "8c183d8e2e7c"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-runtime-probe-2026-11-24.json",
+      "line": 1941,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "dc667e575b07"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-runtime-probe-2026-11-24.json",
+      "line": 1973,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "dc667e575b07"
+    },
+    {
+      "file": "kecom-security-audit-2026-11-20/evidence/round3/r3-runtime-probe-2026-11-24.json",
+      "line": 2004,
+      "rule": "generic_hex_64",
+      "match_sha256_12": "3d6e7819bd51"
+    }
+  ],
+  "passed": false,
+  "self_artifact_recheck_passed": true
+}

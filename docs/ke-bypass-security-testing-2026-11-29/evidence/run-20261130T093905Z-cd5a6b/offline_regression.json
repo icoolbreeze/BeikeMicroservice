@@ -1,0 +1,141 @@
+{
+ "probe": "bypass_offline_regression",
+ "run_id": "run-20261130T093905Z-cd5a6b",
+ "generated_at_utc": "2026-11-30T09:39:06+00:00",
+ "scope": "loopback HTTP + injected opener fakes + tempdir gate; no .env, no enterprise targets, no real credentials",
+ "total": 26,
+ "passed_count": 26,
+ "failed_count": 0,
+ "cases": [
+  {
+   "case": "cross_host_302_to_logout_blocked",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "case": "logout_never_requested_on_server",
+   "passed": true,
+   "detail": "['/begin']"
+  },
+  {
+   "case": "redirect_loop_blocked",
+   "passed": true,
+   "detail": "[('/loop-a', 'followed_after_review'), ('/loop-b', 'blocked_redirect_loop')]"
+  },
+  {
+   "case": "max_hops_blocked",
+   "passed": true,
+   "detail": "hops=4"
+  },
+  {
+   "case": "external_redirect_blocked",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "case": "cross_host_follow_attribution",
+   "passed": true,
+   "detail": "final=localhost cookies=['terminal_token']"
+  },
+  {
+   "case": "entry_hop_has_no_terminal_cookie",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "case": "wrapped_cert_error_classified_with_diagnostic",
+   "passed": true,
+   "detail": "calls=2 chain=['strict_failed', 'diagnostic_unverified']"
+  },
+  {
+   "case": "diagnostic_failure_recorded",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "case": "ssleof_no_diagnostic_retry",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "case": "json_without_content_type_parsed",
+   "passed": true,
+   "detail": "{\"classification\": \"error_envelope\", \"classification_confidence\": \"high\", \"login_page\": false, \"login_gate\": null, \"page_title\": null, \"markers\": [\"auth_required_business_code\"], \"json_parsed_without_content_type\": true, \"json_shape\": {\"errno\": 401, \"errmsg\": \"str\", \"data\": null}, \"business_codes\": "
+  },
+  {
+   "case": "classify_login_page",
+   "passed": true,
+   "detail": "login_page"
+  },
+  {
+   "case": "classify_risk_control_challenge",
+   "passed": true,
+   "detail": "risk_control_challenge"
+  },
+  {
+   "case": "classify_app_shell_html",
+   "passed": true,
+   "detail": "app_shell_html"
+  },
+  {
+   "case": "classify_public_html",
+   "passed": true,
+   "detail": "public_html"
+  },
+  {
+   "case": "pii_and_raw_values_not_retained",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "case": "origin_error_not_rbac",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "case": "no_id_404_not_authz",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "case": "evidence_write_refuses_overwrite",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "case": "gate_detects_synthetic_phone",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "case": "gate_no_whole_line_exemption",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "case": "gate_span_exemption_and_unrelated_hex_flagged",
+   "passed": true,
+   "detail": "[('generic_hex_64', 'a0fab1377f49', 2)]"
+  },
+  {
+   "case": "gate_email_domain_boundary",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "case": "gate_failure_output_has_no_raw_values",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "case": "gate_self_artifact_recheck",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "case": "gate_reserved_emails_accepted",
+   "passed": true,
+   "detail": "{\n  \"file_count\": 1,\n  \"excluded_artifacts\": 0,\n  \"findings\": 0,\n  \"self_artifact_recheck_passed\": true,\n  \"passed\": true\n}\n"
+  }
+ ]
+}

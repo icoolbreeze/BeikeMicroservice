@@ -1,0 +1,95 @@
+{
+ "probe": "bypass_targeted_recollect_2026-11-30",
+ "schema_version": "2026-11-30-v2-safe-redirect",
+ "run_id": "run-20261130T094208Z-9a8c7d",
+ "generated_at_utc": "2026-11-30T09:42:24+00:00",
+ "vantage": "workstation_egress_anonymous_no_cookies",
+ "doh": "archived_2026-11-29_classifications_reused_no_new_doh_queries",
+ "method": "anonymous GET only; no cookies/bearer; no POST; no enumeration",
+ "cohorts_selected": [
+  "t0"
+ ],
+ "totals": {
+  "planned": 1,
+  "sent_urlopen_calls": 1,
+  "ok": 0,
+  "transport_error": 1
+ },
+ "blocked_cohorts": [
+  {
+   "cohort": "readonly_post_with_session",
+   "targets": [
+    "xiaobei /web/loginUser/info (POST 自信息查询)"
+   ],
+   "blocker": "B01/B02：本机无独立受控员工会话来源；共享 CRM/归档会话不得注销或复用，按边界不发送，待独立会话窗口",
+   "requests_sent": 0
+  },
+  {
+   "cohort": "w5_w6_server_vantage",
+   "targets": [
+    "beike-server 内网视点 38 端点"
+   ],
+   "blocker": "本机执行环境无法代表服务器内网视点；v2 脚本已就绪，待服务器侧运行窗口，不以此 workstation 结果冒充视点 S",
+   "requests_sent": 0
+  }
+ ],
+ "records": [
+  {
+   "cohort": "t0",
+   "host": "test-login.ke.com",
+   "path": "/authentication/sdk/init",
+   "note": "出口诊断：已知 200 小页面",
+   "result": {
+    "ok": false,
+    "run_id": "run-20261130T094208Z-9a8c7d",
+    "entry_url_safe": {
+     "scheme": "https",
+     "host": "test-login.ke.com",
+     "path": "/authentication/sdk/init"
+    },
+    "chain": [
+     {
+      "seq": 0,
+      "attempt_id": "t0-test-login-ke-com--authentication-sdk-init-h0",
+      "method": "GET",
+      "scheme": "https",
+      "host": "test-login.ke.com",
+      "path": "/authentication/sdk/init",
+      "decision": "transport_error",
+      "error_class": "SSLEOFError"
+     }
+    ],
+    "final_status": null,
+    "final_host": null,
+    "final_path": null,
+    "final_url_safe": null,
+    "host_changed": false,
+    "hop_count": 1,
+    "blocked_reason": null,
+    "tls_verify_failed": false,
+    "tls_diagnostic_retry": false,
+    "urlopen_calls": 1,
+    "error_class": "SSLEOFError",
+    "error_chain": [
+     "URLError",
+     "SSLEOFError"
+    ],
+    "error_generic": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)",
+    "classification": {
+     "classification": "transport_error",
+     "classification_confidence": "high",
+     "error_class": "SSLEOFError",
+     "error_chain": [
+      "URLError",
+      "SSLEOFError"
+     ],
+     "authz_signal": "none"
+    },
+    "headers": null,
+    "set_cookies": [],
+    "body_bytes": null
+   },
+   "checked_at_utc": "2026-11-30T09:42:24+00:00"
+  }
+ ]
+}

@@ -1,6 +1,270 @@
 {
-  "generated_at_utc": "2026-11-28T06:16:38.516048+00:00",
-  "schema_version": "phase3_v1",
+  "generated_at_utc": "2026-11-29T02:58:42.344067+00:00",
+  "schema_version": "phase3_v1.1_calibrated",
+  "calibration_meta": {
+    "base_schema_version": "phase3_v1",
+    "calibration_version": "2026-11-28_r2",
+    "calibration_sources": [
+      "04-independent-review-2026-11-28.md",
+      "05-correction-verification-2026-11-28.md"
+    ],
+    "preferred_authoritative_view": "calibrated_review_view",
+    "legacy_compatibility_policy": "保留全部 phase3_v1 历史分级与既有顶层/逐站字段以兼容历史追溯；下游 Agent 与脚本应优先读取 calibrated_review_view 及逐站校准字段（direct_tested、intranet_tested、network_observation_status、screen_accessible_hard_rejected、screen_accessible_non_ab、screen_needs_browser_queue_non_ab）。",
+    "legacy_fields": {
+      "deep_profiled_sites[*].network_exposure": {
+        "status": "legacy",
+        "issue": "将 76 个无 direct_profile 的内网观测 A/B 入口与 4 个双网实测公网失败入口混标为 intranet_only_usable。",
+        "replacement": "deep_profiled_sites[*].network_observation_status, direct_tested, intranet_tested"
+      },
+      "accounting_reconciliation.availability_totals.intranet_only_usable_ab": {
+        "status": "legacy",
+        "issue": "80 为内网观测 A/B 入口数，不能证明仅限内网访问（其中 76 站公网未测）。",
+        "replacement": "calibrated_review_view.network_ab_breakdown"
+      },
+      "accounting_reconciliation.availability_totals.usable_ab_unique_entities_after_redirect_dedup": {
+        "status": "legacy",
+        "issue": "89 仅为两组终态重定向合并后的候选入口组，尚未按系统所有者/产品标识核验独立系统实体。",
+        "replacement": "calibrated_review_view.candidate_entry_groups_after_redirect_dedup"
+      },
+      "accounting_reconciliation.confirmed_28_reconciliation.unique_usable_entities_after_dedup": {
+        "status": "legacy",
+        "issue": "24/89 = 27.0% 仅代表本轮门户抽样样本覆盖率，非全企业覆盖率。",
+        "replacement": "calibrated_review_view.sample_coverage_of_original_28"
+      },
+      "deep_profiled_sites[*].is_screen_hard_false_pass": {
+        "status": "legacy",
+        "issue": "旧标志混入了 12 个原标签为 spa_shell_needs_browser 的目标（未曾被快筛判通过）。",
+        "replacement": "deep_profiled_sites[*].screen_accessible_hard_rejected, screen_accessible_non_ab, screen_needs_browser_queue_non_ab"
+      },
+      "phase2b_p1p2_summary_stats.hard_false_pass_count": {
+        "status": "legacy",
+        "issue": "31/72 为复核队列终态 D–G，快筛判可访问项（47 站）硬拒绝为 19/47 = 40.43%。",
+        "replacement": "calibrated_review_view.screen_calibrated_matrix"
+      }
+    }
+  },
+  "calibrated_review_view": {
+    "candidate_entry_groups_after_redirect_dedup": 89,
+    "candidate_entry_groups_note": "91 个原判 A/B 入口按两组已观测终态重定向（ke.link.lianjia.com->ke.deyoulife.com、link.lianjia.com->shouye.link.lianjia.com）合并后为 89 个候选业务入口组；尚未按系统所有者、产品标识、权限模型、租户或部署边界核验独立系统实体。",
+    "sample_coverage_of_original_28": {
+      "ratio_text": "24/89 = 27.0%",
+      "original_28_retained_candidate_groups": 24,
+      "sample_candidate_entry_groups": 89,
+      "coverage_percent": 27.0,
+      "net_new_candidate_entry_groups": 65,
+      "scope_note": "仅为原 28 入口清单（纠偏后余 24 个候选业务入口组 / 25 个入口主机）对本轮七大员工门户抽样样本 89 个候选业务入口组的样本覆盖率，不是对全企业系统总量的覆盖率。"
+    },
+    "network_observation_status_counts": {
+      "direct_failed_intranet_hip_blocked": 1,
+      "dual_network_direct_failed_intranet_ab": 4,
+      "dual_network_hip_blocked": 4,
+      "intranet_ab_direct_untested": 76,
+      "intranet_hip_blocked_direct_untested": 18,
+      "public_direct_ab": 11,
+      "restricted_or_unavailable": 42
+    },
+    "network_ab_breakdown": {
+      "total_original_ab": 91,
+      "public_direct_ab": 11,
+      "intranet_observed_ab": 80,
+      "direct_untested": 76,
+      "direct_failed_intranet_b": 4,
+      "public_direct_ab_hosts": [
+        "aiglasses.ke.com",
+        "chatbi.ke.com",
+        "helper.ke.com",
+        "is-prod.ke.com",
+        "letsai.ke.com",
+        "listing-de.ke.com",
+        "luoshu.ke.com",
+        "m-jury.ke.com",
+        "moma.ke.com",
+        "wandou.ke.com",
+        "xiaobei.ke.com"
+      ],
+      "direct_untested_hosts": [
+        "admin-huaqiao.ke.com",
+        "apollo.portal.life.ke.com",
+        "b.ke.com",
+        "bfa.ke.com",
+        "biz-data.ke.com",
+        "brand.ke.com",
+        "budget-control.ke.com",
+        "cloud.intra.ke.com",
+        "clue.a.ke.com",
+        "cms-tv.ke.com",
+        "cms.newhouse-bd.ke.com",
+        "codin.ke.com",
+        "compass.ke.com",
+        "content.lianjia.com",
+        "contract.ke.com",
+        "data.ke.com",
+        "deal.fang.lianjia.com",
+        "easy.intra.lianjia.com",
+        "family.ke.com",
+        "fast.ke.com",
+        "flint.lianjia.com",
+        "gte.lianjia.com",
+        "haoma.lianjia.com",
+        "heimingdan.lianjia.com",
+        "hetong.link.lianjia.com",
+        "homeworld.ke.com",
+        "house.link.lianjia.com",
+        "hr.ke.com",
+        "intcms.jiaoyi.lianjia.com",
+        "ishop.lianjia.com",
+        "its.ke.com",
+        "its.lianjia.com",
+        "kaoqin.hr.ke.com",
+        "ke-map.ke.com",
+        "ke.deyoulife.com",
+        "ke.link.lianjia.com",
+        "kemcc.ke.com",
+        "kepler.ke.com",
+        "lcm.ke.com",
+        "lead.ke.com",
+        "lease-pz.link.lianjia.com",
+        "limu.ke.com",
+        "link.fang.lianjia.com",
+        "link.lianjia.com",
+        "liulian.ke.com",
+        "loushu.lianjia.com",
+        "m-intelligencecampus-hq.ke.com",
+        "mcg.ke.com",
+        "mknow.ke.com",
+        "mobile.lianjia.com",
+        "mzichan.ke.com",
+        "newhouse-cps.ke.com",
+        "nltx.ke.com",
+        "notice.ke.com",
+        "odin.ke.com",
+        "pay.ke.com",
+        "profile.ke.com",
+        "recruit.ke.com",
+        "resume-agc.ke.com",
+        "risk-platform.ke.com",
+        "rulemanage.ke.com",
+        "salary-middle.ke.com",
+        "salary-monitor.ke.com",
+        "salary-tax.ke.com",
+        "shouye.link.lianjia.com",
+        "storm.link.lianjia.com",
+        "study.ke.com",
+        "trusteeship.link.lianjia.com",
+        "user-ntcs.gte.lianjia.com",
+        "vote-admin.ke.com",
+        "wen.ke.com",
+        "workflow.lianjia.com",
+        "wrule.ke.com",
+        "xiaoxi.link.lianjia.com",
+        "xinchou.ke.com",
+        "xinfang.a.ke.com"
+      ],
+      "direct_failed_intranet_b_hosts": [
+        "chat-excel.ke.com",
+        "jixiao.ke.com",
+        "ketest-pro.ke.com",
+        "speechhub.ke.com"
+      ],
+      "note": "80 个内网观测 A/B 入口中 76 站没有 direct_profile（公网未测），不得判定为公网不可用；仅 chat-excel、jixiao、ketest-pro、speechhub 4 站记录了本次测试环境下公网失败、内网进入 B 类页面的可达性差异。"
+    },
+    "hip_breakdown": {
+      "total": 23,
+      "both_networks_hip": 4,
+      "direct_failed_intranet_hip": 1,
+      "direct_untested_intranet_hip": 18,
+      "both_networks_hip_hosts": [
+        "ai-sec.ke.com",
+        "bella.ke.com",
+        "jianli.ke.com",
+        "opengpt.ke.com"
+      ],
+      "direct_failed_intranet_hip_hosts": [
+        "app-fly.ke.com"
+      ],
+      "direct_untested_intranet_hip_hosts": [
+        "case-legal.ke.com",
+        "chip.ke.com",
+        "company-legal.ke.com",
+        "e-contract.ke.com",
+        "ganbu.ke.com",
+        "gongyi.ke.com",
+        "homeworld-front.ke.com",
+        "inrecruit.ke.com",
+        "legal-compliance.ke.com",
+        "lingjing.ke.com",
+        "meeting-assistant.ke.com",
+        "newcms.fang.lianjia.com",
+        "okr.ke.com",
+        "ones.ke.com",
+        "pan.fang.lianjia.com",
+        "profile-h5.ke.com",
+        "report.ke.com",
+        "spi.ke.com"
+      ],
+      "note": "23 个 HIP 终态中仅 4 站双网均明确记录 HIP 拒绝；app-fly.ke.com 为公网建连失败、内网 HIP 拒绝；其余 18 站公网未测。"
+    },
+    "screen_calibrated_matrix": {
+      "accessible_verified_or_page": {
+        "total": 47,
+        "grade_counts": {
+          "A": 6,
+          "B": 15,
+          "C": 7,
+          "D": 10,
+          "E": 8,
+          "F": 1,
+          "G": 0
+        },
+        "ab_count": 21,
+        "c_count": 7,
+        "hard_rejected_defg_count": 19,
+        "hard_rejection_rate_percent": 40.43,
+        "hard_rejection_display": "19/47 = 40.43%",
+        "non_ab_count": 26,
+        "non_ab_rate_percent": 55.32,
+        "non_ab_display": "26/47 = 55.32%"
+      },
+      "spa_shell_needs_browser": {
+        "total": 25,
+        "grade_counts": {
+          "A": 2,
+          "B": 7,
+          "C": 4,
+          "D": 3,
+          "E": 6,
+          "F": 2,
+          "G": 1
+        },
+        "ab_count": 9,
+        "c_count": 4,
+        "defg_count": 12,
+        "non_ab_count": 16,
+        "note": "该 25 站原快筛标签本即为 spa_shell_needs_browser（待浏览器确认），未曾判通过，不计入快筛假通过率。"
+      },
+      "browser_queue_total": {
+        "total": 72,
+        "ab_count": 30,
+        "c_count": 11,
+        "defg_count": 31,
+        "defg_rate_percent": 43.06,
+        "defg_display": "31/72 = 43.06%",
+        "non_ab_count": 42,
+        "non_ab_rate_percent": 58.33
+      }
+    },
+    "legacy_field_notices": {
+      "guidance": "旧字段均保留为历史兼容（legacy），下游 Agent 与脚本应以 calibrated_review_view 与逐站校准字段为准，不再沿用旧语义。",
+      "deprecated_or_legacy_fields": {
+        "network_exposure=\"intranet_only_usable\"": "legacy：含 76 站公网未测，请改用 network_observation_status 与 direct_tested / intranet_tested。",
+        "intranet_only_usable_ab": "legacy：80 为内网观测 A/B 数，请改用 calibrated_review_view.network_ab_breakdown。",
+        "usable_ab_unique_entities_after_redirect_dedup": "legacy：89 为重定向合并后候选入口组，尚未核验独立系统实体，请改用 calibrated_review_view.candidate_entry_groups_after_redirect_dedup。",
+        "unique_usable_entities_after_dedup": "legacy：24/89=27.0% 为本轮门户抽样样本覆盖率，请改用 calibrated_review_view.sample_coverage_of_original_28。",
+        "is_screen_hard_false_pass": "legacy：混入 12 个 spa_shell_needs_browser 目标，请改用 screen_accessible_hard_rejected（19）、screen_accessible_non_ab（26）、screen_needs_browser_queue_non_ab（16）及 calibrated_review_view.screen_calibrated_matrix。",
+        "hard_false_pass_count": "legacy：31 为复核队列总 D–G 数，请改用 calibrated_review_view.screen_calibrated_matrix。"
+      }
+    }
+  },
   "accounting_reconciliation": {
     "raw_profile_rows": {
       "site_profiles_2a_jsonl": 22,
@@ -43,6 +307,7 @@
       "G": 5
     },
     "availability_totals": {
+      "_legacy_notice": "legacy 兼容汇总区：usable_ab_unique_entities_after_redirect_dedup=89 为未核验独立实体的候选入口组；intranet_only_usable_ab=80 为内网观测 A/B 入口总数（含 76 站公网未测）；请优先以 calibrated_review_view 为准。",
       "usable_ab_hosts": 91,
       "usable_ab_unique_entities_after_redirect_dedup": 89,
       "redirect_consolidated_pairs_in_usable_ab": [
@@ -67,6 +332,7 @@
       "intranet_only_reachable_abc": 94
     },
     "confirmed_28_reconciliation": {
+      "_legacy_notice": "legacy 兼容汇总区：unique_usable_entities_after_dedup=24 对应本轮门户抽样样本覆盖率 24/89=27.0%，非全企业覆盖率；请以 calibrated_review_view.sample_coverage_of_original_28 为准。",
       "original_confirmed_count": 28,
       "phase2_grade_counts": {
         "A": 17,
@@ -93,6 +359,7 @@
       }
     },
     "net_new_discovery_summary": {
+      "_legacy_notice": "legacy 兼容汇总区：new_unique_usable_entities_after_dedup=65 为本轮样本候选入口组净新增数，尚未按系统所有者核验独立系统实体；请以 calibrated_review_view 为准。",
       "newly_deep_profiled_hosts": 128,
       "new_grade_counts": {
         "A": 21,
@@ -192,7 +459,7 @@
       "final_grade": "B",
       "direct_http": null,
       "intranet_http": 200,
-      "intranet_final_url": "https://ketest-pro.ke.com/#/auth?s=nj6ip3lfdbqi0ua9o7y9usplu3qtz7lu&n=897eb744-72ec-4560-a07d-9920b3203264"
+      "intranet_final_url": "https://ketest-pro.ke.com/#/auth?s=[REDACTED]&n=[REDACTED]"
     },
     {
       "host": "opengpt.ke.com",
@@ -216,6 +483,7 @@
     }
   ],
   "phase2b_p1p2_summary_stats": {
+    "_legacy_notice": "legacy 兼容汇总区：hard_false_pass_count=31 混入了 12 个原标签为 spa_shell_needs_browser 的目标；快筛判可访问 47 站硬拒绝 19/47 (40.43%) 与 SPA 队列分流请以 calibrated_review_view.screen_calibrated_matrix 为准。",
     "screen_total": 89,
     "screen_verdict_counts": {
       "accessible_verified_or_page": 47,
@@ -1259,6 +1527,9 @@
       "final_batch": "2B-1",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "restricted_or_unavailable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "restricted_or_unavailable",
       "direct_verdict": null,
       "intranet_verdict": "denied_403",
       "dual_network_tested": false,
@@ -1400,6 +1671,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal",
@@ -1439,6 +1713,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -1563,6 +1840,9 @@
       "screen_verdict": "accessible_verified_or_page",
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "hr_portal"
@@ -1590,6 +1870,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "restricted_or_unavailable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "restricted_or_unavailable",
       "direct_verdict": null,
       "intranet_verdict": "denied_403",
       "dual_network_tested": false,
@@ -1712,6 +1995,9 @@
       "screen_verdict": "accessible_verified_or_page",
       "is_screen_false_pass": true,
       "is_screen_hard_false_pass": true,
+      "screen_accessible_hard_rejected": true,
+      "screen_accessible_non_ab": true,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "hr_portal"
@@ -1739,6 +2025,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "restricted_or_unavailable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "restricted_or_unavailable",
       "direct_verdict": null,
       "intranet_verdict": "login_required",
       "dual_network_tested": false,
@@ -1807,6 +2096,9 @@
       "screen_verdict": "spa_shell_needs_browser",
       "is_screen_false_pass": true,
       "is_screen_hard_false_pass": true,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": true,
       "hub_appearances": {
         "hub_keys": [
           "hr_portal"
@@ -1835,6 +2127,9 @@
       "final_batch": "2B-1",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "hip_blocked",
+      "direct_tested": true,
+      "intranet_tested": true,
+      "network_observation_status": "dual_network_hip_blocked",
       "direct_verdict": "denied_403",
       "intranet_verdict": "denied_403",
       "dual_network_tested": true,
@@ -1916,6 +2211,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "ai_portal"
@@ -1943,6 +2241,9 @@
       "final_batch": "2A",
       "final_network_mode": "direct_local",
       "network_exposure": "public_direct_usable",
+      "direct_tested": true,
+      "intranet_tested": false,
+      "network_observation_status": "public_direct_ab",
       "direct_verdict": "authenticated_page",
       "intranet_verdict": null,
       "dual_network_tested": false,
@@ -2031,6 +2332,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "ai_portal"
@@ -2058,6 +2362,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_verified",
       "dual_network_tested": false,
@@ -2233,6 +2540,9 @@
       "screen_verdict": "accessible_verified_or_page",
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal"
@@ -2261,6 +2571,9 @@
       "final_batch": "2B-1",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "hip_blocked",
+      "direct_tested": true,
+      "intranet_tested": true,
+      "network_observation_status": "direct_failed_intranet_hip_blocked",
       "direct_verdict": "direct_blocked_handoff_2b",
       "intranet_verdict": "denied_403",
       "dual_network_tested": true,
@@ -2387,6 +2700,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal",
@@ -2419,6 +2735,9 @@
       "final_batch": "2A",
       "final_network_mode": "direct_local",
       "network_exposure": "restricted_or_unavailable",
+      "direct_tested": true,
+      "intranet_tested": false,
+      "network_observation_status": "restricted_or_unavailable",
       "direct_verdict": "authenticated_page",
       "intranet_verdict": null,
       "dual_network_tested": false,
@@ -2574,6 +2893,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [],
         "hub_names": [],
@@ -2593,6 +2915,9 @@
       "final_batch": "2B-P0",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_verified",
       "dual_network_tested": false,
@@ -2721,6 +3046,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal"
@@ -2748,6 +3076,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "restricted_or_unavailable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "restricted_or_unavailable",
       "direct_verdict": null,
       "intranet_verdict": "denied_403",
       "dual_network_tested": false,
@@ -2861,6 +3192,9 @@
       "screen_verdict": "accessible_verified_or_page",
       "is_screen_false_pass": true,
       "is_screen_hard_false_pass": true,
+      "screen_accessible_hard_rejected": true,
+      "screen_accessible_non_ab": true,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "hr_portal"
@@ -2889,6 +3223,9 @@
       "final_batch": "2B-1",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "hip_blocked",
+      "direct_tested": true,
+      "intranet_tested": true,
+      "network_observation_status": "dual_network_hip_blocked",
       "direct_verdict": "denied_403",
       "intranet_verdict": "denied_403",
       "dual_network_tested": true,
@@ -2970,6 +3307,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "ai_portal"
@@ -3003,6 +3343,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -3119,6 +3462,9 @@
       "screen_verdict": "accessible_verified_or_page",
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal",
@@ -3148,6 +3494,9 @@
       "final_batch": "2B-P0",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -3290,6 +3639,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal"
@@ -3317,6 +3669,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "restricted_or_unavailable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "restricted_or_unavailable",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -3406,6 +3761,9 @@
       "screen_verdict": "accessible_verified_or_page",
       "is_screen_false_pass": true,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": true,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal"
@@ -3433,6 +3791,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "restricted_or_unavailable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "restricted_or_unavailable",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -3521,6 +3882,9 @@
       "screen_verdict": "accessible_verified_or_page",
       "is_screen_false_pass": true,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": true,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal",
@@ -3552,6 +3916,9 @@
       "final_batch": "2B-1",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_verified",
       "dual_network_tested": false,
@@ -3717,6 +4084,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal",
@@ -3747,6 +4117,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_verified",
       "dual_network_tested": false,
@@ -3888,6 +4261,9 @@
       "screen_verdict": "accessible_verified_or_page",
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal",
@@ -3917,6 +4293,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "restricted_or_unavailable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "restricted_or_unavailable",
       "direct_verdict": null,
       "intranet_verdict": "denied_403",
       "dual_network_tested": false,
@@ -4129,6 +4508,9 @@
       "screen_verdict": "spa_shell_needs_browser",
       "is_screen_false_pass": true,
       "is_screen_hard_false_pass": true,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": true,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal",
@@ -4160,6 +4542,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "hip_blocked",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_hip_blocked_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "denied_403",
       "dual_network_tested": false,
@@ -4223,6 +4608,9 @@
       "screen_verdict": "spa_shell_needs_browser",
       "is_screen_false_pass": true,
       "is_screen_hard_false_pass": true,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": true,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal",
@@ -4252,6 +4640,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "restricted_or_unavailable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "restricted_or_unavailable",
       "direct_verdict": null,
       "intranet_verdict": "denied_403",
       "dual_network_tested": false,
@@ -4386,6 +4777,9 @@
       "screen_verdict": "accessible_verified_or_page",
       "is_screen_false_pass": true,
       "is_screen_hard_false_pass": true,
+      "screen_accessible_hard_rejected": true,
+      "screen_accessible_non_ab": true,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "hr_portal"
@@ -4414,6 +4808,9 @@
       "final_batch": "2B-1",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": true,
+      "intranet_tested": true,
+      "network_observation_status": "dual_network_direct_failed_intranet_ab",
       "direct_verdict": "direct_blocked_handoff_2b",
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": true,
@@ -4499,6 +4896,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "ai_portal"
@@ -4526,6 +4926,9 @@
       "final_batch": "2A",
       "final_network_mode": "direct_local",
       "network_exposure": "public_direct_usable",
+      "direct_tested": true,
+      "intranet_tested": false,
+      "network_observation_status": "public_direct_ab",
       "direct_verdict": "authenticated_page",
       "intranet_verdict": null,
       "dual_network_tested": false,
@@ -4670,6 +5073,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "ai_portal"
@@ -4697,6 +5103,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "hip_blocked",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_hip_blocked_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "denied_403",
       "dual_network_tested": false,
@@ -4760,6 +5169,9 @@
       "screen_verdict": "spa_shell_needs_browser",
       "is_screen_false_pass": true,
       "is_screen_hard_false_pass": true,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": true,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal"
@@ -4787,6 +5199,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_verified",
       "dual_network_tested": false,
@@ -4939,6 +5354,9 @@
       "screen_verdict": "accessible_verified_or_page",
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal"
@@ -4968,6 +5386,9 @@
       "final_batch": "2B-1",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_verified",
       "dual_network_tested": false,
@@ -5128,6 +5549,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "newhouse_top_nav",
@@ -5160,6 +5584,9 @@
       "final_batch": "2B-P0",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -5245,6 +5672,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal"
@@ -5274,6 +5704,9 @@
       "final_batch": "2B-P0",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -5391,6 +5824,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal"
@@ -5419,6 +5855,9 @@
       "final_batch": "2B-1",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "restricted_or_unavailable",
+      "direct_tested": true,
+      "intranet_tested": true,
+      "network_observation_status": "restricted_or_unavailable",
       "direct_verdict": "direct_blocked_handoff_2b",
       "intranet_verdict": "error",
       "dual_network_tested": true,
@@ -5500,6 +5939,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "ai_portal"
@@ -5527,6 +5969,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_verified",
       "dual_network_tested": false,
@@ -5656,6 +6101,9 @@
       "screen_verdict": "spa_shell_needs_browser",
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal",
@@ -5686,6 +6134,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "hip_blocked",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_hip_blocked_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "denied_403",
       "dual_network_tested": false,
@@ -5749,6 +6200,9 @@
       "screen_verdict": "accessible_verified_or_page",
       "is_screen_false_pass": true,
       "is_screen_hard_false_pass": true,
+      "screen_accessible_hard_rejected": true,
+      "screen_accessible_non_ab": true,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal",
@@ -5778,6 +6232,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -5899,6 +6356,9 @@
       "screen_verdict": "spa_shell_needs_browser",
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal"
@@ -5927,6 +6387,9 @@
       "final_batch": "2B-P0",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_verified",
       "dual_network_tested": false,
@@ -6023,6 +6486,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal"
@@ -6050,6 +6516,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -6218,6 +6687,9 @@
       "screen_verdict": "accessible_verified_or_page",
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "hr_portal"
@@ -6245,6 +6717,9 @@
       "final_batch": "2B-P0",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -6332,6 +6807,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal"
@@ -6361,6 +6839,9 @@
       "final_batch": "2B-P0",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_verified",
       "dual_network_tested": false,
@@ -6520,6 +7001,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal"
@@ -6547,6 +7031,9 @@
       "final_batch": "2B-P0",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "hip_blocked",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_hip_blocked_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "denied_403",
       "dual_network_tested": false,
@@ -6610,6 +7097,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal"
@@ -6637,6 +7127,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -6750,6 +7243,9 @@
       "screen_verdict": "accessible_verified_or_page",
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal"
@@ -6777,6 +7273,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "restricted_or_unavailable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "restricted_or_unavailable",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -6954,6 +7453,9 @@
       "screen_verdict": "spa_shell_needs_browser",
       "is_screen_false_pass": true,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": true,
       "hub_appearances": {
         "hub_keys": [
           "hr_portal"
@@ -6981,6 +7483,9 @@
       "final_batch": "2B-1",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_verified",
       "dual_network_tested": false,
@@ -7102,6 +7607,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal",
@@ -7151,6 +7659,9 @@
       "final_batch": "2B-P0",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -7303,6 +7814,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal"
@@ -7330,6 +7844,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "restricted_or_unavailable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "restricted_or_unavailable",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -7429,6 +7946,9 @@
       "screen_verdict": "accessible_verified_or_page",
       "is_screen_false_pass": true,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": true,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal",
@@ -7460,6 +7980,9 @@
       "final_batch": "2B-P0",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -7576,6 +8099,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal"
@@ -7603,6 +8129,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "restricted_or_unavailable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "restricted_or_unavailable",
       "direct_verdict": null,
       "intranet_verdict": "login_required",
       "dual_network_tested": false,
@@ -7688,6 +8217,9 @@
       "screen_verdict": "accessible_verified_or_page",
       "is_screen_false_pass": true,
       "is_screen_hard_false_pass": true,
+      "screen_accessible_hard_rejected": true,
+      "screen_accessible_non_ab": true,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal",
@@ -7718,6 +8250,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "hip_blocked",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_hip_blocked_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "denied_403",
       "dual_network_tested": false,
@@ -7781,6 +8316,9 @@
       "screen_verdict": "accessible_verified_or_page",
       "is_screen_false_pass": true,
       "is_screen_hard_false_pass": true,
+      "screen_accessible_hard_rejected": true,
+      "screen_accessible_non_ab": true,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "hr_portal"
@@ -7808,6 +8346,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "hip_blocked",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_hip_blocked_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "denied_403",
       "dual_network_tested": false,
@@ -7871,6 +8412,9 @@
       "screen_verdict": "spa_shell_needs_browser",
       "is_screen_false_pass": true,
       "is_screen_hard_false_pass": true,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": true,
       "hub_appearances": {
         "hub_keys": [
           "hr_portal"
@@ -7898,6 +8442,9 @@
       "final_batch": "2B-P0",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -7989,6 +8536,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal"
@@ -8016,6 +8566,9 @@
       "final_batch": "2B-P0",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -8101,6 +8654,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal"
@@ -8128,6 +8684,9 @@
       "final_batch": "2B-P0",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_verified",
       "dual_network_tested": false,
@@ -8316,6 +8875,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal"
@@ -8343,6 +8905,9 @@
       "final_batch": "2A",
       "final_network_mode": "direct_local",
       "network_exposure": "public_direct_usable",
+      "direct_tested": true,
+      "intranet_tested": false,
+      "network_observation_status": "public_direct_ab",
       "direct_verdict": "authenticated_verified",
       "intranet_verdict": null,
       "dual_network_tested": false,
@@ -8515,6 +9080,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal",
@@ -8568,6 +9136,9 @@
       "final_batch": "2B-1",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_verified",
       "dual_network_tested": false,
@@ -8697,6 +9268,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal",
@@ -8732,6 +9306,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "hip_blocked",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_hip_blocked_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "denied_403",
       "dual_network_tested": false,
@@ -8795,6 +9372,9 @@
       "screen_verdict": "spa_shell_needs_browser",
       "is_screen_false_pass": true,
       "is_screen_hard_false_pass": true,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": true,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal"
@@ -8823,6 +9403,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -8930,6 +9513,9 @@
       "screen_verdict": "spa_shell_needs_browser",
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "hr_portal"
@@ -8957,6 +9543,9 @@
       "final_batch": "2B-1",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_verified",
       "dual_network_tested": false,
@@ -9244,6 +9833,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal",
@@ -9285,6 +9877,9 @@
       "final_batch": "2B-1",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -9474,6 +10069,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal",
@@ -9515,6 +10113,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "restricted_or_unavailable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "restricted_or_unavailable",
       "direct_verdict": null,
       "intranet_verdict": "denied_403",
       "dual_network_tested": false,
@@ -9700,6 +10301,9 @@
       "screen_verdict": "accessible_verified_or_page",
       "is_screen_false_pass": true,
       "is_screen_hard_false_pass": true,
+      "screen_accessible_hard_rejected": true,
+      "screen_accessible_non_ab": true,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "hr_portal"
@@ -9727,6 +10331,9 @@
       "final_batch": "2B-P0",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "restricted_or_unavailable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "restricted_or_unavailable",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -9825,6 +10432,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal"
@@ -9852,6 +10462,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "hip_blocked",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_hip_blocked_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "denied_403",
       "dual_network_tested": false,
@@ -9915,6 +10528,9 @@
       "screen_verdict": "spa_shell_needs_browser",
       "is_screen_false_pass": true,
       "is_screen_hard_false_pass": true,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": true,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal",
@@ -9946,6 +10562,9 @@
       "final_batch": "2B-P0",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -10038,6 +10657,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal"
@@ -10065,6 +10687,9 @@
       "final_batch": "2A",
       "final_network_mode": "direct_local",
       "network_exposure": "public_direct_usable",
+      "direct_tested": true,
+      "intranet_tested": false,
+      "network_observation_status": "public_direct_ab",
       "direct_verdict": "authenticated_page",
       "intranet_verdict": null,
       "dual_network_tested": false,
@@ -10174,6 +10799,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "ai_portal"
@@ -10203,6 +10831,9 @@
       "final_batch": "2B-P0",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -10302,6 +10933,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal"
@@ -10329,6 +10963,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -10488,6 +11125,9 @@
       "screen_verdict": "spa_shell_needs_browser",
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal",
@@ -10519,6 +11159,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -10667,6 +11310,9 @@
       "screen_verdict": "spa_shell_needs_browser",
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal"
@@ -10695,6 +11341,9 @@
       "final_batch": "2B-1",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "hip_blocked",
+      "direct_tested": true,
+      "intranet_tested": true,
+      "network_observation_status": "dual_network_hip_blocked",
       "direct_verdict": "denied_403",
       "intranet_verdict": "denied_403",
       "dual_network_tested": true,
@@ -10776,6 +11425,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "ai_portal"
@@ -10803,6 +11455,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "restricted_or_unavailable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "restricted_or_unavailable",
       "direct_verdict": null,
       "intranet_verdict": "denied_403",
       "dual_network_tested": false,
@@ -10914,6 +11569,9 @@
       "screen_verdict": "accessible_verified_or_page",
       "is_screen_false_pass": true,
       "is_screen_hard_false_pass": true,
+      "screen_accessible_hard_rejected": true,
+      "screen_accessible_non_ab": true,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "hr_portal"
@@ -10942,6 +11600,9 @@
       "final_batch": "2B-1",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": true,
+      "intranet_tested": true,
+      "network_observation_status": "dual_network_direct_failed_intranet_ab",
       "direct_verdict": "direct_blocked_handoff_2b",
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": true,
@@ -11072,6 +11733,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal",
@@ -11114,6 +11778,9 @@
       "final_batch": "2B-1",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -11292,6 +11959,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal",
@@ -11328,6 +11998,9 @@
       "final_batch": "2B-P0",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -11421,6 +12094,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal"
@@ -11448,6 +12124,9 @@
       "final_batch": "2B-1",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_verified",
       "dual_network_tested": false,
@@ -11633,6 +12312,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "newhouse_top_nav",
@@ -11665,6 +12347,9 @@
       "final_batch": "2B-1",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_verified",
       "dual_network_tested": false,
@@ -11853,6 +12538,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal",
@@ -11890,6 +12578,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "restricted_or_unavailable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "restricted_or_unavailable",
       "direct_verdict": null,
       "intranet_verdict": "denied_403",
       "dual_network_tested": false,
@@ -11993,6 +12684,9 @@
       "screen_verdict": "accessible_verified_or_page",
       "is_screen_false_pass": true,
       "is_screen_hard_false_pass": true,
+      "screen_accessible_hard_rejected": true,
+      "screen_accessible_non_ab": true,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "hr_portal"
@@ -12020,6 +12714,9 @@
       "final_batch": "2B-1",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -12137,6 +12834,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [],
         "hub_names": [],
@@ -12156,6 +12856,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -12267,6 +12970,9 @@
       "screen_verdict": "accessible_verified_or_page",
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal",
@@ -12297,6 +13003,9 @@
       "final_batch": "2B-1",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": true,
+      "intranet_tested": true,
+      "network_observation_status": "dual_network_direct_failed_intranet_ab",
       "direct_verdict": "direct_blocked_handoff_2b",
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": true,
@@ -12324,7 +13033,7 @@
         "batch": "2B-1",
         "network_mode": "socks5_tunnel",
         "entry_url": "https://ketest-pro.ke.com/#/keTest-copilot",
-        "final_url": "https://ketest-pro.ke.com/#/auth?s=nj6ip3lfdbqi0ua9o7y9usplu3qtz7lu&n=897eb744-72ec-4560-a07d-9920b3203264",
+        "final_url": "https://ketest-pro.ke.com/#/auth?s=[REDACTED]&n=[REDACTED]",
         "http_status": 200,
         "title": "ketest一站式质量平台",
         "access_verdict": "authenticated_page",
@@ -12349,7 +13058,7 @@
         "elapsed_seconds": 20.07
       },
       "entry_url": "https://ketest-pro.ke.com/#/keTest-copilot",
-      "final_url": "https://ketest-pro.ke.com/#/auth?s=nj6ip3lfdbqi0ua9o7y9usplu3qtz7lu&n=897eb744-72ec-4560-a07d-9920b3203264",
+      "final_url": "https://ketest-pro.ke.com/#/auth?s=[REDACTED]&n=[REDACTED]",
       "final_host": "ketest-pro.ke.com",
       "http_status": 200,
       "title": "ketest一站式质量平台",
@@ -12424,6 +13133,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "ai_portal"
@@ -12451,6 +13163,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -12567,6 +13282,9 @@
       "screen_verdict": "accessible_verified_or_page",
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "hr_portal"
@@ -12594,6 +13312,9 @@
       "final_batch": "2B-P0",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_verified",
       "dual_network_tested": false,
@@ -12716,6 +13437,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal"
@@ -12743,6 +13467,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "restricted_or_unavailable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "restricted_or_unavailable",
       "direct_verdict": null,
       "intranet_verdict": "denied_403",
       "dual_network_tested": false,
@@ -12900,6 +13627,9 @@
       "screen_verdict": "spa_shell_needs_browser",
       "is_screen_false_pass": true,
       "is_screen_hard_false_pass": true,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": true,
       "hub_appearances": {
         "hub_keys": [
           "hr_portal"
@@ -12927,6 +13657,9 @@
       "final_batch": "2B-1",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -13106,6 +13839,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [],
         "hub_names": [],
@@ -13125,6 +13861,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "hip_blocked",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_hip_blocked_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "denied_403",
       "dual_network_tested": false,
@@ -13188,6 +13927,9 @@
       "screen_verdict": "accessible_verified_or_page",
       "is_screen_false_pass": true,
       "is_screen_hard_false_pass": true,
+      "screen_accessible_hard_rejected": true,
+      "screen_accessible_non_ab": true,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal",
@@ -13217,6 +13959,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "restricted_or_unavailable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "restricted_or_unavailable",
       "direct_verdict": null,
       "intranet_verdict": "error",
       "dual_network_tested": false,
@@ -13327,6 +14072,9 @@
       "screen_verdict": "spa_shell_needs_browser",
       "is_screen_false_pass": true,
       "is_screen_hard_false_pass": true,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": true,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal",
@@ -13356,6 +14104,9 @@
       "final_batch": "2A",
       "final_network_mode": "direct_local",
       "network_exposure": "public_direct_usable",
+      "direct_tested": true,
+      "intranet_tested": false,
+      "network_observation_status": "public_direct_ab",
       "direct_verdict": "authenticated_page",
       "intranet_verdict": null,
       "dual_network_tested": false,
@@ -13512,6 +14263,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "ai_portal",
@@ -13563,6 +14317,9 @@
       "final_batch": "2B-P0",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_verified",
       "dual_network_tested": false,
@@ -13728,6 +14485,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal"
@@ -13755,6 +14515,9 @@
       "final_batch": "2B-P0",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "hip_blocked",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_hip_blocked_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "denied_403",
       "dual_network_tested": false,
@@ -13818,6 +14581,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal"
@@ -13845,6 +14611,9 @@
       "final_batch": "2B-1",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_verified",
       "dual_network_tested": false,
@@ -14005,6 +14774,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [],
         "hub_names": [],
@@ -14024,6 +14796,9 @@
       "final_batch": "2B-P0",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_verified",
       "dual_network_tested": false,
@@ -14227,6 +15002,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal"
@@ -14254,6 +15032,9 @@
       "final_batch": "2A",
       "final_network_mode": "direct_local",
       "network_exposure": "public_direct_usable",
+      "direct_tested": true,
+      "intranet_tested": false,
+      "network_observation_status": "public_direct_ab",
       "direct_verdict": "authenticated_verified",
       "intranet_verdict": null,
       "dual_network_tested": false,
@@ -14481,6 +15262,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [],
         "hub_names": [],
@@ -14500,6 +15284,9 @@
       "final_batch": "2B-1",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_verified",
       "dual_network_tested": false,
@@ -14615,6 +15402,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal",
@@ -14645,6 +15435,9 @@
       "final_batch": "2B-P0",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -14818,6 +15611,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal"
@@ -14845,6 +15641,9 @@
       "final_batch": "2A",
       "final_network_mode": "direct_local",
       "network_exposure": "public_direct_usable",
+      "direct_tested": true,
+      "intranet_tested": false,
+      "network_observation_status": "public_direct_ab",
       "direct_verdict": "authenticated_verified",
       "intranet_verdict": null,
       "dual_network_tested": false,
@@ -14978,6 +15777,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal",
@@ -15017,6 +15819,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_verified",
       "dual_network_tested": false,
@@ -15120,6 +15925,9 @@
       "screen_verdict": "accessible_verified_or_page",
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "hr_portal"
@@ -15147,6 +15955,9 @@
       "final_batch": "2A",
       "final_network_mode": "direct_local",
       "network_exposure": "public_direct_usable",
+      "direct_tested": true,
+      "intranet_tested": false,
+      "network_observation_status": "public_direct_ab",
       "direct_verdict": "authenticated_verified",
       "intranet_verdict": null,
       "dual_network_tested": false,
@@ -15270,6 +16081,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "help_center"
@@ -15298,6 +16112,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "restricted_or_unavailable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "restricted_or_unavailable",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -15393,6 +16210,9 @@
       "screen_verdict": "accessible_verified_or_page",
       "is_screen_false_pass": true,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": true,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal",
@@ -15422,6 +16242,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -15574,6 +16397,9 @@
       "screen_verdict": "accessible_verified_or_page",
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "hr_portal"
@@ -15601,6 +16427,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "restricted_or_unavailable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "restricted_or_unavailable",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -15690,6 +16519,9 @@
       "screen_verdict": "accessible_verified_or_page",
       "is_screen_false_pass": true,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": true,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal",
@@ -15721,6 +16553,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "hip_blocked",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_hip_blocked_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "denied_403",
       "dual_network_tested": false,
@@ -15784,6 +16619,9 @@
       "screen_verdict": "accessible_verified_or_page",
       "is_screen_false_pass": true,
       "is_screen_hard_false_pass": true,
+      "screen_accessible_hard_rejected": true,
+      "screen_accessible_non_ab": true,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "hr_portal"
@@ -15811,6 +16649,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_verified",
       "dual_network_tested": false,
@@ -15944,6 +16785,9 @@
       "screen_verdict": "spa_shell_needs_browser",
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal"
@@ -15971,6 +16815,9 @@
       "final_batch": "2B-P0",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -16033,6 +16880,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal"
@@ -16060,6 +16910,9 @@
       "final_batch": "2A",
       "final_network_mode": "direct_local",
       "network_exposure": "public_direct_usable",
+      "direct_tested": true,
+      "intranet_tested": false,
+      "network_observation_status": "public_direct_ab",
       "direct_verdict": "authenticated_verified",
       "intranet_verdict": null,
       "dual_network_tested": false,
@@ -16504,6 +17357,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [],
         "hub_names": [],
@@ -16523,6 +17379,9 @@
       "final_batch": "2B-P0",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "restricted_or_unavailable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "restricted_or_unavailable",
       "direct_verdict": null,
       "intranet_verdict": "denied_403",
       "dual_network_tested": false,
@@ -16624,6 +17483,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal"
@@ -16651,6 +17513,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -16770,6 +17635,9 @@
       "screen_verdict": "spa_shell_needs_browser",
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal"
@@ -16798,6 +17666,9 @@
       "final_batch": "2B-1",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "restricted_or_unavailable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "restricted_or_unavailable",
       "direct_verdict": null,
       "intranet_verdict": "denied_403",
       "dual_network_tested": false,
@@ -16945,6 +17816,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "workbench"
@@ -16972,6 +17846,9 @@
       "final_batch": "2B-P0",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "restricted_or_unavailable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "restricted_or_unavailable",
       "direct_verdict": null,
       "intranet_verdict": "error",
       "dual_network_tested": false,
@@ -17036,6 +17913,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal"
@@ -17063,6 +17943,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "restricted_or_unavailable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "restricted_or_unavailable",
       "direct_verdict": null,
       "intranet_verdict": "login_required",
       "dual_network_tested": false,
@@ -17191,6 +18074,9 @@
       "screen_verdict": "spa_shell_needs_browser",
       "is_screen_false_pass": true,
       "is_screen_hard_false_pass": true,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": true,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal",
@@ -17223,6 +18109,9 @@
       "final_batch": "2B-P0",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "hip_blocked",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_hip_blocked_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "denied_403",
       "dual_network_tested": false,
@@ -17286,6 +18175,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal"
@@ -17313,6 +18205,9 @@
       "final_batch": "2B-1",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -17454,6 +18349,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal",
@@ -17489,6 +18387,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_verified",
       "dual_network_tested": false,
@@ -17654,6 +18555,9 @@
       "screen_verdict": "accessible_verified_or_page",
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "hr_portal"
@@ -17681,6 +18585,9 @@
       "final_batch": "2B-P0",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -17768,6 +18675,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "workbench"
@@ -17798,6 +18708,9 @@
       "final_batch": "2B-1",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_verified",
       "dual_network_tested": false,
@@ -17941,6 +18854,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal",
@@ -17979,6 +18895,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "hip_blocked",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_hip_blocked_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "denied_403",
       "dual_network_tested": false,
@@ -18042,6 +18961,9 @@
       "screen_verdict": "accessible_verified_or_page",
       "is_screen_false_pass": true,
       "is_screen_hard_false_pass": true,
+      "screen_accessible_hard_rejected": true,
+      "screen_accessible_non_ab": true,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal"
@@ -18072,6 +18994,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "hip_blocked",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_hip_blocked_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "denied_403",
       "dual_network_tested": false,
@@ -18135,6 +19060,9 @@
       "screen_verdict": "spa_shell_needs_browser",
       "is_screen_false_pass": true,
       "is_screen_hard_false_pass": true,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": true,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal"
@@ -18166,6 +19094,9 @@
       "final_batch": "2B-P0",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "restricted_or_unavailable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "restricted_or_unavailable",
       "direct_verdict": null,
       "intranet_verdict": "denied_403",
       "dual_network_tested": false,
@@ -18291,6 +19222,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal"
@@ -18319,6 +19253,9 @@
       "final_batch": "2B-1",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "hip_blocked",
+      "direct_tested": true,
+      "intranet_tested": true,
+      "network_observation_status": "dual_network_hip_blocked",
       "direct_verdict": "denied_403",
       "intranet_verdict": "denied_403",
       "dual_network_tested": true,
@@ -18400,6 +19337,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "ai_portal"
@@ -18427,6 +19367,9 @@
       "final_batch": "2B-P0",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "hip_blocked",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_hip_blocked_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "denied_403",
       "dual_network_tested": false,
@@ -18490,6 +19433,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal"
@@ -18517,6 +19463,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -18631,6 +19580,9 @@
       "screen_verdict": "spa_shell_needs_browser",
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal",
@@ -18660,6 +19612,9 @@
       "final_batch": "2B-P0",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "restricted_or_unavailable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "restricted_or_unavailable",
       "direct_verdict": null,
       "intranet_verdict": "error",
       "dual_network_tested": false,
@@ -18724,6 +19679,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal"
@@ -18751,6 +19709,9 @@
       "final_batch": "2B-P0",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "restricted_or_unavailable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "restricted_or_unavailable",
       "direct_verdict": null,
       "intranet_verdict": "denied_403",
       "dual_network_tested": false,
@@ -18866,6 +19827,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal"
@@ -18893,6 +19857,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "hip_blocked",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_hip_blocked_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "denied_403",
       "dual_network_tested": false,
@@ -18956,6 +19923,9 @@
       "screen_verdict": "accessible_verified_or_page",
       "is_screen_false_pass": true,
       "is_screen_hard_false_pass": true,
+      "screen_accessible_hard_rejected": true,
+      "screen_accessible_non_ab": true,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal"
@@ -18983,6 +19953,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -19077,6 +20050,9 @@
       "screen_verdict": "accessible_verified_or_page",
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal",
@@ -19107,6 +20083,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -19280,6 +20259,9 @@
       "screen_verdict": "accessible_verified_or_page",
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "ai_portal",
@@ -19323,6 +20305,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "restricted_or_unavailable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "restricted_or_unavailable",
       "direct_verdict": null,
       "intranet_verdict": "denied_403",
       "dual_network_tested": false,
@@ -19417,6 +20402,9 @@
       "screen_verdict": "accessible_verified_or_page",
       "is_screen_false_pass": true,
       "is_screen_hard_false_pass": true,
+      "screen_accessible_hard_rejected": true,
+      "screen_accessible_non_ab": true,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal",
@@ -19449,6 +20437,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "hip_blocked",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_hip_blocked_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "denied_403",
       "dual_network_tested": false,
@@ -19512,6 +20503,9 @@
       "screen_verdict": "accessible_verified_or_page",
       "is_screen_false_pass": true,
       "is_screen_hard_false_pass": true,
+      "screen_accessible_hard_rejected": true,
+      "screen_accessible_non_ab": true,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal"
@@ -19541,6 +20535,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -19665,6 +20662,9 @@
       "screen_verdict": "accessible_verified_or_page",
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "hr_portal"
@@ -19692,6 +20692,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -19828,6 +20831,9 @@
       "screen_verdict": "spa_shell_needs_browser",
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal"
@@ -19855,6 +20861,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "restricted_or_unavailable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "restricted_or_unavailable",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -19960,6 +20969,9 @@
       "screen_verdict": "accessible_verified_or_page",
       "is_screen_false_pass": true,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": true,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal",
@@ -19989,6 +21001,9 @@
       "final_batch": "2B-P0",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -20111,6 +21126,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal"
@@ -20138,6 +21156,9 @@
       "final_batch": "2B-1",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "restricted_or_unavailable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "restricted_or_unavailable",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -20234,6 +21255,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [],
         "hub_names": [],
@@ -20253,6 +21277,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -20349,6 +21376,9 @@
       "screen_verdict": "accessible_verified_or_page",
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "hr_portal"
@@ -20376,6 +21406,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -20493,6 +21526,9 @@
       "screen_verdict": "accessible_verified_or_page",
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "hr_portal"
@@ -20520,6 +21556,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -20618,6 +21657,9 @@
       "screen_verdict": "accessible_verified_or_page",
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "hr_portal"
@@ -20645,6 +21687,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "restricted_or_unavailable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "restricted_or_unavailable",
       "direct_verdict": null,
       "intranet_verdict": "denied_403",
       "dual_network_tested": false,
@@ -20760,6 +21805,9 @@
       "screen_verdict": "accessible_verified_or_page",
       "is_screen_false_pass": true,
       "is_screen_hard_false_pass": true,
+      "screen_accessible_hard_rejected": true,
+      "screen_accessible_non_ab": true,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal",
@@ -20790,6 +21838,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "restricted_or_unavailable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "restricted_or_unavailable",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -20891,6 +21942,9 @@
       "screen_verdict": "spa_shell_needs_browser",
       "is_screen_false_pass": true,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": true,
       "hub_appearances": {
         "hub_keys": [
           "hr_portal"
@@ -20918,6 +21972,9 @@
       "final_batch": "2B-1",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_verified",
       "dual_network_tested": false,
@@ -21111,6 +22168,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal",
@@ -21150,6 +22210,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "restricted_or_unavailable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "restricted_or_unavailable",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -21237,6 +22300,9 @@
       "screen_verdict": "accessible_verified_or_page",
       "is_screen_false_pass": true,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": true,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal",
@@ -21269,6 +22335,9 @@
       "final_batch": "2B-1",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": true,
+      "intranet_tested": true,
+      "network_observation_status": "dual_network_direct_failed_intranet_ab",
       "direct_verdict": "direct_blocked_handoff_2b",
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": true,
@@ -21448,6 +22517,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "ai_portal"
@@ -21475,6 +22547,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "hip_blocked",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_hip_blocked_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "denied_403",
       "dual_network_tested": false,
@@ -21538,6 +22613,9 @@
       "screen_verdict": "accessible_verified_or_page",
       "is_screen_false_pass": true,
       "is_screen_hard_false_pass": true,
+      "screen_accessible_hard_rejected": true,
+      "screen_accessible_non_ab": true,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal",
@@ -21569,6 +22647,9 @@
       "final_batch": "2B-P0",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_verified",
       "dual_network_tested": false,
@@ -21683,6 +22764,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "workbench"
@@ -21710,6 +22794,9 @@
       "final_batch": "2B-1",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_verified",
       "dual_network_tested": false,
@@ -21875,6 +22962,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "ai_portal"
@@ -21913,6 +23003,9 @@
       "final_batch": "2B-1",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_verified",
       "dual_network_tested": false,
@@ -22090,6 +23183,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [],
         "hub_names": [],
@@ -22109,6 +23205,9 @@
       "final_batch": "2B-P0",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -22220,6 +23319,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal"
@@ -22247,6 +23349,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "restricted_or_unavailable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "restricted_or_unavailable",
       "direct_verdict": null,
       "intranet_verdict": "denied_403",
       "dual_network_tested": false,
@@ -22365,6 +23470,9 @@
       "screen_verdict": "accessible_verified_or_page",
       "is_screen_false_pass": true,
       "is_screen_hard_false_pass": true,
+      "screen_accessible_hard_rejected": true,
+      "screen_accessible_non_ab": true,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "hr_portal"
@@ -22392,6 +23500,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -22502,6 +23613,9 @@
       "screen_verdict": "accessible_verified_or_page",
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "hr_portal"
@@ -22529,6 +23643,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "restricted_or_unavailable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "restricted_or_unavailable",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -22597,6 +23714,9 @@
       "screen_verdict": "spa_shell_needs_browser",
       "is_screen_false_pass": true,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": true,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal",
@@ -22626,6 +23746,9 @@
       "final_batch": "2A",
       "final_network_mode": "direct_local",
       "network_exposure": "public_direct_usable",
+      "direct_tested": true,
+      "intranet_tested": false,
+      "network_observation_status": "public_direct_ab",
       "direct_verdict": "authenticated_verified",
       "intranet_verdict": null,
       "dual_network_tested": false,
@@ -22756,6 +23879,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [],
         "hub_names": [],
@@ -22775,6 +23901,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_verified",
       "dual_network_tested": false,
@@ -22894,6 +24023,9 @@
       "screen_verdict": "accessible_verified_or_page",
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal"
@@ -22921,6 +24053,9 @@
       "final_batch": "2B-P0",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "restricted_or_unavailable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "restricted_or_unavailable",
       "direct_verdict": null,
       "intranet_verdict": "denied_403",
       "dual_network_tested": false,
@@ -23012,6 +24147,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal"
@@ -23039,6 +24177,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -23133,6 +24274,9 @@
       "screen_verdict": "accessible_verified_or_page",
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal"
@@ -23160,6 +24304,9 @@
       "final_batch": "2B-P0",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_verified",
       "dual_network_tested": false,
@@ -23361,6 +24508,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal"
@@ -23388,6 +24538,9 @@
       "final_batch": "2B-P0",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "restricted_or_unavailable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "restricted_or_unavailable",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -23509,6 +24662,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal"
@@ -23536,6 +24692,9 @@
       "final_batch": "2A",
       "final_network_mode": "direct_local",
       "network_exposure": "public_direct_usable",
+      "direct_tested": true,
+      "intranet_tested": false,
+      "network_observation_status": "public_direct_ab",
       "direct_verdict": "authenticated_verified",
       "intranet_verdict": null,
       "dual_network_tested": false,
@@ -23713,6 +24872,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal",
@@ -23746,6 +24908,9 @@
       "final_batch": "2B-1",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -23845,6 +25010,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "newhouse_top_nav",
@@ -23877,6 +25045,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "restricted_or_unavailable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "restricted_or_unavailable",
       "direct_verdict": null,
       "intranet_verdict": "denied_403",
       "dual_network_tested": false,
@@ -23975,6 +25146,9 @@
       "screen_verdict": "accessible_verified_or_page",
       "is_screen_false_pass": true,
       "is_screen_hard_false_pass": true,
+      "screen_accessible_hard_rejected": true,
+      "screen_accessible_non_ab": true,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal",
@@ -24005,6 +25179,9 @@
       "final_batch": "2B-1",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -24132,6 +25309,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal",
@@ -24165,6 +25345,9 @@
       "final_batch": "2B-P0",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "intranet_only_usable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "intranet_ab_direct_untested",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_verified",
       "dual_network_tested": false,
@@ -24316,6 +25499,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal"
@@ -24343,6 +25529,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "restricted_or_unavailable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "restricted_or_unavailable",
       "direct_verdict": null,
       "intranet_verdict": "authenticated_page",
       "dual_network_tested": false,
@@ -24448,6 +25637,9 @@
       "screen_verdict": "spa_shell_needs_browser",
       "is_screen_false_pass": true,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": true,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal"
@@ -24475,6 +25667,9 @@
       "final_batch": "2B-P0",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "restricted_or_unavailable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "restricted_or_unavailable",
       "direct_verdict": null,
       "intranet_verdict": "error",
       "dual_network_tested": false,
@@ -24539,6 +25734,9 @@
       "screen_verdict": null,
       "is_screen_false_pass": false,
       "is_screen_hard_false_pass": false,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": false,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal"
@@ -24566,6 +25764,9 @@
       "final_batch": "2B-P1P2",
       "final_network_mode": "socks5_tunnel",
       "network_exposure": "restricted_or_unavailable",
+      "direct_tested": false,
+      "intranet_tested": true,
+      "network_observation_status": "restricted_or_unavailable",
       "direct_verdict": null,
       "intranet_verdict": "denied_403",
       "dual_network_tested": false,
@@ -24666,6 +25867,9 @@
       "screen_verdict": "spa_shell_needs_browser",
       "is_screen_false_pass": true,
       "is_screen_hard_false_pass": true,
+      "screen_accessible_hard_rejected": false,
+      "screen_accessible_non_ab": false,
+      "screen_needs_browser_queue_non_ab": true,
       "hub_appearances": {
         "hub_keys": [
           "employee_portal",

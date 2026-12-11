@@ -54,6 +54,16 @@ X-Wandou-Client-Id: wandou-pc
 - 如果保留了登录时的统一登录 TGC，可以再经 CRM 自己的正常 CAS 跳转换取新的 CRM 业务 Cookie。曾在没有预先放入 CRM 业务 Cookie 的会话中验证成功，身份接口业务码为 `100000`，主体一致。
 - Moma 主站、文案 App、豌豆各自的会话材料与登录入口不同，不应把几个名称相近的网站当成同一个认证系统。
 
+## 文案 App 工作台一键直达（2026-12-10 接入）
+
+在上述已验证换票链路基础上，文案 App 已加入工作台企业入口白名单（`moma_copy_app`，`auth_mode=moma_app_cas`，network=direct），架构看板卡片由「需独立登录」改为「直接进入」。两层工作台（独立启动器 `scripts/enterprise_launcher.py` :18025 与 crm_connector `workbench_browser.py` :8020）执行同一流程：
+
+1. 仅向 `login.ke.com` 注入统一登录 TGC/TGC_Secure，不向 app-moma.ke.com 注入任何 CRM 业务 Cookie。
+2. 打开 App URL；无会话落到 `#/login` 后，自动代点页内「贝壳 SSO 登录」，由 App 自身 SDK 发起官方 CAS 换票（不手写 authorize URL、不伪造 state/PKCE 参数）。
+3. 以 `<APP_ID>.supabase.auth.token` localStorage 会话写入或 `/auth/v1/user` 返回 200 作为成功判据；失败时强制刷新凭证重试一次，仍失败则报认证过期，不把停留在 `#/login` 当成功。
+
+边界：选择器依据 2026-11-20 实测记录的按钮文案，当前环境无 Playwright，未做真实站点有头浏览器 E2E；首次上线需在本机用有效 TGC 实测一次按钮定位与换票超时（`MOMA_EXCHANGE_TIMEOUT_SECONDS=20`），并以 `/auth/v1/user` 主体与 CRM 一致为验收。无任何工作台时卡片仍回退为普通浏览器打开。
+
 ## 豌豆业务数据：已经证明什么
 
 | 验证 | 当日结果 |
@@ -114,11 +124,14 @@ X-Wandou-Client-Id: wandou-pc
 
 本机直接验证通过的5个入口为Moma、豌豆、AI门户、客服中心和商铺写字楼新版房源列表。通知中心kemcc已在云端网络实际取得与CRM一致的IM身份，会话列表业务码0、可见会话0条；未验证消息发送权限。小区入口hestia虽然经过SSO，前端最终跳到Forbidden页，不能记为业务可用。完整状态与范围边界以新增清单为准，不将认证页面通过等同于全部业务权限。
 
-## 全生态旁路测绘与目标企业系统架构全景（2026-11-27）
+## 员工账号视角应用入口与浏览器依赖图谱（2026-11-27 / 2026-11-28 复核校准版）
 
-新增独立研究目录 [目标企业全生态旁路测绘与系统架构全景](ke-ecosystem-architecture-2026-11-27/README.md)（面向目标企业全生态信息系统，非 `BeikeMicroservice` 自身架构）。在 2026-11-26 的 28 入口初筛基础上，深度挖掘 7 大聚合枢纽并完成 **156 个独立主机浏览器深扫 + 17 个轻量快筛淘汰 = 173 站闭环**，实证纠偏原 28 入口（余 24 个独立可用业务实体，覆盖率 27.0%）并**净新增 65 个独立可用业务系统**（全生态合计 91 个可用入口 / 89 个独立实体，其中公网直连可用 11 站、内网隧道独有可用 80 站）。
+新增独立研究目录 [员工账号视角应用入口与浏览器依赖图谱](ke-ecosystem-architecture-2026-11-27/README.md)（梳理目标企业员工账号视角的应用入口观测与浏览器依赖关系，**并非 `BeikeMicroservice` 自身架构，亦尚不能称为全企业完整生态或全企业资产总量**）。在 2026-11-26 的 28 入口初筛与 7 个员工门户抽样基础上，整理 **173** 个内部 Web 候选（**156 个入口主机完成浏览器观测 + 17 个仅完成 HTTP 快筛淘汰**）：原规则将 **91** 个入口列为 A/B（38 A + 53 B），按两组已观测终态重定向合并为 **89 个候选业务入口组**（尚未按系统所有者或产品标识核验独立系统实体，不自动等同完整业务读写权限）。原 28 入口纠偏 4 项后余 **24 个候选业务入口组**（25 主机），**仅代表原清单对本轮门户抽样样本 89 个候选入口组的样本覆盖率 `27.0%`（`24/89`）**，非全企业覆盖率；本轮样本净新增 **65 个候选业务入口组**。双网观测边界方面：公网直连观测 A/B 入口 **11 站**（另有 `app-moma.ke.com` 裸根路径 `/` C 级 404，不代表既有轻应用不可用），内网隧道观测 **80 个 A/B 入口**（其中 **76 站公网未测**，仅 4 站记录了本次测试环境下公网失败、内网进入 B 类页面的可达性差异）；CAS、Cookie 名称共现簇与跨站请求仅提供平台关联线索，匿名能力、会话互认、业务权限、安全绕过与未覆盖业务域（整装/家装 SaaS、贝好家、消费者网站/App/小程序、如视 VR、轻应用子资产、IM/WebSocket 等）须另行验证。
 
-- [遗漏核查、纠偏项与全量分层资产台账](ke-ecosystem-architecture-2026-11-27/01-omissions-and-inventory.md)
-- [7 大业务域旁路系统功能与 API 手册](ke-ecosystem-architecture-2026-11-27/02-bypass-capability-catalog.md)
-- [目标企业整体系统架构全景报告（含 4 张 Mermaid 图）](ke-ecosystem-architecture-2026-11-27/03-enterprise-system-architecture.md)
-- 机器可读唯一脱敏事实源：`docs/ke-ecosystem-architecture-2026-11-27/final_ecosystem_dataset.json`（全目录离线脱敏自检 `passed: true`）。
+- **[企业旁路检测修正后当前报告（2026-11-30）](ke-bypass-security-testing-2026-11-29/README.md)**：原KE-34～KE-42按证据等级收紧并去重；42项工具回归通过，历史12项和既有员工只读/匿名、POST对照已有新证据。整体业务权限仍部分完成，不能将九个编号整体当作新确认漏洞。机器状态见[CURRENT_STATUS.json](ke-bypass-security-testing-2026-11-29/CURRENT_STATUS.json)；原报告已归档，旧173/185及76项等计数按历史与当前分层读取。
+- [独立复核报告（2026-11-28，R01–R12 口径准绳与未覆盖业务域）](ke-ecosystem-architecture-2026-11-27/04-independent-review-2026-11-28.md)
+- [修正后二次复核报告（2026-11-28）](ke-ecosystem-architecture-2026-11-27/05-correction-verification-2026-11-28.md)
+- [员工账号视角应用入口与浏览器依赖图谱主报告（含 4 张 Mermaid 图）](ke-ecosystem-architecture-2026-11-27/03-enterprise-system-architecture.md)
+- [28 入口纠偏与分层资产台账](ke-ecosystem-architecture-2026-11-27/01-omissions-and-inventory.md)
+- [7 大业务域应用入口与浏览器观测能力目录](ke-ecosystem-architecture-2026-11-27/02-bypass-capability-catalog.md)
+- 机器可读脱敏数据集与独立复算证据：[final_ecosystem_dataset.json](ke-ecosystem-architecture-2026-11-27/final_ecosystem_dataset.json)（`schema_version: phase3_v1.1_calibrated`，下游 Agent 请优先读取 `calibrated_review_view` 与逐站校准字段；旧字段保留为 legacy）及 [ecosystem-review-evidence-2026-11-28.json](ke-ecosystem-architecture-2026-11-27/ecosystem-review-evidence-2026-11-28.json)（全目录离线脱敏自检 [final_redaction_check.json](ke-ecosystem-architecture-2026-11-27/final_redaction_check.json) `passed: true`，仅代表通过既有规则集）。

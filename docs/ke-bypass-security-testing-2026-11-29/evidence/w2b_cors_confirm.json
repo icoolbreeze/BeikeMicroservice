@@ -1,0 +1,73 @@
+{
+ "probe": "w2b_cors_origin_reflection_confirm",
+ "generated_at_utc": "2026-11-30T04:00:58+00:00",
+ "vantage": "workstation_egress_anonymous_no_cookies",
+ "records": [
+  {
+   "method": "OPTIONS",
+   "url": "https://prd-assistant-backend.ke.com/api/user/info",
+   "origin_sent": "https://evil-example.test",
+   "result": {
+    "status": 200,
+    "cors_headers": {
+     "access-control-allow-methods": "DELETE, GET, HEAD, OPTIONS, PATCH, POST, PUT",
+     "access-control-max-age": "600",
+     "access-control-allow-credentials": "true",
+     "access-control-allow-origin": "https://evil-example.test"
+    },
+    "origin_reflected": true,
+    "body_snippet_safe": "OK"
+   },
+   "checked_at_utc": "2026-11-30T04:00:58+00:00"
+  },
+  {
+   "method": "GET",
+   "url": "https://prd-assistant-backend.ke.com/api/user/info",
+   "origin_sent": "https://evil-example.test",
+   "result": {
+    "status": 200,
+    "cors_headers": {
+     "access-control-allow-origin": "https://evil-example.test",
+     "access-control-allow-credentials": "true",
+     "access-control-allow-methods": "*",
+     "access-control-allow-headers": "*"
+    },
+    "origin_reflected": true,
+    "body_snippet_safe": "{\"errno\":401,\"errmsg\":\"未登录或登录已过期\",\"data\":null}"
+   },
+   "checked_at_utc": "2026-11-30T04:00:58+00:00"
+  },
+  {
+   "method": "OPTIONS",
+   "url": "https://xiaobei.ke.com/web/loginUser/checkUserLogin",
+   "origin_sent": "https://evil-example.test",
+   "result": {
+    "status": 200,
+    "cors_headers": {
+     "Access-Control-Allow-Credentials": "true",
+     "Access-Control-Allow-Headers": "X-Requested-With, X-Prototype-Version, Content-Type, Origin, Allow",
+     "Access-Control-Allow-Methods": "POST, GET, OPTIONS",
+     "Access-Control-Allow-Origin": "https://evil-example.test"
+    },
+    "origin_reflected": true,
+    "body_snippet_safe": ""
+   },
+   "checked_at_utc": "2026-11-30T04:00:58+00:00"
+  },
+  {
+   "method": "GET",
+   "url": "https://smart-mo-api.ke.com/api/browser-extensions/current",
+   "origin_sent": "https://evil-example.test",
+   "result": {
+    "status": 200,
+    "cors_headers": {
+     "access-control-allow-origin": "https://evil-example.test",
+     "access-control-allow-credentials": "true"
+    },
+    "origin_reflected": true,
+    "body_snippet_safe": "{\"id\":31,\"name\":\"小MO\",\"version\":\"0.10.51\",\"filename\":\"page-pilot-basic-v0.10.51.zip\",\"size_bytes\":266472,\"sha256\":\"[REDA"
+   },
+   "checked_at_utc": "2026-11-30T04:00:58+00:00"
+  }
+ ]
+}

@@ -1,0 +1,201 @@
+{
+  "review_date": "2026-11-28",
+  "method": "offline cross-check of raw profile rows, merged dataset and acquisition/aggregation source; no new authenticated probes",
+  "snapshot_generated_at_utc": "2026-11-28T06:16:38.516048+00:00",
+  "source_sha256": {
+    "final_ecosystem_dataset.json": "1782be81b2863409a08d51a4c8321de46c3b218c10e311e113302afb773359ed",
+    "site_profiles_2a.jsonl": "04b6a9d80d88ff92ad94ae31782a823c736962817d2540966e87e1a446adf045",
+    "site_profiles_2b.jsonl": "674774d33ffd09383247e93a50058808c2e8b7fd867174099718d4920f55f1a6",
+    "site_profiles_2b_p1p2.jsonl": "9b321eed704f01b5446f8bbe14a4737da780b6fafee96226db4f8335c916bfe5"
+  },
+  "raw_counts": {
+    "site_profiles_2a.jsonl": 22,
+    "site_profiles_2b.jsonl": 72,
+    "site_profiles_2b_p1p2.jsonl": 72
+  },
+  "unique_hosts": 156,
+  "grade_counts": {
+    "A": 38,
+    "B": 53,
+    "C": 15,
+    "D": 19,
+    "E": 23,
+    "F": 3,
+    "G": 5
+  },
+  "ab_entries_as_originally_classified": 91,
+  "ab_final_host_groups_not_verified_system_entities": 89,
+  "intranet_ab_entries": 80,
+  "intranet_ab_without_direct_profile_count": 76,
+  "intranet_ab_without_direct_profile": [
+    "admin-huaqiao.ke.com",
+    "apollo.portal.life.ke.com",
+    "b.ke.com",
+    "bfa.ke.com",
+    "biz-data.ke.com",
+    "brand.ke.com",
+    "budget-control.ke.com",
+    "cloud.intra.ke.com",
+    "clue.a.ke.com",
+    "cms-tv.ke.com",
+    "cms.newhouse-bd.ke.com",
+    "codin.ke.com",
+    "compass.ke.com",
+    "content.lianjia.com",
+    "contract.ke.com",
+    "data.ke.com",
+    "deal.fang.lianjia.com",
+    "easy.intra.lianjia.com",
+    "family.ke.com",
+    "fast.ke.com",
+    "flint.lianjia.com",
+    "gte.lianjia.com",
+    "haoma.lianjia.com",
+    "heimingdan.lianjia.com",
+    "hetong.link.lianjia.com",
+    "homeworld.ke.com",
+    "house.link.lianjia.com",
+    "hr.ke.com",
+    "intcms.jiaoyi.lianjia.com",
+    "ishop.lianjia.com",
+    "its.ke.com",
+    "its.lianjia.com",
+    "kaoqin.hr.ke.com",
+    "ke-map.ke.com",
+    "ke.deyoulife.com",
+    "ke.link.lianjia.com",
+    "kemcc.ke.com",
+    "kepler.ke.com",
+    "lcm.ke.com",
+    "lead.ke.com",
+    "lease-pz.link.lianjia.com",
+    "limu.ke.com",
+    "link.fang.lianjia.com",
+    "link.lianjia.com",
+    "liulian.ke.com",
+    "loushu.lianjia.com",
+    "m-intelligencecampus-hq.ke.com",
+    "mcg.ke.com",
+    "mknow.ke.com",
+    "mobile.lianjia.com",
+    "mzichan.ke.com",
+    "newhouse-cps.ke.com",
+    "nltx.ke.com",
+    "notice.ke.com",
+    "odin.ke.com",
+    "pay.ke.com",
+    "profile.ke.com",
+    "recruit.ke.com",
+    "resume-agc.ke.com",
+    "risk-platform.ke.com",
+    "rulemanage.ke.com",
+    "salary-middle.ke.com",
+    "salary-monitor.ke.com",
+    "salary-tax.ke.com",
+    "shouye.link.lianjia.com",
+    "storm.link.lianjia.com",
+    "study.ke.com",
+    "trusteeship.link.lianjia.com",
+    "user-ntcs.gte.lianjia.com",
+    "vote-admin.ke.com",
+    "wen.ke.com",
+    "workflow.lianjia.com",
+    "wrule.ke.com",
+    "xiaoxi.link.lianjia.com",
+    "xinchou.ke.com",
+    "xinfang.a.ke.com"
+  ],
+  "dual_network_direct_failed_intranet_b": [
+    "chat-excel.ke.com",
+    "jixiao.ke.com",
+    "ketest-pro.ke.com",
+    "speechhub.ke.com"
+  ],
+  "both_networks_hip_observed": [
+    "ai-sec.ke.com",
+    "bella.ke.com",
+    "jianli.ke.com",
+    "opengpt.ke.com"
+  ],
+  "none_sso_is_not_anonymous_proof": [
+    {
+      "host": "aiglasses.ke.com",
+      "grade": "B"
+    },
+    {
+      "host": "chat-excel.ke.com",
+      "grade": "B"
+    },
+    {
+      "host": "mobile.lianjia.com",
+      "grade": "B"
+    },
+    {
+      "host": "speechhub.ke.com",
+      "grade": "B"
+    },
+    {
+      "host": "trusteeship.link.lianjia.com",
+      "grade": "A"
+    },
+    {
+      "host": "vprivacy.ke.com",
+      "grade": "C"
+    }
+  ],
+  "b_no_backend_api_captured": [
+    "aiglasses.ke.com",
+    "chat-excel.ke.com",
+    "mobile.lianjia.com"
+  ],
+  "b_only_login_host_api_captured": [
+    "cms-tv.ke.com",
+    "data.ke.com",
+    "easy.intra.lianjia.com",
+    "gte.lianjia.com",
+    "haoma.lianjia.com",
+    "intcms.jiaoyi.lianjia.com",
+    "ishop.lianjia.com",
+    "ke-map.ke.com",
+    "letsai.ke.com",
+    "notice.ke.com",
+    "salary-middle.ke.com",
+    "salary-tax.ke.com",
+    "user-ntcs.gte.lianjia.com",
+    "xiaoxi.link.lianjia.com"
+  ],
+  "screen_matrix": {
+    "accessible_verified_or_page": {
+      "A": 6,
+      "B": 15,
+      "C": 7,
+      "D": 10,
+      "E": 8,
+      "F": 1
+    },
+    "spa_shell_needs_browser": {
+      "A": 2,
+      "B": 7,
+      "C": 4,
+      "D": 3,
+      "E": 6,
+      "F": 2,
+      "G": 1
+    }
+  },
+  "hard_rejections_among_accessible_screen_47": 19,
+  "hard_rejection_rate_among_accessible_screen": 40.43,
+  "non_ab_among_all_browser_candidates_72": 42,
+  "redirect_infrastructure_not_in_category_registers": [
+    "app-prd.ke.com",
+    "hip.ke.com",
+    "hip.lianjia.com",
+    "secondx.data.lianjia.com"
+  ],
+  "cookie_cluster_count": 16,
+  "captured_api_methods": {
+    "GET": 617,
+    "POST": 58
+  },
+  "assertions_passed": true
+}

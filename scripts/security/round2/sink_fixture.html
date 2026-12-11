@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>round2-sink-fixture</title>
+</head>
+<body>
+<!--
+  本页逐字复制 moma-main-index.js 中两个无消毒 innerHTML 水槽的变换函数：
+  MessageCard:  S.value = (t.item.content||"").replace(/\n/g,"<br>")  -> innerHTML:S.value
+  MessageCenterDrawer: function et(P){return P?P.replace(/\n/g,"<br>"):""} -> innerHTML:et(content)
+  仅用于在隔离 file:// 源验证载荷执行语义；不访问任何网络、不含业务数据。
+-->
+<div id="card"></div>
+<div id="drawer"></div>
+<pre id="out"></pre>
+<script>
+(function () {
+  const results = { fixture: "round2-sink", payloads: {}, sink_logic: "verbatim newline-to-br only" };
+  window.__r2done = new Promise((resolve) => {
+    function S(content) { return (content || "").replace(/\n/g, "<br>"); }
+    function et(P) { return P ? P.replace(/\n/g, "<br>") : ""; }
+    window.__r2mark = (name) => { results.payloads[name] = true; };
+
+    const payloads = {
+      img_onerror: '<img src="x" onerror="window.__r2mark(\'img_onerror\')">',
+      svg_onload: '<svg onload="window.__r2mark(\'svg_onload\')"></svg>',
+      iframe_srcdoc: '<iframe srcdoc="<script>window.parent.__r2mark(\'iframe_srcdoc\')<\/script>"></iframe>',
+      script_tag: '<script>window.__r2mark("script_tag")<\/script>',
+      body_onerror_attr: '<img src=x onerror="window.__r2mark(\'body_onerror_attr\')">',
+      javascript_href: '<a id="r2link" href="javascript:window.__r2mark(\'javascript_href\')">x</a>',
+      newline_br: "line1\nline2",
+    };
+
+    // 水槽 1：MessageCard
+    const card = document.getElementById("card");
+    card.innerHTML = S([
+      payloads.img_onerror, payloads.svg_onload, payloads.iframe_srcdoc,
+      payloads.script_tag, payloads.body_onerror_attr, payloads.javascript_href,
+      payloads.newline_br,
+    ].join(""));
+    const link = document.getElementById("r2link");
+    if (link) { try { link.click(); } catch (e) { results.link_click_error = String(e); } }
+
+    // 水槽 2：MessageCenterDrawer（同语义第二水槽，再独立验证一次 svg）
+    const drawer = document.getElementById("drawer");
+    drawer.innerHTML = et('<img src="y" onerror="window.__r2mark(\'drawer_img_onerror\')">');
+
+    // 换行语义正对照
+    results.newline_preserved_as_br = card.innerHTML.includes("line1<br>line2");
+
+    setTimeout(() => {
+      results.dompurify_present = typeof window.DOMPurify !== "undefined";
+      document.getElementById("out").textContent = JSON.stringify(results);
+      document.title = "round2-done";
+      resolve(results);
+    }, 600);
+  });
+})();
+</script>
+</body>
+</html>

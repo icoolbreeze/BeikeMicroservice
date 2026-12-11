@@ -65,6 +65,14 @@ RULES: list[tuple[str, re.Pattern[str]]] = [
         ),
     ),
     (
+        "url_auth_fragment_param",
+        re.compile(
+            r"(?i)#/(?:auth|ssoLogin|login|callback)\?[^\"'\s<>`\\]*?"
+            r"\b(?:s|n|code|token|ticket|state|sign)="
+            r"(?!\[REDACTED\b|<REDACTED)[A-Za-z0-9._\-+/=%]{8,}"
+        ),
+    ),
+    (
         "cn_mobile_phone",
         re.compile(r"(?<![\dA-Za-z_-])1[3-9]\d{9}(?![\dA-Za-z_-])"),
     ),
@@ -111,9 +119,36 @@ RULES: list[tuple[str, re.Pattern[str]]] = [
     ),
 ]
 
+ALLOWED_FILE_SHA256_RE = re.compile(
+    r'"[^"\r\n:]+\.(?:json|jsonl|md)"\s*:\s*"([0-9a-fA-F]{64})"'
+)
+
 
 def _hash_match(value: str) -> str:
     return hashlib.sha256(value.encode("utf-8", errors="replace")).hexdigest()[:12]
+
+
+def scan_text(text: str, rel_path: str) -> list[dict[str, Any]]:
+    """Scan file text line by line, applying span-level file SHA-256 exemption."""
+    findings: list[dict[str, Any]] = []
+    for line_no, line in enumerate(text.splitlines(), start=1):
+        allowed_hex_spans = {
+            m.span(1) for m in ALLOWED_FILE_SHA256_RE.finditer(line)
+        }
+        for rule_name, pattern in RULES:
+            for m in pattern.finditer(line):
+                if rule_name == "hex_secret_64" and m.span() in allowed_hex_spans:
+                    continue
+                matched_str = m.group(1) if m.lastindex else m.group(0)
+                findings.append(
+                    {
+                        "file": rel_path,
+                        "line": line_no,
+                        "rule": rule_name,
+                        "match_sha256_12": _hash_match(matched_str),
+                    }
+                )
+    return findings
 
 
 def scan_workspace(root: Path, output_path: Path) -> dict[str, Any]:
@@ -148,18 +183,7 @@ def scan_workspace(root: Path, output_path: Path) -> dict[str, Any]:
             )
             continue
 
-        for line_no, line in enumerate(text.splitlines(), start=1):
-            for rule_name, pattern in RULES:
-                for m in pattern.finditer(line):
-                    matched_str = m.group(1) if m.lastindex else m.group(0)
-                    findings.append(
-                        {
-                            "file": rel_path,
-                            "line": line_no,
-                            "rule": rule_name,
-                            "match_sha256_12": _hash_match(matched_str),
-                        }
-                    )
+        findings.extend(scan_text(text, rel_path))
 
     return {
         "passed": len(findings) == 0,

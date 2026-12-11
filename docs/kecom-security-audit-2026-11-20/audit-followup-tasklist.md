@@ -122,3 +122,13 @@
   1. **Supabase 纵深与清理核验**：~~复查 `prompts` canary 状态 + `schema_migrations` / Storage / Functions / RPC 权限摸底（T1、T10–T15）~~ **r8 已完成**（T1 残留 2 条坐实、T10/T13/T14/T15 定性、T11/T12 数据面已测）；**剩余**：运维清理 2 条 canary 并修 DELETE 策略、T11/T12 控制面与登录态 Functions 鉴权；
   2. **Moma 高危端点普通员工 RBAC 抽查**：**r8 部分完成**——T21 坐实并立项 KE-33、load-test/chats-proxy 穿透已证；**剩余**：404 路径（`/api/internal/*`、`/api/admin/sudo`、`_debug`、hive/cli/redis/offline）平台白盒确认，KE-26 对齐 `script` 字段复测；
   3. **凭证恢复后的会话/浏览器闭环（须重新扫码）**：**T22** 按防覆盖脚本补采 Moma 自有登出吊销配对、**T23 残余**补 Supabase JWT/`saas_token`/`lianjia_trusteeship_token` 各域真实鉴权 API 的正对照+重放；并收口既有阻塞项——**主报告 §5**（KE-09 修复后 harness、M3 改 `PUT`、postMessage 补 Moma Cookie、WD-02 4 个孤儿对象运维清理、T24 老接口 Cookie 信任面）、**三期 §3**（Falcon 主站 Cookie-only 混用、计费 `X-App-Id` 配额、CORS 成功响应跨域读）、**四期 §6**（授权窗口实跑 `r4_*.py` 探针，R4-B01~B07）、**T27/T28**（Agent 间接注入与 Skill 沙箱）。
+
+## 五、企业生态旁路专项（2026-11-29，独立目录 `docs/ke-bypass-security-testing-2026-11-29/`）
+
+> 双视点（工作站代理出口 W + 服务器内网 S）零 Cookie 匿名检测，248 个只读 GET/OPTIONS + 173 次公共 DoH；证据 6 份过生态脱敏门禁 0 命中，统一门禁保持 60 文件 0 命中。新增 **KE-34～KE-42**：
+
+- [x] **三期 §3 挂起项「CORS 成功响应跨域读」收口为 KE-34（高）**：`prd-assistant-backend`、`smart-mo-api`、`xiaobei` 对两个合成 Origin 逐字反射 ACAO 且 ACAC=true，预检全方法/全头放行；带员工 Cookie 的跨域读取实证仍待授权。
+- [x] **2026-11-24 falcon 路由预言机假设实证为 KE-35（中低）**：404/403/400 三层差分可匿名枚举 Falcon 命名空间与 supabase-volc 租户 UUID（5 请求，无签名）。
+- [x] 新增 **KE-36**（smart-mo-api 扩展发布元数据匿名可读，低）、**KE-37**（生产→测试环境依赖链 rule-chat.ttb.test→test-login→pinzhi-ai.ttb.test，证书失配+HTTP 回跳，中）、**KE-38**（101 名称公网 DNS 泄漏 RFC1918 拓扑，低）、**KE-39**（22 个 HIP E 级主机公网边缘静态壳可达，API 级绕过未证，待补）、**KE-40**（9 类匿名 `*_token` Cookie Secure/HttpOnly 双 false，低，与 T24 合并整改）、**KE-41**（68 可达主机 HSTS/CSP 全缺，低）、**KE-42**（3 个 NXDOMAIN 僵尸台账，低）。
+- [x] **R01/R02/R06 匿名部分闭环**：173 主机全部获公共 DoH + 匿名 HTTP 测量（69 public/101 rfc1918/3 nxdomain；68 可达且全部为 public 名称）；6 个 sso=none 站点无一可匿名取业务数据；3 组策略差异对匿名层无绕过证据。
+- [ ] **本专项遗留（并入下一授权窗口）**：① KE-39 的 E 级主机 API 级补证（先采 API 清单再匿名差分）；② KE-34 带会话跨域读取实证；③ 档案中 POST 200/201 端点（darius/ai-security-data/smart-mo pet/trusteeship headerData）的匿名 POST 投递面；④ T22/T23 等既有阻塞项状态不变。

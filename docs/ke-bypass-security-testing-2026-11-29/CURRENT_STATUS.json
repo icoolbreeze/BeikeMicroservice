@@ -1,0 +1,136 @@
+{
+  "schema_version": "execution_acceptance_2026-11-30_v1",
+  "review_date": "2026-11-30",
+  "tooling_status": "verified_with_remaining_business_coverage",
+  "zcode": {
+    "job_id": "b3aa2ea7-08b1-4604-af49-926a8b50dfb4",
+    "status": "timeout",
+    "timeout_ms": 1800000,
+    "final_summary_received": false,
+    "landed_changes_preserved": true
+  },
+  "completion_owner": "primary assistant validation and completion after ZCode timeout",
+  "offline_regression": {
+    "total": 42,
+    "passed": 42,
+    "failed": 0,
+    "evidence": "evidence/run-20261130T100720Z-31a6e9/offline_regression.json"
+  },
+  "baseline_reconciliation": {
+    "latest_ledger_hosts": 185,
+    "original_w1_hosts": 173,
+    "historical_omitted": 12,
+    "historical_targets_attempted_this_batch": 12
+  },
+  "primary_run": {
+    "logical_cases": 1,
+    "http_attempts": 1,
+    "outcome": "transport_error"
+  },
+  "acceptance_runs": [
+    {
+      "key": "intranet",
+      "records": 14,
+      "attempts": 14
+    },
+    {
+      "key": "workstation",
+      "records": 2,
+      "attempts": 2
+    },
+    {
+      "key": "server",
+      "records": 19,
+      "attempts": 24
+    },
+    {
+      "key": "owner",
+      "records": 3,
+      "attempts": 3
+    },
+    {
+      "key": "owner-cas",
+      "records": 5,
+      "attempts": 7
+    }
+  ],
+  "counts": {
+    "root_logical_cases": 43,
+    "root_http_attempts": 50,
+    "all_new_logical_cases": 44,
+    "all_new_http_attempts": 51,
+    "includes_repeated_pairs": true,
+    "new_doh_queries": 0
+  },
+  "employee_checks": {
+    "wandou_self_get": "success_principal_ucid_match",
+    "trusteeship_statistics": "authenticated_code_100000_vs_anonymous_challenge",
+    "xiaobei_readonly_post": "anonymous_302_then_normal_cas_code_1_status_1",
+    "xiaobei_principal_field_mapping": "not_independently_confirmed"
+  },
+  "ke37": {
+    "strict_tls": "hostname_verification_failed",
+    "anonymous_diagnostic_response": 302,
+    "location_scheme": "http",
+    "location_host": "test-login.ke.com",
+    "http_next_hop_sent": false,
+    "certificate_san_collected": false,
+    "source_identity_with_unverified_tls": "not_authenticated"
+  },
+  "superseded_blockers": [
+    {
+      "source": "evidence/run-20261130T094208Z-9a8c7d/targeted_recollect.json",
+      "claim": "shared CRM session cannot be reused for readonly queries",
+      "current": "superseded_by_successful_approved_employee_readonly_pairs"
+    },
+    {
+      "source": "evidence/run-20261130T094208Z-9a8c7d/targeted_recollect.json",
+      "claim": "server vantage requires another execution window",
+      "current": "superseded_by_14_server_samples_and_followup"
+    }
+  ],
+  "six_none_followup_2026_11_30": {
+    "report": "six-none-api-coverage-2026-11-30.md",
+    "matrix": "six-none-api-coverage-2026-11-30.json",
+    "run_id": "run-20261130T102341Z-9f7b28",
+    "evidence": "evidence/run-20261130T102341Z-9f7b28/six_none_three_state.json",
+    "probe": "scripts/security/bypass_six_none_probe_2026_11_30.py",
+    "vantage": "beike-server",
+    "budget_max_logical_cases": 12,
+    "budget_max_http_attempts": 24,
+    "logical_cases_used": 6,
+    "http_attempts_used": 6,
+    "hosts_with_located_real_api": 1,
+    "hosts_without_located_real_api": 5,
+    "three_state_pairs_added": 2,
+    "permission_expectations_confirmed_by_policy": 0,
+    "note": "incremental follow-up; historical counts above are not redefined or merged with this run",
+    "zcode_job_id": "7a188c7a-100c-4789-bc6b-cb95fb664d14",
+    "zcode_status": "completed",
+    "employee_json_observations_added": 2,
+    "employee_menu_read_observations_added": 1,
+    "employee_inner_business_semantics_unconfirmed": 1,
+    "get_apis_without_complete_direct_three_state_controls": 7,
+    "invalid_credential_backend_rejection_confirmed": false,
+    "accepted_budget_guard": "pre_transport_with_partial_abort_evidence",
+    "budget_regression": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "real_network_requests": 0,
+      "evidence": "evidence/run-root-six-none-acceptance-20261130/budget-regression.json"
+    },
+    "final_redaction_evidence": "evidence/run-root-six-none-acceptance-20261130/final-redaction.json"
+  },
+  "unresolved": [
+    "cross_account_cross_store_cross_tenant",
+    "independently_revocable_session",
+    "new_host_browser_cors_csrf",
+    "private_home_saas_beihaojia_entry_roles",
+    "native_app_miniprogram_im_runtime",
+    "full_six_none_business_api_matrix: partially addressed 2026-11-30 (1 of 6 hosts has located APIs; trusteeship gained 2 three-state pairs; five hosts still have no located API)",
+    "production_vulnerability_remediation_and_retest",
+    "backend_policy_audit_logs"
+  ],
+  "scope": "read-only GET and known self-information POST; no messages, uploads, business writes, bulk RPC or shared-session logout"
+}

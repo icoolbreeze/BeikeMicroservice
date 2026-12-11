@@ -4,6 +4,9 @@
     "01-omissions-and-inventory.md",
     "02-bypass-capability-catalog.md",
     "03-enterprise-system-architecture.md",
+    "04-independent-review-2026-11-28.md",
+    "05-correction-verification-2026-11-28.md",
+    "ecosystem-review-evidence-2026-11-28.json",
     "final_ecosystem_dataset.json",
     "phase1_diff.md",
     "phase1_discovery.json",
@@ -29,6 +32,6 @@
     "site_profiles_2b_p1p2.jsonl",
     "TASK_SPEC.md"
   ],
-  "scanned_file_count": 27,
+  "scanned_file_count": 30,
   "findings": []
 }
