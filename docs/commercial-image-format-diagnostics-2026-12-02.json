@@ -1,0 +1,75 @@
+{
+  "pillow_available": true,
+  "samples": [
+    {
+      "sample": 1,
+      "http": 200,
+      "content_type": "image/png",
+      "bytes": 113774,
+      "format": "png"
+    },
+    {
+      "sample": 2,
+      "http": 200,
+      "content_type": "image/png",
+      "bytes": 252731,
+      "format": "png"
+    },
+    {
+      "sample": 3,
+      "http": 200,
+      "content_type": "image/png",
+      "bytes": 32562,
+      "format": "png"
+    },
+    {
+      "sample": 4,
+      "http": 200,
+      "content_type": "image/png",
+      "bytes": 710513,
+      "format": "png"
+    },
+    {
+      "sample": 5,
+      "http": 200,
+      "content_type": "image/png",
+      "bytes": 419585,
+      "format": "png"
+    },
+    {
+      "sample": 6,
+      "http": 200,
+      "content_type": "image/png",
+      "bytes": 424909,
+      "format": "png"
+    },
+    {
+      "sample": 7,
+      "http": 200,
+      "content_type": "image/png",
+      "bytes": 461065,
+      "format": "png"
+    },
+    {
+      "sample": 8,
+      "http": 200,
+      "content_type": "image/png",
+      "bytes": 410467,
+      "format": "png"
+    },
+    {
+      "sample": 9,
+      "http": 200,
+      "content_type": "image/png",
+      "bytes": 528138,
+      "format": "png"
+    },
+    {
+      "sample": 10,
+      "http": 200,
+      "content_type": "image/png",
+      "bytes": 549753,
+      "format": "png"
+    }
+  ]
+}

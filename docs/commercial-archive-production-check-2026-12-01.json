@@ -1,0 +1,88 @@
+{
+  "tag": "commercial-20261201T141406Z-4cd62fdb62",
+  "stage": "deployed",
+  "services": {
+    "crm-connector.service": {
+      "MainPID": "299457",
+      "NRestarts": "0",
+      "ActiveState": "active",
+      "SubState": "running",
+      "actual_cwd": "/opt/crm-connector/releases/commercial-20261201T141406Z-4cd62fdb62"
+    },
+    "archive-vision.service": {
+      "MainPID": "299910",
+      "NRestarts": "0",
+      "ActiveState": "active",
+      "SubState": "running",
+      "actual_cwd": "/opt/crm-connector/releases/commercial-20261201T141406Z-4cd62fdb62",
+      "provider": "moma",
+      "archive_source_count": 4
+    },
+    "archive-photo-vision.service": {
+      "MainPID": "299912",
+      "NRestarts": "0",
+      "ActiveState": "active",
+      "SubState": "running",
+      "actual_cwd": "/opt/crm-connector/releases/commercial-20261201T141406Z-4cd62fdb62",
+      "provider": "moma",
+      "archive_source_count": 4
+    }
+  },
+  "checks": {
+    "deployed_state": true,
+    "crm-connector.service_running": true,
+    "crm-connector.service_actual_code": true,
+    "archive-vision.service_running": true,
+    "archive-vision.service_actual_code": true,
+    "archive-vision.service_preserved_moma": true,
+    "archive-vision.service_four_sources": true,
+    "archive-photo-vision.service_running": true,
+    "archive-photo-vision.service_actual_code": true,
+    "archive-photo-vision.service_preserved_moma": true,
+    "archive-photo-vision.service_four_sources": true,
+    "journal_read": true,
+    "no_service_errors": true,
+    "image_observation_commercial_both": true,
+    "photo_observation_commercial_both": true,
+    "vision_status_http": true,
+    "crm_session_ready": true
+  },
+  "journal": {
+    "read_exit": 0,
+    "entries": 343,
+    "error_entries": 0,
+    "startup_failure_matches": 0
+  },
+  "commercial_model_observations": {
+    "image_observation": [
+      {
+        "business": "commercial_rental",
+        "model": "doubao-seed-1.6-251015",
+        "status": "miss",
+        "count": 1
+      },
+      {
+        "business": "commercial_sale",
+        "model": "doubao-seed-1.6-251015",
+        "status": "miss",
+        "count": 1
+      }
+    ],
+    "photo_observation": [
+      {
+        "business": "commercial_rental",
+        "model": "doubao-seed-1.6-251015",
+        "status": "ok",
+        "count": 1
+      },
+      {
+        "business": "commercial_sale",
+        "model": "doubao-seed-1.6-251015",
+        "status": "ok",
+        "count": 1
+      }
+    ]
+  },
+  "connection_state": "expiring",
+  "result": "passed"
+}

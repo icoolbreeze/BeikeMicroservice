@@ -1,0 +1,53 @@
+{
+  "provider": "moma",
+  "samples": [
+    {
+      "bytes": 1075,
+      "format": "JPEG",
+      "mode": "L",
+      "width": 720,
+      "height": 540,
+      "decoded": true,
+      "result_valid": false,
+      "responses": [
+        {
+          "http": 200,
+          "finish_reason": "stop",
+          "has_content": true,
+          "content_length": 61,
+          "model": "doubao-seed-1.6-251015",
+          "parsed_dict": true,
+          "expected_keys": true,
+          "kind_allowed": false,
+          "readability_allowed": true,
+          "labels_list": true,
+          "labels_all_strings": true
+        }
+      ]
+    },
+    {
+      "bytes": 24631,
+      "format": "JPEG",
+      "mode": "RGB",
+      "width": 450,
+      "height": 928,
+      "decoded": true,
+      "result_valid": false,
+      "responses": [
+        {
+          "http": 200,
+          "finish_reason": "stop",
+          "has_content": true,
+          "content_length": 61,
+          "model": "doubao-seed-1.6-251015",
+          "parsed_dict": true,
+          "expected_keys": true,
+          "kind_allowed": false,
+          "readability_allowed": true,
+          "labels_list": true,
+          "labels_all_strings": true
+        }
+      ]
+    }
+  ]
+}

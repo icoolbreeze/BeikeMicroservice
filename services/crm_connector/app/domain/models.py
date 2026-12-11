@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime
 from enum import Enum
 
@@ -1028,3 +1028,220 @@ class SaleMapNearbySearchResult:
     community_ids: tuple[str, ...]
     community_ids_truncated: bool
     result: SaleListingPage
+
+
+# ---------------------------------------------------------------------------
+# 商办 / 商铺写字楼 (listing-de.ke.com / zhenzhu.ke.com) domain models.
+# ---------------------------------------------------------------------------
+
+COMMERCIAL_SOURCE_SYSTEM = "listing-de.ke.com"
+COMMERCIAL_SOURCE_ALIAS = "zhenzhu.ke.com"
+
+COMMERCIAL_DEL_TYPE_BY_PAIR: dict[tuple[str, str], int] = {
+    ("rental", "office"): 13,
+    ("sale", "office"): 14,
+    ("rental", "shop"): 15,
+    ("sale", "shop"): 16,
+}
+
+COMMERCIAL_PAIR_BY_DEL_TYPE: dict[int, tuple[str, str]] = {
+    13: ("rental", "office"),
+    14: ("sale", "office"),
+    15: ("rental", "shop"),
+    16: ("sale", "shop"),
+}
+
+COMMERCIAL_LABEL_BY_DEL_TYPE: dict[int, str] = {
+    13: "写字楼出租",
+    14: "写字楼出售",
+    15: "商铺出租",
+    16: "商铺出售",
+}
+
+
+def make_commercial_listing_id(
+    trade_type: str, property_type: str | None, raw_housedel_code: str
+) -> str:
+    """Build an archive/vision key carrying trade_type, property_type, and raw housedel_code."""
+    raw = str(raw_housedel_code).strip()
+    if not raw:
+        return ""
+    ptype = (property_type or "commercial").strip().lower()
+    return f"{trade_type}:{ptype}:{raw}"
+
+
+def parse_commercial_listing_id(listing_id: str) -> tuple[str | None, str | None, str]:
+    """Split a composite commercial listing_id into (trade_type, property_type, raw_housedel_code)."""
+    raw = str(listing_id or "").strip()
+    parts = raw.split(":", 2)
+    if (
+        len(parts) == 3
+        and parts[0] in ("rental", "sale")
+        and parts[1] in ("office", "shop", "commercial")
+        and parts[2]
+    ):
+        return parts[0], parts[1], parts[2]
+    return None, None, raw
+
+
+@dataclass(frozen=True)
+class CommercialContractConfig:
+    """Evidence-backed upstream query/detail contract for listing-de.ke.com.
+
+    Defaults to the verified contract captured from listing-de.ke.com (2026-11-30):
+    ``GET /api/pc/kemis/pc/house/list`` with ``city_id``, ``del_type[0]``
+    (13=office rental, 14=office sale, 15=shop rental, 16=shop sale),
+    ``page``, ``page_count``, ``status=1``; detail ``/api/pc/delegate/basic/info``
+    (``housedel_code``, ``del_type``); photos ``/api/pc/prospect/detail/info``
+    (``housedel_code``). Overrides remain supported without blocking default use.
+    """
+
+    city_param: str | None = "city_id"
+    del_type_param: str | None = "del_type[0]"
+    del_type_values: dict[tuple[str, str], int | str] | None = field(
+        default_factory=lambda: dict(COMMERCIAL_DEL_TYPE_BY_PAIR)
+    )
+    status_param: str | None = "status"
+    default_status: int | str | None = 1
+    trade_type_param: str | None = None
+    trade_type_values: dict[str, str | int] | None = None
+    property_type_param: str | None = None
+    property_type_values: dict[str, str | int] | None = None
+    district_param: str | None = None
+    price_param: str | None = "total_price[0]"
+    area_param: str | None = "area[0]"
+    page_param: str | None = "page"
+    page_size_param: str | None = "page_count"
+    extra_static_params: tuple[tuple[str, str | int], ...] = ()
+    detail_route: str | None = "commercial.basic_info"
+    detail_id_param: str | None = "housedel_code"
+    detail_del_type_param: str | None = "del_type"
+    photo_route: str | None = "commercial.prospect_detail"
+    photo_id_param: str | None = "housedel_code"
+
+
+@dataclass(frozen=True)
+class CommercialListingFilters:
+    """Structured query filters for 商铺/写字楼 (commercial rental or sale)."""
+
+    trade_type: str  # "rental" | "sale"
+    city_code: str = "510100"
+    property_type: str | None = None  # "shop" | "office" | None
+    district_id: str | None = None
+    price_band: str | None = None
+    area_band: str | None = None
+    page: int = 1
+    page_size: int = 20
+    extra_filters: tuple[tuple[str, str | int], ...] = ()
+
+
+@dataclass(frozen=True)
+class CommercialFilterOption:
+    """One filter group or option returned by /api/pc/kemis/dict/listForIndex."""
+
+    key: str | None
+    name: str
+    value: str | int | float | None
+    children: tuple["CommercialFilterOption", ...] = ()
+    blocked: bool = False
+    note: str | None = None
+
+
+@dataclass(frozen=True)
+class CommercialPhoto:
+    """One commercial real photo or floor-plan reference (already normalized)."""
+
+    url: str
+    kind: str  # "real_photo" | "floor_plan" | "cover"
+    room_name: str | None = None
+
+
+@dataclass(frozen=True)
+class CommercialListing:
+    """Normalized commercial (商铺/写字楼) list row from listing-de.ke.com."""
+
+    listing_id: str
+    raw_listing_id: str
+    trade_type: str  # "rental" | "sale"
+    property_type: str  # "shop" | "office" | "commercial"
+    del_type: int | None = None
+    source_system: str = COMMERCIAL_SOURCE_SYSTEM
+    source_alias: str = COMMERCIAL_SOURCE_ALIAS
+    city_code: str = "510100"
+    district_id: str | None = None
+    district_name: str | None = None
+    biz_circle: str | None = None
+    community: str = ""
+    building_name: str | None = None
+    business_type_label: str | None = None
+    area_sqm: float | None = None
+    monthly_rent_yuan: float | None = None
+    total_price_yuan: float | None = None
+    unit_price_yuan: float | None = None
+    month_price_yuan_per_sqm: float | None = None
+    price_unit: int | None = None
+    floor_desc: str | None = None
+    total_floors: int | None = None
+    orientation: str | None = None
+    listed_at: str | None = None
+    del_status_text: str | None = None
+    title_image_url: str | None = None
+    floor_plan_image_url: str | None = None
+    floor_plan_images: tuple[str, ...] = ()
+    photos: tuple[CommercialPhoto, ...] = ()
+    tags: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
+class CommercialListingPage:
+    items: tuple[CommercialListing, ...]
+    trade_type: str
+    page: int
+    page_size: int
+    total: int
+    has_more: bool
+    request_id: str
+
+
+@dataclass(frozen=True)
+class CommercialListingDetail:
+    """Sanitized commercial listing detail payload."""
+
+    listing_id: str
+    raw_listing_id: str
+    trade_type: str
+    property_type: str
+    del_type: int | None = None
+    source_system: str = COMMERCIAL_SOURCE_SYSTEM
+    community: str | None = None
+    district_name: str | None = None
+    biz_circle: str | None = None
+    area_sqm: float | None = None
+    monthly_rent_yuan: float | None = None
+    total_price_yuan: float | None = None
+    unit_price_yuan: float | None = None
+    price_unit_desc: str | None = None
+    unit_price_desc: str | None = None
+    floor_desc: str | None = None
+    total_floors: int | None = None
+    orientation: str | None = None
+    fitment_desc: str | None = None
+    house_usage: str | None = None
+    del_status_text: str | None = None
+    title_image_url: str | None = None
+    floor_plan_image_url: str | None = None
+    floor_plan_images: tuple[str, ...] = ()
+    photos: tuple[CommercialPhoto, ...] = ()
+    tags: tuple[str, ...] = ()
+    attributes: tuple[tuple[str, str], ...] = ()
+
+
+@dataclass(frozen=True)
+class CommercialUserContext:
+    """Non-sensitive summary from POST /api/user + role/city metadata."""
+
+    city_id: str | None
+    city_name: str | None
+    env: str | None
+    has_token: bool
+    role_count: int = 0

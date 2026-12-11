@@ -1,0 +1,2148 @@
+{
+  "city_cookie": "510100",
+  "mappings": {
+    "13": "office_rental",
+    "14": "office_sale",
+    "15": "shop_rental",
+    "16": "shop_sale"
+  },
+  "samples": [
+    {
+      "requested_del_type": 13,
+      "code": 100000,
+      "inner_code": 0,
+      "total": 12526,
+      "rows": 2,
+      "row_cities": [
+        510100
+      ],
+      "row_del_types": [
+        13
+      ],
+      "list_schema": {
+        "del_type": "int",
+        "house_name": "str",
+        "house_id": "int",
+        "feature": "str",
+        "floor_type": "str",
+        "image": "str",
+        "tags": {
+          "type": "list",
+          "count": 4,
+          "item": "str"
+        },
+        "bizcircle_id": "int",
+        "resblock_name": "str",
+        "resblock_id": "int",
+        "building_name": "str",
+        "building_id": "int",
+        "area": "int",
+        "unit_price": "float",
+        "month_price": "int",
+        "total_price": "int",
+        "ctime": "int",
+        "bizcircle": "str",
+        "big_bizcircle_name": "str",
+        "district_id": "int",
+        "price_unit": "int",
+        "district": "int",
+        "big_bizcircle_id": "int",
+        "city_id": "int",
+        "has_img": "int",
+        "direction": {
+          "type": "list",
+          "count": 1,
+          "item": "str"
+        },
+        "floor": "int",
+        "show_type": {
+          "label": "str",
+          "value": "str"
+        },
+        "total_floor": "int",
+        "housedel_code": "int",
+        "status": "int",
+        "rent_type": "int",
+        "division_min_size": "int",
+        "house_agent_follow_time": "str",
+        "user_info": {
+          "type": "list",
+          "count": 3,
+          "item": {
+            "name": "str",
+            "role_type": "int",
+            "ucid": "int",
+            "org_code": "str",
+            "inner_ucid": "int",
+            "role_name": "str"
+          }
+        },
+        "vr_status": "int",
+        "overdue": {
+          "type": "list",
+          "count": 0,
+          "item": null
+        }
+      },
+      "list_safe_values": {
+        "del_type": 13,
+        "city_id": 510100,
+        "area": 2000,
+        "unit_price": 2.3,
+        "month_price": 70,
+        "total_price": 140000,
+        "price_unit": 2,
+        "has_img": 1,
+        "status": 1,
+        "rent_type": 2
+      },
+      "list_id_types": {
+        "house_id": "int",
+        "housedel_code": "int"
+      },
+      "detail": {
+        "code": 100000,
+        "schema": {
+          "house_info": {
+            "price_info": {
+              "total_price": "int",
+              "total_price_unit": "int",
+              "total_price_unit_desc": "str",
+              "rent_price": "int",
+              "rent_price_unit": "int",
+              "rent_price_unit_desc": "str",
+              "price_extends": {
+                "type": "list",
+                "count": 0,
+                "item": null
+              },
+              "price_extends_tags": {
+                "type": "list",
+                "count": 0,
+                "item": null
+              }
+            },
+            "towards": {
+              "type": "list",
+              "count": 1,
+              "item": "str"
+            },
+            "resblock_id": "int",
+            "house_id": {
+              "type": "list",
+              "count": 1,
+              "item": "int"
+            },
+            "is_virtual_house_id": "bool",
+            "wrapper_house_id": "int",
+            "room_size": "int",
+            "direction": "str",
+            "fixtures_type": "str",
+            "fixtures_desc": "str",
+            "divisible": "int",
+            "min_divisible_size": "int",
+            "floor_id": {
+              "type": "list",
+              "count": 1,
+              "item": "int"
+            },
+            "unit_id": "int",
+            "unit_name": "str",
+            "building_id": "int",
+            "building_name": "str",
+            "resblock": {
+              "resblock_id": "int",
+              "resblock_name": "str"
+            },
+            "building": {
+              "building_id": "int",
+              "building_name": "str"
+            },
+            "unit": {
+              "unit_id": "int",
+              "unit_name": "str",
+              "total_floor": "int"
+            },
+            "floor": {
+              "type": "list",
+              "count": 1,
+              "item": {
+                "floor_id": "int",
+                "floor_name": "str",
+                "physical_floor": "int",
+                "signal_floor": "str",
+                "signal_floor_name": "str"
+              }
+            },
+            "house": {
+              "type": "list",
+              "count": 1,
+              "item": {
+                "house_id": "int",
+                "house_name": "str"
+              }
+            },
+            "house_desc": "str",
+            "total_floor": "int",
+            "floor_type": "str",
+            "resblock_name": "str"
+          },
+          "rent_type": "int",
+          "housedel_code": "int",
+          "del_type": "int",
+          "online_status": "int",
+          "delegate_info": {
+            "city_id": "int",
+            "ctime": "str",
+            "ctime_desc": "str",
+            "del_source": "str",
+            "del_sub_source": "str",
+            "del_source_desc": "str",
+            "del_sub_source_desc": "str",
+            "del_status": "int",
+            "house_id": {
+              "type": "list",
+              "count": 1,
+              "item": "int"
+            },
+            "owner_type": "int",
+            "owner_sub_type": "int",
+            "creator_comp_code": "str",
+            "house_type": "int",
+            "delegate_count": "int",
+            "del_status_desc": "str"
+          },
+          "comment_info": {
+            "type": "list",
+            "count": 0,
+            "item": null
+          },
+          "creator_info": {
+            "ucid": "int",
+            "user_name": "str"
+          },
+          "holder_info": {
+            "ucid": "int",
+            "user_name": "str"
+          },
+          "division_info": {
+            "division_type": "int",
+            "division_type_desc": "str"
+          },
+          "pool": {},
+          "show_info": {
+            "is_show": "bool",
+            "reason": "str",
+            "show_data": {
+              "title": "str",
+              "tags": {
+                "type": "list",
+                "count": 3,
+                "item": "str"
+              },
+              "work_station_type": "int",
+              "work_station_count": "int",
+              "subway": {
+                "nearest_station": "str",
+                "nearest_line": "str",
+                "subway_distance": "int"
+              },
+              "district_id": "int",
+              "district_name": "str",
+              "bizcircle_id": "int",
+              "bizcircle_name": "str"
+            },
+            "key_field": "int"
+          },
+          "end_date": "str",
+          "kemis_code": "int",
+          "kemis_msg": "str",
+          "request_id": "str"
+        }
+      },
+      "photos": {
+        "code": 100000,
+        "schema": {
+          "errno": "int",
+          "errmsg": "str",
+          "request_id": "str",
+          "cost": "int",
+          "data": {
+            "image_list": {
+              "type": "list",
+              "count": 7,
+              "item": {
+                "type": "int",
+                "desc": "str",
+                "src": "str",
+                "flag": "int",
+                "is_main": "int"
+              }
+            },
+            "vr_info": {},
+            "upload_info": {
+              "process_status": "int",
+              "cameraman": "bool",
+              "uploader_name": "str",
+              "upload_time": "str"
+            },
+            "tag": "int"
+          }
+        }
+      },
+      "photo_groups": [
+        {
+          "keys": [
+            "type",
+            "desc",
+            "src",
+            "flag",
+            "is_main"
+          ],
+          "label": "[redacted]",
+          "list_counts": {}
+        },
+        {
+          "keys": [
+            "type",
+            "desc",
+            "src",
+            "flag",
+            "is_main"
+          ],
+          "label": "[redacted]",
+          "list_counts": {}
+        },
+        {
+          "keys": [
+            "type",
+            "desc",
+            "src",
+            "flag",
+            "is_main"
+          ],
+          "label": "[redacted]",
+          "list_counts": {}
+        },
+        {
+          "keys": [
+            "type",
+            "desc",
+            "src",
+            "flag",
+            "is_main"
+          ],
+          "label": "[redacted]",
+          "list_counts": {}
+        },
+        {
+          "keys": [
+            "type",
+            "desc",
+            "src",
+            "flag",
+            "is_main"
+          ],
+          "label": "[redacted]",
+          "list_counts": {}
+        },
+        {
+          "keys": [
+            "type",
+            "desc",
+            "src",
+            "flag",
+            "is_main"
+          ],
+          "label": "[redacted]",
+          "list_counts": {}
+        },
+        {
+          "keys": [
+            "type",
+            "desc",
+            "src",
+            "flag",
+            "is_main"
+          ],
+          "label": "[redacted]",
+          "list_counts": {}
+        }
+      ]
+    },
+    {
+      "requested_del_type": 14,
+      "code": 100000,
+      "inner_code": 0,
+      "total": 3732,
+      "rows": 2,
+      "row_cities": [
+        510100
+      ],
+      "row_del_types": [
+        14
+      ],
+      "list_schema": {
+        "del_type": "int",
+        "house_name": "str",
+        "house_id": "int",
+        "feature": "str",
+        "floor_type": "str",
+        "image": "str",
+        "tags": {
+          "type": "list",
+          "count": 0,
+          "item": null
+        },
+        "bizcircle_id": "int",
+        "resblock_name": "str",
+        "resblock_id": "int",
+        "building_name": "str",
+        "building_id": "int",
+        "area": "float",
+        "unit_price": "int",
+        "month_price": "int",
+        "total_price": "int",
+        "ctime": "int",
+        "bizcircle": "str",
+        "big_bizcircle_name": "str",
+        "district_id": "int",
+        "price_unit": "int",
+        "district": "int",
+        "big_bizcircle_id": "int",
+        "city_id": "int",
+        "has_img": "int",
+        "direction": {
+          "type": "list",
+          "count": 1,
+          "item": "str"
+        },
+        "floor": "int",
+        "show_type": {
+          "label": "str",
+          "value": "str"
+        },
+        "total_floor": "int",
+        "housedel_code": "int",
+        "status": "int",
+        "rent_type": "int",
+        "division_min_size": "int",
+        "house_agent_follow_time": "str",
+        "user_info": {
+          "type": "list",
+          "count": 2,
+          "item": {
+            "name": "str",
+            "role_type": "int",
+            "ucid": "int",
+            "org_code": "str",
+            "inner_ucid": "int",
+            "role_name": "str"
+          }
+        },
+        "vr_status": "int",
+        "truehouse_info": {
+          "status": "int",
+          "left_time": "str",
+          "status_desc": "str"
+        },
+        "overdue": {
+          "type": "list",
+          "count": 0,
+          "item": null
+        }
+      },
+      "list_safe_values": {
+        "del_type": 14,
+        "city_id": 510100,
+        "area": 82.48,
+        "unit_price": 9457,
+        "month_price": 0,
+        "total_price": 780000,
+        "price_unit": 1,
+        "has_img": 0,
+        "status": 1,
+        "rent_type": 2
+      },
+      "list_id_types": {
+        "house_id": "int",
+        "housedel_code": "int"
+      },
+      "detail": {
+        "code": 100000,
+        "schema": {
+          "house_info": {
+            "price_info": {
+              "total_price": "int",
+              "total_price_unit": "int",
+              "total_price_unit_desc": "str",
+              "rent_price": "float",
+              "rent_price_unit": "int",
+              "rent_price_unit_desc": "str",
+              "price_extends": {
+                "type": "list",
+                "count": 0,
+                "item": null
+              },
+              "price_extends_tags": {
+                "type": "list",
+                "count": 0,
+                "item": null
+              }
+            },
+            "towards": {
+              "type": "list",
+              "count": 1,
+              "item": "str"
+            },
+            "resblock_id": "int",
+            "house_id": {
+              "type": "list",
+              "count": 1,
+              "item": "int"
+            },
+            "is_virtual_house_id": "bool",
+            "wrapper_house_id": "int",
+            "room_size": "float",
+            "direction": "str",
+            "fixtures_type": "str",
+            "fixtures_desc": "str",
+            "divisible": "int",
+            "min_divisible_size": "int",
+            "floor_id": {
+              "type": "list",
+              "count": 1,
+              "item": "int"
+            },
+            "unit_id": "int",
+            "unit_name": "str",
+            "building_id": "int",
+            "building_name": "str",
+            "resblock": {
+              "resblock_id": "int",
+              "resblock_name": "str"
+            },
+            "building": {
+              "building_id": "int",
+              "building_name": "str"
+            },
+            "unit": {
+              "unit_id": "int",
+              "unit_name": "str",
+              "total_floor": "int"
+            },
+            "floor": {
+              "type": "list",
+              "count": 1,
+              "item": {
+                "floor_id": "int",
+                "floor_name": "str",
+                "physical_floor": "int",
+                "signal_floor": "str",
+                "signal_floor_name": "str"
+              }
+            },
+            "house": {
+              "type": "list",
+              "count": 1,
+              "item": {
+                "house_id": "int",
+                "house_name": "str"
+              }
+            },
+            "house_desc": "str",
+            "total_floor": "int",
+            "floor_type": "str",
+            "resblock_name": "str"
+          },
+          "rent_type": "int",
+          "housedel_code": "int",
+          "del_type": "int",
+          "online_status": "int",
+          "delegate_info": {
+            "city_id": "int",
+            "ctime": "str",
+            "ctime_desc": "str",
+            "del_source": "str",
+            "del_sub_source": "str",
+            "del_source_desc": "str",
+            "del_sub_source_desc": "str",
+            "del_status": "int",
+            "house_id": {
+              "type": "list",
+              "count": 1,
+              "item": "int"
+            },
+            "owner_type": "int",
+            "owner_sub_type": "int",
+            "creator_comp_code": "str",
+            "house_type": "int",
+            "delegate_count": "int",
+            "del_status_desc": "str"
+          },
+          "comment_info": {
+            "type": "list",
+            "count": 0,
+            "item": null
+          },
+          "creator_info": {
+            "ucid": "int",
+            "user_name": "str"
+          },
+          "holder_info": {
+            "ucid": "int",
+            "user_name": "str"
+          },
+          "truehouse_info": {
+            "status": "int",
+            "detail": "str",
+            "task_id": "str",
+            "status_desc": "str",
+            "del_type": "int"
+          },
+          "division_info": {
+            "division_type": "int",
+            "division_type_desc": "str"
+          },
+          "pool": {},
+          "show_info": {
+            "is_show": "bool",
+            "reason": "str",
+            "show_data": {},
+            "key_field": "int"
+          },
+          "end_date": "str",
+          "kemis_code": "int",
+          "kemis_msg": "str",
+          "request_id": "str"
+        }
+      },
+      "photos": {
+        "code": 100000,
+        "schema": {
+          "errno": "int",
+          "errmsg": "str",
+          "request_id": "str",
+          "cost": "int",
+          "data": {
+            "image_list": {
+              "type": "list",
+              "count": 0,
+              "item": null
+            },
+            "vr_info": {},
+            "upload_info": {
+              "process_status": "int",
+              "cameraman": "bool",
+              "uploader_name": "str",
+              "upload_time": "str"
+            },
+            "tag": "int"
+          }
+        }
+      },
+      "photo_groups": []
+    },
+    {
+      "requested_del_type": 15,
+      "code": 100000,
+      "inner_code": 0,
+      "total": 3613,
+      "rows": 2,
+      "row_cities": [
+        510100
+      ],
+      "row_del_types": [
+        15
+      ],
+      "list_schema": {
+        "del_type": "int",
+        "house_name": "str",
+        "house_id": "int",
+        "feature": "str",
+        "floor_type": "str",
+        "image": "str",
+        "tags": {
+          "type": "list",
+          "count": 0,
+          "item": null
+        },
+        "bizcircle_id": "int",
+        "resblock_name": "str",
+        "resblock_id": "int",
+        "building_name": "str",
+        "building_id": "int",
+        "area": "float",
+        "unit_price": "float",
+        "month_price": "float",
+        "total_price": "int",
+        "ctime": "int",
+        "bizcircle": "str",
+        "big_bizcircle_name": "str",
+        "district_id": "int",
+        "price_unit": "int",
+        "district": "int",
+        "big_bizcircle_id": "int",
+        "city_id": "int",
+        "has_img": "int",
+        "direction": {
+          "type": "list",
+          "count": 1,
+          "item": "str"
+        },
+        "floor": "int",
+        "show_type": {
+          "label": "str",
+          "value": "str"
+        },
+        "total_floor": "int",
+        "housedel_code": "int",
+        "status": "int",
+        "rent_type": "int",
+        "division_min_size": "int",
+        "house_agent_follow_time": "str",
+        "user_info": {
+          "type": "list",
+          "count": 3,
+          "item": {
+            "name": "str",
+            "role_type": "int",
+            "ucid": "int",
+            "org_code": "str",
+            "inner_ucid": "int",
+            "role_name": "str"
+          }
+        },
+        "vr_status": "int",
+        "overdue": {
+          "type": "list",
+          "count": 0,
+          "item": null
+        }
+      },
+      "list_safe_values": {
+        "del_type": 15,
+        "city_id": 510100,
+        "area": 48.38,
+        "unit_price": 7.14,
+        "month_price": 217.03,
+        "total_price": 10500,
+        "price_unit": 2,
+        "has_img": 1,
+        "status": 1,
+        "rent_type": 2
+      },
+      "list_id_types": {
+        "house_id": "int",
+        "housedel_code": "int"
+      },
+      "detail": {
+        "code": 100000,
+        "schema": {
+          "house_info": {
+            "price_info": {
+              "total_price": "int",
+              "total_price_unit": "int",
+              "total_price_unit_desc": "str",
+              "rent_price": "float",
+              "rent_price_unit": "int",
+              "rent_price_unit_desc": "str",
+              "price_extends": {
+                "type": "list",
+                "count": 0,
+                "item": null
+              },
+              "price_extends_tags": {
+                "type": "list",
+                "count": 0,
+                "item": null
+              }
+            },
+            "towards": {
+              "type": "list",
+              "count": 1,
+              "item": "str"
+            },
+            "resblock_id": "int",
+            "house_id": {
+              "type": "list",
+              "count": 1,
+              "item": "int"
+            },
+            "is_virtual_house_id": "bool",
+            "wrapper_house_id": "int",
+            "room_size": "float",
+            "direction": "str",
+            "fixtures_type": "str",
+            "fixtures_desc": "str",
+            "divisible": "int",
+            "min_divisible_size": "int",
+            "floor_id": {
+              "type": "list",
+              "count": 1,
+              "item": "int"
+            },
+            "unit_id": "int",
+            "unit_name": "str",
+            "building_id": "int",
+            "building_name": "str",
+            "resblock": {
+              "resblock_id": "int",
+              "resblock_name": "str"
+            },
+            "building": {
+              "building_id": "int",
+              "building_name": "str"
+            },
+            "unit": {
+              "unit_id": "int",
+              "unit_name": "str",
+              "total_floor": "int"
+            },
+            "floor": {
+              "type": "list",
+              "count": 1,
+              "item": {
+                "floor_id": "int",
+                "floor_name": "str",
+                "physical_floor": "int",
+                "signal_floor": "str",
+                "signal_floor_name": "str"
+              }
+            },
+            "house": {
+              "type": "list",
+              "count": 1,
+              "item": {
+                "house_id": "int",
+                "house_name": "str"
+              }
+            },
+            "house_desc": "str",
+            "total_floor": "int",
+            "floor_type": "str",
+            "resblock_name": "str"
+          },
+          "rent_type": "int",
+          "housedel_code": "int",
+          "del_type": "int",
+          "online_status": "int",
+          "delegate_info": {
+            "city_id": "int",
+            "ctime": "str",
+            "ctime_desc": "str",
+            "del_source": "str",
+            "del_sub_source": "str",
+            "del_source_desc": "str",
+            "del_sub_source_desc": "str",
+            "del_status": "int",
+            "house_id": {
+              "type": "list",
+              "count": 1,
+              "item": "int"
+            },
+            "owner_type": "int",
+            "owner_sub_type": "int",
+            "creator_comp_code": "str",
+            "house_type": "int",
+            "delegate_count": "int",
+            "del_status_desc": "str"
+          },
+          "comment_info": {
+            "type": "list",
+            "count": 0,
+            "item": null
+          },
+          "creator_info": {
+            "ucid": "int",
+            "user_name": "str"
+          },
+          "holder_info": {
+            "ucid": "int",
+            "user_name": "str"
+          },
+          "division_info": {
+            "division_type": "int",
+            "division_type_desc": "str"
+          },
+          "pool": {},
+          "show_info": {
+            "is_show": "bool",
+            "reason": "str",
+            "show_data": {},
+            "key_field": "int"
+          },
+          "end_date": "str",
+          "kemis_code": "int",
+          "kemis_msg": "str",
+          "request_id": "str"
+        }
+      },
+      "photos": {
+        "code": 100000,
+        "schema": {
+          "errno": "int",
+          "errmsg": "str",
+          "request_id": "str",
+          "cost": "int",
+          "data": {
+            "image_list": {
+              "type": "list",
+              "count": 5,
+              "item": {
+                "type": "int",
+                "desc": "str",
+                "src": "str",
+                "flag": "int",
+                "is_main": "int"
+              }
+            },
+            "vr_info": {},
+            "upload_info": {
+              "process_status": "int",
+              "cameraman": "bool",
+              "uploader_name": "str",
+              "upload_time": "str"
+            },
+            "tag": "int"
+          }
+        }
+      },
+      "photo_groups": [
+        {
+          "keys": [
+            "type",
+            "desc",
+            "src",
+            "flag",
+            "is_main"
+          ],
+          "label": "[redacted]",
+          "list_counts": {}
+        },
+        {
+          "keys": [
+            "type",
+            "desc",
+            "src",
+            "flag",
+            "is_main"
+          ],
+          "label": "[redacted]",
+          "list_counts": {}
+        },
+        {
+          "keys": [
+            "type",
+            "desc",
+            "src",
+            "flag",
+            "is_main"
+          ],
+          "label": "[redacted]",
+          "list_counts": {}
+        },
+        {
+          "keys": [
+            "type",
+            "desc",
+            "src",
+            "flag",
+            "is_main"
+          ],
+          "label": "户型图",
+          "list_counts": {}
+        },
+        {
+          "keys": [
+            "type",
+            "desc",
+            "src",
+            "flag",
+            "is_main"
+          ],
+          "label": "户型图",
+          "list_counts": {}
+        }
+      ]
+    },
+    {
+      "requested_del_type": 16,
+      "code": 100000,
+      "inner_code": 0,
+      "total": 4641,
+      "rows": 2,
+      "row_cities": [
+        510100
+      ],
+      "row_del_types": [
+        16
+      ],
+      "list_schema": {
+        "del_type": "int",
+        "house_name": "str",
+        "house_id": "int",
+        "feature": "str",
+        "floor_type": "str",
+        "image": "str",
+        "tags": {
+          "type": "list",
+          "count": 0,
+          "item": null
+        },
+        "bizcircle_id": "int",
+        "resblock_name": "str",
+        "resblock_id": "int",
+        "building_name": "str",
+        "building_id": "int",
+        "area": "float",
+        "unit_price": "int",
+        "month_price": "int",
+        "total_price": "int",
+        "ctime": "int",
+        "bizcircle": "str",
+        "big_bizcircle_name": "str",
+        "district_id": "int",
+        "price_unit": "int",
+        "district": "int",
+        "big_bizcircle_id": "int",
+        "city_id": "int",
+        "has_img": "int",
+        "direction": {
+          "type": "list",
+          "count": 1,
+          "item": "str"
+        },
+        "floor": "int",
+        "show_type": {
+          "label": "str",
+          "value": "str"
+        },
+        "total_floor": "int",
+        "housedel_code": "int",
+        "status": "int",
+        "rent_type": "int",
+        "division_min_size": "int",
+        "house_agent_follow_time": "str",
+        "user_info": {
+          "type": "list",
+          "count": 2,
+          "item": {
+            "name": "str",
+            "role_type": "int",
+            "ucid": "int",
+            "org_code": "str",
+            "inner_ucid": "int",
+            "role_name": "str"
+          }
+        },
+        "vr_status": "int",
+        "overdue": {
+          "type": "list",
+          "count": 0,
+          "item": null
+        }
+      },
+      "list_safe_values": {
+        "del_type": 16,
+        "city_id": 510100,
+        "area": 75.69,
+        "unit_price": 26424,
+        "month_price": 0,
+        "total_price": 2000000,
+        "price_unit": 1,
+        "has_img": 0,
+        "status": 1,
+        "rent_type": 2
+      },
+      "list_id_types": {
+        "house_id": "int",
+        "housedel_code": "int"
+      },
+      "detail": {
+        "code": 100000,
+        "schema": {
+          "house_info": {
+            "price_info": {
+              "total_price": "int",
+              "total_price_unit": "int",
+              "total_price_unit_desc": "str",
+              "rent_price": "float",
+              "rent_price_unit": "int",
+              "rent_price_unit_desc": "str",
+              "price_extends": {
+                "type": "list",
+                "count": 0,
+                "item": null
+              },
+              "price_extends_tags": {
+                "type": "list",
+                "count": 0,
+                "item": null
+              }
+            },
+            "towards": {
+              "type": "list",
+              "count": 1,
+              "item": "str"
+            },
+            "resblock_id": "int",
+            "house_id": {
+              "type": "list",
+              "count": 1,
+              "item": "int"
+            },
+            "is_virtual_house_id": "bool",
+            "wrapper_house_id": "int",
+            "room_size": "float",
+            "direction": "str",
+            "fixtures_type": "str",
+            "fixtures_desc": "str",
+            "divisible": "int",
+            "min_divisible_size": "int",
+            "floor_id": {
+              "type": "list",
+              "count": 1,
+              "item": "int"
+            },
+            "unit_id": "int",
+            "unit_name": "str",
+            "building_id": "int",
+            "building_name": "str",
+            "resblock": {
+              "resblock_id": "int",
+              "resblock_name": "str"
+            },
+            "building": {
+              "building_id": "int",
+              "building_name": "str"
+            },
+            "unit": {
+              "unit_id": "int",
+              "unit_name": "str",
+              "total_floor": "int"
+            },
+            "floor": {
+              "type": "list",
+              "count": 1,
+              "item": {
+                "floor_id": "int",
+                "floor_name": "str",
+                "physical_floor": "int",
+                "signal_floor": "str",
+                "signal_floor_name": "str"
+              }
+            },
+            "house": {
+              "type": "list",
+              "count": 1,
+              "item": {
+                "house_id": "int",
+                "house_name": "str"
+              }
+            },
+            "house_desc": "str",
+            "total_floor": "int",
+            "floor_type": "str",
+            "resblock_name": "str"
+          },
+          "rent_type": "int",
+          "housedel_code": "int",
+          "del_type": "int",
+          "online_status": "int",
+          "delegate_info": {
+            "city_id": "int",
+            "ctime": "str",
+            "ctime_desc": "str",
+            "del_source": "str",
+            "del_sub_source": "str",
+            "del_source_desc": "str",
+            "del_sub_source_desc": "str",
+            "del_status": "int",
+            "house_id": {
+              "type": "list",
+              "count": 1,
+              "item": "int"
+            },
+            "owner_type": "int",
+            "owner_sub_type": "int",
+            "creator_comp_code": "str",
+            "house_type": "int",
+            "delegate_count": "int",
+            "del_status_desc": "str"
+          },
+          "comment_info": {
+            "type": "list",
+            "count": 0,
+            "item": null
+          },
+          "creator_info": {
+            "ucid": "int",
+            "user_name": "str"
+          },
+          "holder_info": {
+            "ucid": "int",
+            "user_name": "str"
+          },
+          "division_info": {
+            "division_type": "int",
+            "division_type_desc": "str"
+          },
+          "pool": {},
+          "show_info": {
+            "is_show": "bool",
+            "reason": "str",
+            "show_data": {},
+            "key_field": "int"
+          },
+          "end_date": "str",
+          "kemis_code": "int",
+          "kemis_msg": "str",
+          "request_id": "str"
+        }
+      },
+      "photos": {
+        "code": 100000,
+        "schema": {
+          "errno": "int",
+          "errmsg": "str",
+          "request_id": "str",
+          "cost": "int",
+          "data": {
+            "image_list": {
+              "type": "list",
+              "count": 0,
+              "item": null
+            },
+            "vr_info": {},
+            "upload_info": {
+              "process_status": "int",
+              "cameraman": "bool",
+              "uploader_name": "str",
+              "upload_time": "str"
+            },
+            "tag": "int"
+          }
+        }
+      },
+      "photo_groups": []
+    }
+  ],
+  "dictionary": {
+    "code": 100000,
+    "city_id_parameter": "510100",
+    "sections": [
+      "rent",
+      "buy",
+      "sp_rent",
+      "sp_buy"
+    ],
+    "regions": {
+      "rent": [
+        {
+          "value": "",
+          "label": "不限"
+        },
+        {
+          "value": 23008614,
+          "label": "东城区"
+        },
+        {
+          "value": 23008626,
+          "label": "西城区"
+        },
+        {
+          "value": 23008613,
+          "label": "朝阳区"
+        },
+        {
+          "value": 23008618,
+          "label": "海淀区"
+        },
+        {
+          "value": 23008617,
+          "label": "丰台区"
+        },
+        {
+          "value": 23008623,
+          "label": "石景山区"
+        },
+        {
+          "value": 23008625,
+          "label": "通州区"
+        },
+        {
+          "value": 23008611,
+          "label": "昌平区"
+        },
+        {
+          "value": 23008615,
+          "label": "大兴区"
+        },
+        {
+          "value": 23008629,
+          "label": "北京经济技术开发区"
+        },
+        {
+          "value": 23008624,
+          "label": "顺义区"
+        },
+        {
+          "value": 23008616,
+          "label": "房山区"
+        },
+        {
+          "value": 23008620,
+          "label": "门头沟区"
+        },
+        {
+          "value": 23008622,
+          "label": "平谷区"
+        },
+        {
+          "value": 23008619,
+          "label": "怀柔区"
+        },
+        {
+          "value": 23008621,
+          "label": "密云区"
+        },
+        {
+          "value": 23008628,
+          "label": "延庆区"
+        }
+      ],
+      "buy": [
+        {
+          "value": "",
+          "label": "不限"
+        },
+        {
+          "value": 23008614,
+          "label": "东城区"
+        },
+        {
+          "value": 23008626,
+          "label": "西城区"
+        },
+        {
+          "value": 23008613,
+          "label": "朝阳区"
+        },
+        {
+          "value": 23008618,
+          "label": "海淀区"
+        },
+        {
+          "value": 23008617,
+          "label": "丰台区"
+        },
+        {
+          "value": 23008623,
+          "label": "石景山区"
+        },
+        {
+          "value": 23008625,
+          "label": "通州区"
+        },
+        {
+          "value": 23008611,
+          "label": "昌平区"
+        },
+        {
+          "value": 23008615,
+          "label": "大兴区"
+        },
+        {
+          "value": 23008629,
+          "label": "北京经济技术开发区"
+        },
+        {
+          "value": 23008624,
+          "label": "顺义区"
+        },
+        {
+          "value": 23008616,
+          "label": "房山区"
+        },
+        {
+          "value": 23008620,
+          "label": "门头沟区"
+        },
+        {
+          "value": 23008622,
+          "label": "平谷区"
+        },
+        {
+          "value": 23008619,
+          "label": "怀柔区"
+        },
+        {
+          "value": 23008621,
+          "label": "密云区"
+        },
+        {
+          "value": 23008628,
+          "label": "延庆区"
+        }
+      ],
+      "sp_rent": [
+        {
+          "value": "",
+          "label": "不限"
+        },
+        {
+          "value": 23008614,
+          "label": "东城区"
+        },
+        {
+          "value": 23008626,
+          "label": "西城区"
+        },
+        {
+          "value": 23008613,
+          "label": "朝阳区"
+        },
+        {
+          "value": 23008618,
+          "label": "海淀区"
+        },
+        {
+          "value": 23008617,
+          "label": "丰台区"
+        },
+        {
+          "value": 23008623,
+          "label": "石景山区"
+        },
+        {
+          "value": 23008625,
+          "label": "通州区"
+        },
+        {
+          "value": 23008611,
+          "label": "昌平区"
+        },
+        {
+          "value": 23008615,
+          "label": "大兴区"
+        },
+        {
+          "value": 23008629,
+          "label": "北京经济技术开发区"
+        },
+        {
+          "value": 23008624,
+          "label": "顺义区"
+        },
+        {
+          "value": 23008616,
+          "label": "房山区"
+        },
+        {
+          "value": 23008620,
+          "label": "门头沟区"
+        },
+        {
+          "value": 23008622,
+          "label": "平谷区"
+        },
+        {
+          "value": 23008619,
+          "label": "怀柔区"
+        },
+        {
+          "value": 23008621,
+          "label": "密云区"
+        },
+        {
+          "value": 23008628,
+          "label": "延庆区"
+        }
+      ],
+      "sp_buy": [
+        {
+          "value": "",
+          "label": "不限"
+        },
+        {
+          "value": 23008614,
+          "label": "东城区"
+        },
+        {
+          "value": 23008626,
+          "label": "西城区"
+        },
+        {
+          "value": 23008613,
+          "label": "朝阳区"
+        },
+        {
+          "value": 23008618,
+          "label": "海淀区"
+        },
+        {
+          "value": 23008617,
+          "label": "丰台区"
+        },
+        {
+          "value": 23008623,
+          "label": "石景山区"
+        },
+        {
+          "value": 23008625,
+          "label": "通州区"
+        },
+        {
+          "value": 23008611,
+          "label": "昌平区"
+        },
+        {
+          "value": 23008615,
+          "label": "大兴区"
+        },
+        {
+          "value": 23008629,
+          "label": "北京经济技术开发区"
+        },
+        {
+          "value": 23008624,
+          "label": "顺义区"
+        },
+        {
+          "value": 23008616,
+          "label": "房山区"
+        },
+        {
+          "value": 23008620,
+          "label": "门头沟区"
+        },
+        {
+          "value": 23008622,
+          "label": "平谷区"
+        },
+        {
+          "value": 23008619,
+          "label": "怀柔区"
+        },
+        {
+          "value": 23008621,
+          "label": "密云区"
+        },
+        {
+          "value": 23008628,
+          "label": "延庆区"
+        }
+      ]
+    }
+  },
+  "evidence_sources": [
+    "https://s1.ljcdn.com/fe-listing-de-static/fe-de-house/umi.23c519cd.js",
+    "https://s1.ljcdn.com/fe-listing-de-static/fe-de-house/p__pc__de__list__index.5721451b.async.js",
+    "https://s1.ljcdn.com/fe-listing-de-static/fe-de-house/p__pc__de__detail___id__index.7a14db88.async.js"
+  ],
+  "detail_path": "/api/pc/delegate/basic/info",
+  "photos_path": "/api/pc/prospect/detail/info",
+  "dictionary_without_city_parameter": {
+    "code": 100000,
+    "sections": [
+      "rent",
+      "buy",
+      "sp_rent",
+      "sp_buy"
+    ],
+    "regions": {
+      "rent": [
+        {
+          "value": "",
+          "label": "不限",
+          "children_count": 0
+        },
+        {
+          "value": 23008614,
+          "label": "东城区",
+          "children_count": 0
+        },
+        {
+          "value": 23008626,
+          "label": "西城区",
+          "children_count": 0
+        },
+        {
+          "value": 23008613,
+          "label": "朝阳区",
+          "children_count": 0
+        },
+        {
+          "value": 23008618,
+          "label": "海淀区",
+          "children_count": 0
+        },
+        {
+          "value": 23008617,
+          "label": "丰台区",
+          "children_count": 0
+        },
+        {
+          "value": 23008623,
+          "label": "石景山区",
+          "children_count": 0
+        },
+        {
+          "value": 23008625,
+          "label": "通州区",
+          "children_count": 0
+        },
+        {
+          "value": 23008611,
+          "label": "昌平区",
+          "children_count": 0
+        },
+        {
+          "value": 23008615,
+          "label": "大兴区",
+          "children_count": 0
+        },
+        {
+          "value": 23008629,
+          "label": "北京经济技术开发区",
+          "children_count": 0
+        },
+        {
+          "value": 23008624,
+          "label": "顺义区",
+          "children_count": 0
+        },
+        {
+          "value": 23008616,
+          "label": "房山区",
+          "children_count": 0
+        },
+        {
+          "value": 23008620,
+          "label": "门头沟区",
+          "children_count": 0
+        },
+        {
+          "value": 23008622,
+          "label": "平谷区",
+          "children_count": 0
+        },
+        {
+          "value": 23008619,
+          "label": "怀柔区",
+          "children_count": 0
+        },
+        {
+          "value": 23008621,
+          "label": "密云区",
+          "children_count": 0
+        },
+        {
+          "value": 23008628,
+          "label": "延庆区",
+          "children_count": 0
+        }
+      ],
+      "buy": [
+        {
+          "value": "",
+          "label": "不限",
+          "children_count": 0
+        },
+        {
+          "value": 23008614,
+          "label": "东城区",
+          "children_count": 0
+        },
+        {
+          "value": 23008626,
+          "label": "西城区",
+          "children_count": 0
+        },
+        {
+          "value": 23008613,
+          "label": "朝阳区",
+          "children_count": 0
+        },
+        {
+          "value": 23008618,
+          "label": "海淀区",
+          "children_count": 0
+        },
+        {
+          "value": 23008617,
+          "label": "丰台区",
+          "children_count": 0
+        },
+        {
+          "value": 23008623,
+          "label": "石景山区",
+          "children_count": 0
+        },
+        {
+          "value": 23008625,
+          "label": "通州区",
+          "children_count": 0
+        },
+        {
+          "value": 23008611,
+          "label": "昌平区",
+          "children_count": 0
+        },
+        {
+          "value": 23008615,
+          "label": "大兴区",
+          "children_count": 0
+        },
+        {
+          "value": 23008629,
+          "label": "北京经济技术开发区",
+          "children_count": 0
+        },
+        {
+          "value": 23008624,
+          "label": "顺义区",
+          "children_count": 0
+        },
+        {
+          "value": 23008616,
+          "label": "房山区",
+          "children_count": 0
+        },
+        {
+          "value": 23008620,
+          "label": "门头沟区",
+          "children_count": 0
+        },
+        {
+          "value": 23008622,
+          "label": "平谷区",
+          "children_count": 0
+        },
+        {
+          "value": 23008619,
+          "label": "怀柔区",
+          "children_count": 0
+        },
+        {
+          "value": 23008621,
+          "label": "密云区",
+          "children_count": 0
+        },
+        {
+          "value": 23008628,
+          "label": "延庆区",
+          "children_count": 0
+        }
+      ],
+      "sp_rent": [
+        {
+          "value": "",
+          "label": "不限",
+          "children_count": 0
+        },
+        {
+          "value": 23008614,
+          "label": "东城区",
+          "children_count": 0
+        },
+        {
+          "value": 23008626,
+          "label": "西城区",
+          "children_count": 0
+        },
+        {
+          "value": 23008613,
+          "label": "朝阳区",
+          "children_count": 0
+        },
+        {
+          "value": 23008618,
+          "label": "海淀区",
+          "children_count": 0
+        },
+        {
+          "value": 23008617,
+          "label": "丰台区",
+          "children_count": 0
+        },
+        {
+          "value": 23008623,
+          "label": "石景山区",
+          "children_count": 0
+        },
+        {
+          "value": 23008625,
+          "label": "通州区",
+          "children_count": 0
+        },
+        {
+          "value": 23008611,
+          "label": "昌平区",
+          "children_count": 0
+        },
+        {
+          "value": 23008615,
+          "label": "大兴区",
+          "children_count": 0
+        },
+        {
+          "value": 23008629,
+          "label": "北京经济技术开发区",
+          "children_count": 0
+        },
+        {
+          "value": 23008624,
+          "label": "顺义区",
+          "children_count": 0
+        },
+        {
+          "value": 23008616,
+          "label": "房山区",
+          "children_count": 0
+        },
+        {
+          "value": 23008620,
+          "label": "门头沟区",
+          "children_count": 0
+        },
+        {
+          "value": 23008622,
+          "label": "平谷区",
+          "children_count": 0
+        },
+        {
+          "value": 23008619,
+          "label": "怀柔区",
+          "children_count": 0
+        },
+        {
+          "value": 23008621,
+          "label": "密云区",
+          "children_count": 0
+        },
+        {
+          "value": 23008628,
+          "label": "延庆区",
+          "children_count": 0
+        }
+      ],
+      "sp_buy": [
+        {
+          "value": "",
+          "label": "不限",
+          "children_count": 0
+        },
+        {
+          "value": 23008614,
+          "label": "东城区",
+          "children_count": 0
+        },
+        {
+          "value": 23008626,
+          "label": "西城区",
+          "children_count": 0
+        },
+        {
+          "value": 23008613,
+          "label": "朝阳区",
+          "children_count": 0
+        },
+        {
+          "value": 23008618,
+          "label": "海淀区",
+          "children_count": 0
+        },
+        {
+          "value": 23008617,
+          "label": "丰台区",
+          "children_count": 0
+        },
+        {
+          "value": 23008623,
+          "label": "石景山区",
+          "children_count": 0
+        },
+        {
+          "value": 23008625,
+          "label": "通州区",
+          "children_count": 0
+        },
+        {
+          "value": 23008611,
+          "label": "昌平区",
+          "children_count": 0
+        },
+        {
+          "value": 23008615,
+          "label": "大兴区",
+          "children_count": 0
+        },
+        {
+          "value": 23008629,
+          "label": "北京经济技术开发区",
+          "children_count": 0
+        },
+        {
+          "value": 23008624,
+          "label": "顺义区",
+          "children_count": 0
+        },
+        {
+          "value": 23008616,
+          "label": "房山区",
+          "children_count": 0
+        },
+        {
+          "value": 23008620,
+          "label": "门头沟区",
+          "children_count": 0
+        },
+        {
+          "value": 23008622,
+          "label": "平谷区",
+          "children_count": 0
+        },
+        {
+          "value": 23008619,
+          "label": "怀柔区",
+          "children_count": 0
+        },
+        {
+          "value": 23008621,
+          "label": "密云区",
+          "children_count": 0
+        },
+        {
+          "value": 23008628,
+          "label": "延庆区",
+          "children_count": 0
+        }
+      ]
+    }
+  },
+  "city_and_pagination_checks": {
+    "user_city_with_url_payload": "110000",
+    "checks": [
+      {
+        "parameter": "city_id",
+        "code": 100000,
+        "region_count": 18,
+        "first_regions": [
+          {
+            "label": "不限",
+            "value": ""
+          },
+          {
+            "label": "东城区",
+            "value": 23008614
+          },
+          {
+            "label": "西城区",
+            "value": 23008626
+          },
+          {
+            "label": "朝阳区",
+            "value": 23008613
+          },
+          {
+            "label": "海淀区",
+            "value": 23008618
+          }
+        ]
+      },
+      {
+        "parameter": "city_code",
+        "code": 100000,
+        "region_count": 18,
+        "first_regions": [
+          {
+            "label": "不限",
+            "value": ""
+          },
+          {
+            "label": "东城区",
+            "value": 23008614
+          },
+          {
+            "label": "西城区",
+            "value": 23008626
+          },
+          {
+            "label": "朝阳区",
+            "value": 23008613
+          },
+          {
+            "label": "海淀区",
+            "value": 23008618
+          }
+        ]
+      },
+      {
+        "page": 1,
+        "page_count": 50,
+        "code": 100000,
+        "inner": 0,
+        "rows": 50,
+        "total": 12530,
+        "cities": [
+          510100
+        ],
+        "del_types": [
+          13
+        ]
+      },
+      {
+        "page": 51,
+        "page_count": 20,
+        "code": 100000,
+        "inner": 0,
+        "rows": 20,
+        "total": 12530,
+        "cities": [
+          510100
+        ],
+        "del_types": [
+          13
+        ]
+      }
+    ]
+  },
+  "browser_network_context": [
+    {
+      "path": "/api/pc/permission/role/list",
+      "method": "GET",
+      "http": 200,
+      "query_keys": [],
+      "safe_query": {},
+      "city_headers": {},
+      "code": 100000
+    },
+    {
+      "path": "/api/user",
+      "method": "POST",
+      "http": 200,
+      "query_keys": [],
+      "safe_query": {},
+      "city_headers": {},
+      "code": 100000
+    },
+    {
+      "path": "/api/pc/kemis/dict/listForIndex",
+      "method": "GET",
+      "http": 200,
+      "query_keys": [
+        "del_type[0]",
+        "del_type[1]",
+        "del_type[2]",
+        "del_type[3]",
+        "role_id"
+      ],
+      "safe_query": {
+        "del_type[0]": [
+          "13"
+        ],
+        "del_type[1]": [
+          "14"
+        ],
+        "del_type[2]": [
+          "15"
+        ],
+        "del_type[3]": [
+          "16"
+        ]
+      },
+      "city_headers": {},
+      "code": 100000,
+      "regions": {
+        "rent": [
+          "不限",
+          "东城区",
+          "西城区",
+          "朝阳区"
+        ],
+        "buy": [
+          "不限",
+          "东城区",
+          "西城区",
+          "朝阳区"
+        ],
+        "sp_rent": [
+          "不限",
+          "东城区",
+          "西城区",
+          "朝阳区"
+        ],
+        "sp_buy": [
+          "不限",
+          "东城区",
+          "西城区",
+          "朝阳区"
+        ]
+      }
+    },
+    {
+      "path": "/api/pc/kemis/pc/house/list",
+      "method": "GET",
+      "http": 200,
+      "query_keys": [
+        "page_count",
+        "status",
+        "del_type[0]",
+        "prices",
+        "pageNo",
+        "pageSize",
+        "page"
+      ],
+      "safe_query": {
+        "page_count": [
+          "10"
+        ],
+        "status": [
+          "1"
+        ],
+        "del_type[0]": [
+          "13"
+        ],
+        "pageNo": [
+          "1"
+        ],
+        "pageSize": [
+          "10"
+        ],
+        "page": [
+          "1"
+        ]
+      },
+      "city_headers": {},
+      "code": 100000,
+      "rows": 10,
+      "total": 12531,
+      "cities": [
+        510100
+      ]
+    }
+  ],
+  "pagination_uniqueness_correction_2026_12_02": {
+    "prior_limit": "The earlier page-51 HTTP success did not test unique IDs.",
+    "verified": [
+      {
+        "page_size": 50,
+        "page": 21,
+        "identical_to_page": 20
+      },
+      {
+        "page_size": 20,
+        "page": 51,
+        "identical_to_page": 50
+      }
+    ],
+    "result_window": 1000,
+    "filters_verified": [
+      "total_price[0] in yuan",
+      "area[0] in square metres"
+    ],
+    "strategy": "Adaptive closed price/area intervals; parent partial, no parent deactivation."
+  }
+}

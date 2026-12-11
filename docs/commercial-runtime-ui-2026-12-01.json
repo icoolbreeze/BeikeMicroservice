@@ -1,0 +1,29 @@
+{
+  "result": "passed",
+  "tabs": [
+    {
+      "business": "rental",
+      "selected": true
+    },
+    {
+      "business": "sale",
+      "selected": true
+    },
+    {
+      "business": "commercial_rental",
+      "selected": true
+    },
+    {
+      "business": "commercial_sale",
+      "selected": true
+    }
+  ],
+  "javascript_error_count": 0,
+  "http_error_count": 0,
+  "dashboard_statuses": {
+    "commercial_rental": 200,
+    "commercial_sale": 200,
+    "rental": 200,
+    "sale": 200
+  }
+}

@@ -27,3 +27,12 @@ services:
     config_prefix: CC_
     data_owner: employee-scoped CRM connector configuration and redacted audit summaries
     dependencies: []
+  - name: client_map_finder
+    path: services/client_map_finder
+    maturity: development
+    owner: platform-team
+    api_prefix: /api
+    health_path: /api/v1/health
+    config_prefix: CMF_
+    data_owner: public geo master data, redacted map search index and client share collections
+    dependencies: []

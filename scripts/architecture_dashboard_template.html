@@ -1,0 +1,3022 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BeikeMicroservice 管理工作台</title>
+<style>
+:root {
+  --bg: #0b1120;
+  --bg-elev: #11192c;
+  --bg-card: #151f36;
+  --bg-subtle: #0f172a;
+  --bg-hover: #1c2947;
+  --border: #253456;
+  --border-strong: #374c7a;
+  --text: #e8eef9;
+  --text-muted: #93a5c7;
+  --text-dim: #6f82a8;
+  --accent: #38bdf8;
+  --accent-2: #818cf8;
+  --green: #34d399;
+  --amber: #fbbf24;
+  --rose: #fb7185;
+  --cyan: #22d3ee;
+  --purple: #a78bfa;
+  --svg-node-bg: #14223d;
+  --svg-node-alt: #181f38;
+  --svg-node-store: #211d17;
+  --svg-node-ext: #261722;
+  --svg-node-hist: #171c28;
+  --svg-layer-bg: rgba(30, 41, 59, 0.25);
+  --svg-pill-bg: #0f172a;
+  --shadow: 0 10px 28px rgba(0, 0, 0, 0.34);
+  --radius: 10px;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+[data-theme="light"] {
+  --bg: #f1f5f9;
+  --bg-elev: #ffffff;
+  --bg-card: #ffffff;
+  --bg-subtle: #f8fafc;
+  --bg-hover: #eef4ff;
+  --border: #cbd5e1;
+  --border-strong: #94a3b8;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --text-dim: #64748b;
+  --accent: #0284c7;
+  --accent-2: #4f46e5;
+  --green: #059669;
+  --amber: #d97706;
+  --rose: #e11d48;
+  --cyan: #0891b2;
+  --purple: #7c3aed;
+  --svg-node-bg: #ffffff;
+  --svg-node-alt: #f5f3ff;
+  --svg-node-store: #fffbeb;
+  --svg-node-ext: #fff1f2;
+  --svg-node-hist: #f1f5f9;
+  --svg-layer-bg: rgba(226, 232, 240, 0.45);
+  --svg-pill-bg: #ffffff;
+  --shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; max-width: 100%; overflow-x: hidden;
+  background: var(--bg); color: var(--text);
+  font-family: var(--sans); font-size: 13.5px; line-height: 1.5;
+}
+a { color: var(--accent); text-decoration: none; overflow-wrap: anywhere; }
+a:hover { text-decoration: underline; }
+code, .mono { font-family: var(--mono); font-size: 12px; overflow-wrap: anywhere; }
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+
+.topbar {
+  position: sticky; top: 0; z-index: 30;
+  background: var(--bg-elev);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 20px;
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+}
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand-mark {
+  width: 34px; height: 34px; border-radius: 8px; flex: 0 0 auto;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 14px;
+}
+.brand h1 { margin: 0; font-size: 16.5px; font-weight: 800; letter-spacing: 0.1px; }
+.brand-sub { font-size: 11.5px; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+
+.pill {
+  display: inline-flex; align-items: center; gap: 5px; max-width: 100%;
+  padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
+  border: 1px solid var(--border); background: var(--bg-subtle); color: var(--text-muted);
+  white-space: nowrap;
+}
+.brand-sub .pill { white-space: normal; word-break: break-word; }
+.pill.green { color: var(--green); border-color: color-mix(in srgb, var(--green) 42%, transparent); background: color-mix(in srgb, var(--green) 11%, transparent); }
+.pill.amber { color: var(--amber); border-color: color-mix(in srgb, var(--amber) 42%, transparent); background: color-mix(in srgb, var(--amber) 11%, transparent); }
+.pill.blue  { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 42%, transparent); background: color-mix(in srgb, var(--accent) 11%, transparent); }
+.pill.rose  { color: var(--rose); border-color: color-mix(in srgb, var(--rose) 42%, transparent); background: color-mix(in srgb, var(--rose) 11%, transparent); }
+.pill.purple{ color: var(--purple); border-color: color-mix(in srgb, var(--purple) 42%, transparent); background: color-mix(in srgb, var(--purple) 11%, transparent); }
+.pill.cyan  { color: var(--cyan); border-color: color-mix(in srgb, var(--cyan) 42%, transparent); background: color-mix(in srgb, var(--cyan) 11%, transparent); }
+.pill.muted { color: var(--text-dim); }
+
+.top-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.btn {
+  cursor: pointer; border: 1px solid var(--border-strong); background: var(--bg-card); color: var(--text);
+  padding: 6px 11px; border-radius: 7px; font-size: 12px; font-weight: 600;
+  transition: background 0.14s, border-color 0.14s;
+  display: inline-flex; align-items: center; gap: 5px;
+}
+.btn:hover { background: var(--bg-hover); border-color: var(--accent); }
+.btn.primary {
+  background: color-mix(in srgb, var(--rose) 14%, var(--bg-card));
+  border-color: color-mix(in srgb, var(--rose) 50%, transparent);
+  color: var(--rose);
+}
+.btn.primary:hover { background: color-mix(in srgb, var(--rose) 22%, var(--bg-card)); }
+.btn.sm { padding: 4px 8px; font-size: 11.5px; }
+.btn.chip[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--accent) 16%, var(--bg-card));
+  border-color: var(--accent); color: var(--accent);
+}
+
+.nav-tabs {
+  display: flex; gap: 4px; padding: 0 20px; overflow-x: auto;
+  border-bottom: 1px solid var(--border); background: var(--bg-elev);
+}
+.tab-btn {
+  cursor: pointer; border: none; background: transparent; color: var(--text-muted);
+  padding: 10px 13px; font-size: 13px; font-weight: 600; white-space: nowrap;
+  border-bottom: 2px solid transparent; transition: color 0.14s, border-color 0.14s;
+}
+.tab-btn:hover { color: var(--text); }
+.tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+.container { max-width: 1440px; margin: 0 auto; padding: 14px 20px 36px; }
+.panel { display: none; }
+.panel.active { display: block; }
+
+.card {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 14px 16px; box-shadow: var(--shadow); margin-bottom: 14px; min-width: 0;
+}
+.card-head {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px; margin-bottom: 10px;
+}
+.card-title { margin: 0; font-size: 14.5px; font-weight: 700; }
+.card-note { font-size: 12px; color: var(--text-muted); }
+
+.notice-banner {
+  border-radius: 8px; padding: 10px 12px; margin-bottom: 12px;
+  border: 1px solid color-mix(in srgb, var(--amber) 45%, transparent);
+  background: color-mix(in srgb, var(--amber) 9%, var(--bg-subtle));
+  font-size: 12.5px;
+}
+.notice-banner.info {
+  border-color: color-mix(in srgb, var(--accent) 42%, transparent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg-subtle));
+}
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.72fr) minmax(330px, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.side-rail { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+
+.domain-bar {
+  display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px;
+}
+.legend-bar {
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+  font-size: 11.5px; color: var(--text-muted); margin-bottom: 8px;
+}
+.legend-item { display: inline-flex; align-items: center; gap: 5px; }
+.legend-line { width: 20px; height: 2px; display: inline-block; }
+.legend-line.runtime { background: var(--accent); }
+.legend-line.skeleton { border-top: 2px dashed var(--purple); }
+.legend-line.upstream { border-top: 2px dashed var(--rose); }
+.legend-line.historical { border-top: 2px dotted var(--text-dim); }
+
+.svg-wrap {
+  width: 100%; max-width: 100%; overflow-x: auto; border-radius: 8px;
+  background: var(--bg-subtle); border: 1px solid var(--border); padding: 8px;
+}
+svg.arch-svg { width: 100%; min-width: 720px; height: auto; display: block; }
+.svg-layer-box { fill: var(--svg-layer-bg); stroke: var(--border); stroke-dasharray: 4 4; }
+.svg-layer-label { font-size: 10.5px; font-weight: 700; fill: var(--text-muted); letter-spacing: 0.4px; }
+
+.svg-node { cursor: pointer; transition: opacity 0.16s, filter 0.14s; }
+.svg-node:focus { outline: none; }
+.svg-node:focus-visible rect.node-box { stroke: var(--amber) !important; stroke-width: 3 !important; }
+.svg-node:hover rect.node-box { stroke-width: 2.3; filter: brightness(1.07); }
+.svg-node.selected rect.node-box { stroke: var(--amber) !important; stroke-width: 2.8 !important; }
+.svg-node.dimmed { opacity: 0.56; }
+.svg-node.domain-dimmed { opacity: 0.22; }
+.svg-node text.node-title { fill: var(--text); font-size: 11.5px; font-weight: 700; }
+.svg-node text.node-sub { fill: var(--text-muted); font-size: 9.8px; }
+.svg-node text.node-kind { font-size: 9.5px; font-weight: 700; }
+
+.svg-edge { cursor: pointer; transition: opacity 0.16s; }
+.svg-edge.dimmed { opacity: 0.26; }
+.svg-edge.highlighted path.edge-path { stroke-width: 2.6 !important; }
+.svg-edge.selected path.edge-path { stroke: var(--amber) !important; stroke-width: 2.8 !important; }
+.edge-pill-rect { fill: var(--svg-pill-bg); stroke: var(--border); stroke-width: 0.9; rx: 4; }
+.edge-pill-text { fill: var(--text-muted); font-size: 9.2px; font-weight: 600; }
+.svg-edge.highlighted .edge-pill-text { fill: var(--text); }
+.svg-edge.highlighted .edge-pill-rect { stroke: var(--accent); }
+
+.edge-callout {
+  margin-top: 8px; padding: 8px 10px; border-radius: 7px;
+  border: 1px solid var(--border); background: var(--bg-subtle);
+  font-size: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+}
+
+.kv-grid { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 5px 10px; margin: 10px 0; font-size: 12.5px; }
+.kv-k { color: var(--text-muted); font-weight: 600; white-space: nowrap; }
+.kv-v { min-width: 0; overflow-wrap: anywhere; }
+
+.bullet-list { margin: 6px 0 0; padding-left: 17px; }
+.bullet-list li { margin-bottom: 4px; font-size: 12.5px; }
+
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.link-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.file-link {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 7px; border-radius: 6px; font-family: var(--mono); font-size: 11.5px;
+  border: 1px solid var(--border); background: var(--bg-subtle); color: var(--accent);
+}
+.file-link:hover { background: var(--bg-hover); text-decoration: none; border-color: var(--accent); }
+
+.priority-item {
+  padding: 9px 10px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--bg-subtle); margin-bottom: 8px;
+}
+.priority-item:last-child { margin-bottom: 0; }
+.priority-item-head { display: flex; justify-content: space-between; gap: 8px; align-items: center; margin-bottom: 4px; }
+
+.rel-list { display: flex; flex-direction: column; gap: 5px; margin-top: 6px; }
+.rel-row {
+  display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between;
+  padding: 5px 8px; border-radius: 6px; background: var(--bg-subtle); border: 1px solid var(--border);
+  font-size: 12px;
+}
+
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 14px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 14px; }
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; }
+
+.filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
+.input, .select {
+  background: var(--bg-subtle); color: var(--text); border: 1px solid var(--border-strong);
+  border-radius: 7px; padding: 6px 10px; font-size: 12.5px; max-width: 100%;
+}
+.input { min-width: min(100%, 220px); flex: 1; }
+
+.cap-card, .imp-card {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 13px 15px; margin-bottom: 11px; transition: border-color 0.15s;
+}
+.cap-card.focused, .imp-card.focused {
+  border-color: var(--amber); box-shadow: 0 0 0 1px var(--amber);
+}
+.cap-header, .imp-header {
+  display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px;
+}
+.cap-body { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+.cap-body[hidden] { display: none; }
+
+.imp-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 10px; margin-top: 10px;
+}
+.imp-box {
+  padding: 8px 10px; border-radius: 7px; border: 1px solid var(--border);
+  background: var(--bg-subtle); font-size: 12.5px;
+}
+.imp-box-label { font-size: 11px; font-weight: 700; color: var(--text-muted); margin-bottom: 3px; text-transform: uppercase; }
+
+.table-wrap { width: 100%; max-width: 100%; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+th, td {
+  text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+th { color: var(--text-muted); font-size: 11.5px; font-weight: 700; background: var(--bg-subtle); white-space: nowrap; }
+tr:hover td { background: color-mix(in srgb, var(--bg-hover) 50%, transparent); }
+
+.method-tag {
+  display: inline-block; min-width: 48px; text-align: center;
+  padding: 2px 6px; border-radius: 5px; font-family: var(--mono); font-size: 11px; font-weight: 700;
+}
+.m-GET { background: rgba(56, 189, 248, 0.16); color: var(--accent); }
+.m-POST { background: rgba(52, 211, 153, 0.16); color: var(--green); }
+.m-PUT { background: rgba(251, 191, 36, 0.16); color: var(--amber); }
+.m-DELETE { background: rgba(251, 113, 133, 0.16); color: var(--rose); }
+
+.bar-track { height: 7px; border-radius: 999px; background: color-mix(in srgb, var(--border) 80%, transparent); overflow: hidden; margin-top: 6px; }
+.bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--green)); }
+
+.flow-strip {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  padding: 10px; border-radius: 8px; border: 1px dashed var(--border-strong);
+  background: var(--bg-subtle);
+}
+.flow-box {
+  padding: 5px 9px; border-radius: 6px; background: var(--bg-card);
+  border: 1px solid var(--border); font-size: 12px; font-weight: 600;
+}
+.flow-arrow { color: var(--accent); font-weight: 800; }
+
+.rules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 10px; }
+.rule-item {
+  border-left: 3px solid var(--accent); padding: 8px 11px;
+  background: var(--bg-subtle); border-radius: 0 7px 7px 0; font-size: 12.5px;
+}
+
+.footer {
+  margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--border);
+  font-size: 12px; color: var(--text-muted);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+}
+
+@media (max-width: 1120px) {
+  .overview-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .topbar { padding: 10px 12px; }
+  .nav-tabs { padding: 0 12px; }
+  .container { padding: 12px 12px 28px; }
+  .card { padding: 12px; }
+}
+@media print {
+  .topbar .top-actions, .nav-tabs, .filter-bar, .domain-bar { display: none !important; }
+  .panel { display: block !important; page-break-inside: avoid; margin-bottom: 20px; }
+  .cap-body[hidden] { display: block !important; }
+  body { background: #fff; color: #000; }
+}
+.enterprise-heading { margin-bottom: 14px; }
+.enterprise-heading h2 { margin: 0 0 4px; font-size: 1.3rem; }
+.enterprise-grid, .enterprise-domains, .enterprise-work { display: grid; gap: 12px; }
+.enterprise-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr)); margin-bottom: 14px; }
+.enterprise-domains { grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); }
+.enterprise-work { grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); }
+.enterprise-card, .enterprise-node { min-width: 0; overflow-wrap: anywhere; }
+.enterprise-card strong { display: block; margin-top: 3px; font-size: 1.35rem; }
+.enterprise-card p, .enterprise-node p { margin: 4px 0 0; }
+.enterprise-node { padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; }
+.enterprise-node.pending { border-style: dashed; }
+.enterprise-step { max-width: 450px; margin-inline: auto; text-align: center; }
+.enterprise-connector { margin: 6px 0; text-align: center; }
+.enterprise-section { margin-bottom: 14px; }
+.enterprise-section .link-list { overflow-wrap: anywhere; }
+.enterprise-apps { display: flex; flex-direction: column; gap: 16px; }
+.enterprise-group { padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-subtle); }
+.enterprise-group-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.enterprise-group-head h4 { margin: 0; font-size: 14px; font-weight: 700; }
+.enterprise-entry-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 268px), 1fr)); gap: 10px; }
+.enterprise-entry-card {
+  position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+  padding: 11px 12px; border: 1px solid var(--border); border-radius: 9px; background: var(--bg-card);
+  min-width: 0; transition: border-color 0.14s, background 0.14s, box-shadow 0.14s;
+}
+.enterprise-entry-card.is-sso { border-left: 3px solid var(--green); }
+.enterprise-entry-card.is-clickable:hover { border-color: var(--accent); background: var(--bg-hover); }
+.enterprise-entry-card.is-sso:hover { border-color: var(--green); }
+.enterprise-entry-card.is-launching { border-color: var(--amber); box-shadow: 0 0 0 1px var(--amber); }
+.enterprise-entry-card.is-disabled { border-style: dashed; background: color-mix(in srgb, var(--bg-subtle) 85%, var(--bg-card)); opacity: 0.86; }
+.entry-card-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 6px 8px; }
+.entry-card-title { margin: 0; font-size: 13.5px; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
+.enterprise-entry-link { color: var(--text); text-decoration: none; }
+.enterprise-entry-link:hover { color: var(--accent); text-decoration: none; }
+.enterprise-entry-link::after { content: ""; position: absolute; inset: 0; border-radius: 9px; }
+.enterprise-entry-link:focus-visible { outline: none; }
+.enterprise-entry-link:focus-visible::after { outline: 2px solid var(--amber); outline-offset: 2px; }
+.entry-card-host { font-size: 11.5px; color: var(--text-dim); margin-top: 2px; overflow-wrap: anywhere; }
+.entry-card-note { margin: 0; font-size: 12px; color: var(--text-muted); line-height: 1.45; }
+.entry-card-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; padding-top: 6px; border-top: 1px solid color-mix(in srgb, var(--border) 65%, transparent); }
+.entry-cta {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 700;
+  border: 1px solid var(--border-strong); color: var(--text); background: var(--bg-subtle);
+}
+.enterprise-entry-card.is-sso .entry-cta {
+  color: var(--green);
+  border-color: color-mix(in srgb, var(--green) 50%, transparent);
+  background: color-mix(in srgb, var(--green) 13%, transparent);
+}
+.enterprise-entry-card.is-sso:hover .entry-cta {
+  background: color-mix(in srgb, var(--green) 22%, transparent);
+}
+.enterprise-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; margin: 12px 0; }
+.enterprise-tools-left, .enterprise-tools-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.enterprise-launch-bar {
+  margin-bottom: 12px; padding: 9px 12px; border-radius: 8px; font-size: 12.5px;
+  border: 1px solid var(--border); background: var(--bg-subtle);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+}
+.enterprise-launch-bar[hidden] { display: none; }
+.enterprise-launch-bar.is-ok {
+  border-color: color-mix(in srgb, var(--green) 48%, transparent);
+  background: color-mix(in srgb, var(--green) 10%, var(--bg-subtle));
+}
+.enterprise-launch-bar.is-warn {
+  border-color: color-mix(in srgb, var(--amber) 50%, transparent);
+  background: color-mix(in srgb, var(--amber) 10%, var(--bg-subtle));
+}
+.enterprise-launch-bar.is-info {
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  background: color-mix(in srgb, var(--accent) 9%, var(--bg-subtle));
+}
+
+.nav-sep {
+  width: 1px; align-self: stretch; margin: 7px 6px; background: var(--border-strong); flex: 0 0 auto;
+}
+.wb-status-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr)); gap: 10px; margin-bottom: 14px;
+}
+.wb-stat-card {
+  padding: 10px 12px; border: 1px solid var(--border); border-radius: 9px;
+  background: var(--bg-subtle); min-width: 0; display: flex; flex-direction: column; gap: 4px;
+}
+.wb-stat-card.is-ok { border-left: 3px solid var(--green); }
+.wb-stat-card.is-warn { border-left: 3px solid var(--amber); }
+.wb-stat-card.is-muted { border-left: 3px solid var(--border-strong); }
+.wb-stat-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-weight: 700; font-size: 12.5px; }
+.wb-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 275px), 1fr)); gap: 12px;
+}
+.wb-entry-card {
+  padding: 13px 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--bg-subtle); display: flex; flex-direction: column; justify-content: space-between; gap: 10px; min-width: 0;
+}
+.wb-entry-card.is-admin { border-top: 2px solid var(--accent); }
+.wb-entry-card.is-visitor { border-top: 2px solid var(--purple); }
+.wb-entry-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 6px; }
+.wb-entry-head h3 { margin: 0; font-size: 14px; font-weight: 700; }
+.wb-entry-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.wb-view-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px;
+  padding: 10px 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--bg-card); margin-bottom: 10px;
+}
+.wb-view-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+.wb-view-meta h2 { margin: 0; font-size: 15px; font-weight: 700; }
+.wb-frame-wrap {
+  width: 100%; max-width: 100%; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--bg-subtle); overflow: hidden;
+}
+.wb-frame {
+  width: 100%; max-width: 100%; height: clamp(500px, 74vh, 880px);
+  border: 0; display: block; background: #0b1020;
+}
+.wb-offline-box {
+  padding: 18px 16px; border: 1px dashed var(--border-strong); border-radius: var(--radius);
+  background: var(--bg-card);
+}
+.wb-offline-box h3 { margin: 0 0 6px; font-size: 15px; }
+.wb-cmd-list { margin: 8px 0 0; padding-left: 18px; font-size: 12.5px; }
+.wb-cmd-list li { margin-bottom: 5px; }
+@media (max-width: 640px) {
+  .wb-frame { height: 70vh; min-height: 440px; }
+}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">BM</div>
+    <div>
+      <h1>BeikeMicroservice 管理工作台</h1>
+      <div class="brand-sub" id="headerMeta"></div>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="btn primary" id="jumpPrioritiesBtn" type="button">先改什么 (优先事项)</button>
+    <button class="btn" id="themeToggle" type="button">切换浅色主题</button>
+    <button class="btn" id="printBtn" type="button">打印 / 导出 PDF</button>
+  </div>
+</header>
+
+<nav class="nav-tabs" role="tablist" aria-label="工作台与架构视图切换">
+  <button class="tab-btn active" role="tab" aria-selected="true" id="tab-workbench" data-tab="workbench">工作台首页</button>
+  <button class="tab-btn" role="tab" aria-selected="false" id="tab-archive" data-tab="archive">归档与视觉监控</button>
+  <button class="tab-btn" role="tab" aria-selected="false" id="tab-client-map" data-tab="client-map">客户地图管理</button>
+  <button class="tab-btn" role="tab" aria-selected="false" id="tab-crm-login" data-tab="crm-login">CRM 扫码登录</button>
+  <button class="tab-btn" role="tab" aria-selected="false" id="tab-store-media" data-tab="store-media">门店发布与登录</button>
+  <span class="nav-sep" aria-hidden="true"></span>
+  <button class="tab-btn" role="tab" aria-selected="false" id="tab-overview" data-tab="overview">架构全景与优先事项</button>
+  <button class="tab-btn" role="tab" aria-selected="false" id="tab-capabilities" data-tab="capabilities">能力目录（按业务域）</button>
+  <button class="tab-btn" role="tab" aria-selected="false" id="tab-improvements" data-tab="improvements">改进列表与演进规划</button>
+  <button class="tab-btn" role="tab" aria-selected="false" id="tab-pipelines" data-tab="pipelines">归档、视觉与历史快照</button>
+  <button class="tab-btn" role="tab" aria-selected="false" id="tab-apis" data-tab="apis">HTTP 与 MCP 静态目录</button>
+  <button class="tab-btn" role="tab" aria-selected="false" id="tab-ke-architecture" data-tab="ke-architecture">ke.com 企业系统架构</button>
+  <button class="tab-btn" role="tab" aria-selected="false" id="tab-ke-security" data-tab="ke-security">ke.com 企业安全检测</button>
+  <button class="tab-btn" role="tab" aria-selected="false" id="tab-governance" data-tab="governance">部署、服务与治理档案</button>
+</nav>
+
+<main class="container">
+  <!-- TAB 0: UNIFIED WORKBENCH HOME -->
+  <section class="panel active" id="panel-workbench" role="tabpanel" aria-labelledby="tab-workbench">
+    <div class="notice-banner info" id="wbModeBanner"></div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">本机运行状态与可用入口</h2>
+          <div class="card-note" id="wbStatusNote">仅检测固定本机回环端口（:18025/:18026 · :8020/:18020 · :8010/:8080/:18080 · :8030 · :8000），不触发远程凭据读取。</div>
+        </div>
+        <div class="top-actions">
+          <span class="pill" id="wbProbeTimePill">尚未检测</span>
+          <button class="btn sm" id="wbProbeAllBtn" type="button">刷新状态</button>
+        </div>
+      </div>
+      <div class="wb-status-grid" id="wbStatusGrid"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">管理工作区与身份认证入口</h2>
+          <div class="card-note">优先聚合归档、客户地图管理、CRM 扫码登录、门店管理与项目架构；保留各服务原有身份与权限边界。</div>
+        </div>
+      </div>
+      <div class="wb-grid" id="wbAdminGrid"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">访客展示、对外分享与独立工具（与后台管理严格隔离）</h2>
+          <div class="card-note">客户地图公开版、大屏展示与独立工具页面均不包含管理权限或 CRM 凭证。</div>
+        </div>
+      </div>
+      <div class="wb-grid" id="wbVisitorGrid"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">端口链路与本地启动参考</h2>
+          <div class="card-note">8020/18020 为 CRM 隧道直连口，8080/18080 仅作门店与有限只读代理（严禁作为客户地图管理授权入口）。</div>
+        </div>
+      </div>
+      <div class="table-wrap"><table id="wbPortsTable"></table></div>
+    </div>
+  </section>
+
+  <!-- LIVE EMBEDDED PANELS -->
+  <section class="panel" id="panel-archive" role="tabpanel" aria-labelledby="tab-archive"></section>
+  <section class="panel" id="panel-client-map" role="tabpanel" aria-labelledby="tab-client-map"></section>
+  <section class="panel" id="panel-crm-login" role="tabpanel" aria-labelledby="tab-crm-login"></section>
+  <section class="panel" id="panel-store-media" role="tabpanel" aria-labelledby="tab-store-media"></section>
+
+  <!-- TAB 1: OVERVIEW -->
+  <section class="panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+    <div class="overview-grid">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">系统分层交互关系图（服务 · 入口代理 · 数据所有权 · 视觉 Worker · 平台骨架）</h2>
+            <div class="card-note" id="domainDescNote"></div>
+          </div>
+          <span class="card-note">支持 Tab / 方向键 / Enter 键盘选择节点</span>
+        </div>
+
+        <div class="domain-bar" id="domainBar" role="group" aria-label="按业务域聚焦"></div>
+
+        <div class="legend-bar">
+          <span class="legend-item"><span class="legend-line runtime"></span>真实已实现链路</span>
+          <span class="legend-item"><span class="legend-line upstream"></span>外部上游 / AI 推理</span>
+          <span class="legend-item"><span class="legend-line skeleton"></span>骨架占位 / 规划中</span>
+          <span class="legend-item"><span class="legend-line historical"></span>历史停维参考</span>
+        </div>
+
+        <div class="svg-wrap">
+          <svg class="arch-svg" id="archSvg" viewBox="0 0 960 594" role="group" aria-label="BeikeMicroservice 架构分层关系图"></svg>
+        </div>
+
+        <div class="edge-callout" id="edgeCallout"></div>
+      </div>
+
+      <div class="side-rail">
+        <div class="card" id="priorityRail" style="margin-bottom:0;">
+          <div class="card-head" style="margin-bottom:8px;">
+            <h2 class="card-title">当前先改什么（核实优先事项）</h2>
+            <button class="btn sm" id="railSeeAllBtn" type="button">全部改进 →</button>
+          </div>
+          <div id="prioritySummaryList"></div>
+        </div>
+
+        <aside class="card" id="nodeInspector" aria-live="polite" style="margin-bottom:0;"></aside>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">有现场依据的部署单元与入口（仓库已入库配置）</h2>
+        <span class="card-note">仅展示有对应部署文件/脚本依据的单元，附源路径链接</span>
+      </div>
+      <div class="grid-4" id="overviewDeployGrid"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">强制架构边界（ADR-0001 &amp; AGENTS.md）</h2>
+        <span class="pill blue">渐进式平台化</span>
+      </div>
+      <div class="rules-grid" id="boundaryRulesGrid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: CAPABILITIES -->
+  <section class="panel" id="panel-capabilities" role="tabpanel" aria-labelledby="tab-capabilities">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">业务能力目录（按业务域检索与证据分层）</h2>
+          <div class="card-note">严格区分「代码已实现可本地运行」「代码默认关闭」「已有历史部署证据」「代理缺口」与「占位骨架」</div>
+        </div>
+        <div class="top-actions">
+          <button class="btn sm" id="capExpandAllBtn" type="button">全部展开</button>
+          <button class="btn sm" id="capCollapseAllBtn" type="button">全部折叠</button>
+        </div>
+      </div>
+      <div class="filter-bar">
+        <input class="input" id="capSearch" type="search" placeholder="搜索能力、模块、文件路径（如 商办 / 清水房 / OCR / roughcast / 视觉）...">
+        <select class="select" id="capDomainFilter" aria-label="按业务域过滤"></select>
+        <select class="select" id="capServiceFilter" aria-label="按服务过滤">
+          <option value="all">全部服务/范围</option>
+          <option value="crm_connector">crm_connector</option>
+          <option value="store_media">store_media</option>
+          <option value="property_verification">property_verification</option>
+          <option value="platform">平台骨架/规则</option>
+        </select>
+        <select class="select" id="capStatusFilter" aria-label="按证据状态过滤">
+          <option value="all">全部证据状态</option>
+          <option value="production_evidenced">已有历史部署证据</option>
+          <option value="implemented">代码已实现·可本地运行</option>
+          <option value="default_off">代码已实现·默认关闭</option>
+          <option value="transitional">过渡态 / 局部缺口</option>
+          <option value="skeleton">占位骨架 / 规划中</option>
+          <option value="historical">历史停维 / 研究参考</option>
+        </select>
+      </div>
+      <div class="card-note" id="capCountNote" style="margin-bottom:10px;"></div>
+      <div id="capabilitiesList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: IMPROVEMENTS -->
+  <section class="panel" id="panel-improvements" role="tabpanel" aria-labelledby="tab-improvements">
+    <div class="notice-banner info">
+      <strong>口径区分：</strong>「仓库核实问题」均附当前代码/配置具体证据与可直接动手动作；「ADR-0001 触发式演进规划」为按规模/开放阶段触发的架构目标，<strong>不把当前单机 SQLite / 本地 RBAC 推导为当前线上故障</strong>。
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">可执行改进与演进规划列表</h2>
+        <span class="card-note" id="impCountNote"></span>
+      </div>
+      <div class="filter-bar">
+        <input class="input" id="impSearch" type="search" placeholder="搜索改进项、所属模块、证据或验收条件...">
+        <select class="select" id="impKindFilter" aria-label="按改进性质过滤">
+          <option value="all">全部类型</option>
+          <option value="verified_issue">仓库核实问题（优先行动）</option>
+          <option value="adr_planned">ADR-0001 触发式演进规划</option>
+        </select>
+        <select class="select" id="impPriorityFilter" aria-label="按优先级过滤">
+          <option value="all">全部优先级</option>
+          <option value="P0">P0</option>
+          <option value="P1">P1</option>
+          <option value="P2">P2</option>
+        </select>
+        <select class="select" id="impNodeFilter" aria-label="按关联节点过滤">
+          <option value="all">全部模块/节点</option>
+        </select>
+      </div>
+      <div id="improvementsList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: PIPELINES & HISTORICAL SNAPSHOT -->
+  <section class="panel" id="panel-pipelines" role="tabpanel" aria-labelledby="tab-pipelines">
+    <div class="notice-banner" id="snapshotNoticeBanner"></div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">四源房源归档链路与历史验收快照</h2>
+          <div class="card-note" id="prodSnapshotNote"></div>
+        </div>
+        <span class="pill" id="prodReleasePill"></span>
+      </div>
+      <div class="grid-2" id="pipelineCards"></div>
+    </div>
+
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">双通道独立视觉识别（archive_vision &amp; archive_photo_vision）</h2>
+          <span class="pill blue">09:00–21:00 CST</span>
+        </div>
+        <div class="flow-strip" style="margin-bottom:10px;">
+          <span class="flow-box">4 源归档 SQLite (mode=ro)</span><span class="flow-arrow">→</span>
+          <span class="flow-box">CDN 下载 + PNG→JPEG 转码</span><span class="flow-arrow">→</span>
+          <span class="flow-box">Moma Doubao-1.6 (NIM 回退)</span><span class="flow-arrow">→</span>
+          <span class="flow-box">archive_vision.sqlite3</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>独立命令与结果库验收：</strong>按 AGENTS.md，以独立识别命令、archive_vision.sqlite3 与本地筛选为验收边界，不依赖 Hermes。</li>
+          <li><strong>双通道分工：</strong>户型图 Worker 提取室厅/阳台/花园/底商/复式及冲突质检；实勘图 Worker 提取物业形态/装修/马桶/家电/餐饮适用性。</li>
+          <li><strong>零费用重算：</strong>保留原始观测 labels_json，规则演进通过 <code>--rebuild-derived</code> 离线重算。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">清水房评分闭环 &amp; 产权证查档流程</h2>
+          <span class="pill purple">store_media · property_verification</span>
+        </div>
+        <div style="margin-bottom:12px;">
+          <div style="font-weight:700;font-size:12.5px;margin-bottom:5px;">store_media 清水房本地日 Loop（roughcast-daily-loop，默认关闭）</div>
+          <div class="flow-strip">
+            <span class="flow-box">Queue A 11档毛坯采集</span><span class="flow-arrow">→</span>
+            <span class="flow-box">Shadow Score S/A/B/C/D</span><span class="flow-arrow">→</span>
+            <span class="flow-box">Queue B 参考集</span><span class="flow-arrow">→</span>
+            <span class="flow-box">/roughcast-rank.html (零上游)</span>
+          </div>
+          <div class="card-note" style="margin-top:5px;">硬顶 260 次/日，最小间隔 20s，遇 429/鉴权失效/3 连错熔断；排名页只读最新 COMPLETE 评分批次。</div>
+        </div>
+        <div>
+          <div style="font-weight:700;font-size:12.5px;margin-bottom:5px;">property_verification 查档主备链路</div>
+          <div class="flow-strip">
+            <span class="flow-box">上传产权证 (≤10MB)</span><span class="flow-arrow">→</span>
+            <span class="flow-box">3 级视觉模型 OCR</span><span class="flow-arrow">→</span>
+            <span class="flow-box">Playwright 住建蓉e办</span><span class="flow-arrow">→</span>
+            <span class="flow-box">SSE 进度 + 截图/ZIP</span>
+          </div>
+          <div class="card-note" style="margin-top:5px;">OpenRouter Nemotron-12B → NVIDIA Nemotron-30B → Step-3.7-Flash；原件核验即删，产物保留 7 天。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: STATIC HTTP & MCP DIRECTORY -->
+  <section class="panel" id="panel-apis" role="tabpanel" aria-labelledby="tab-apis">
+    <div class="notice-banner" id="scanLimitationsBanner"></div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">HTTP 端点目录（仓库静态 AST 扫描）</h2>
+          <div class="card-note" id="routeCountLabel"></div>
+        </div>
+        <div class="chip-row" id="routeScanBadges"></div>
+      </div>
+      <div class="filter-bar">
+        <input class="input" id="routeSearch" type="search" placeholder="搜索路径、服务、处理函数、备注或源码路径...">
+        <select class="select" id="serviceFilter" aria-label="按服务过滤">
+          <option value="all">全部服务</option>
+          <option value="crm_connector">crm_connector</option>
+          <option value="store_media">store_media</option>
+          <option value="property_verification">property_verification</option>
+        </select>
+        <select class="select" id="methodFilter" aria-label="按HTTP方法过滤">
+          <option value="all">全部方法</option>
+          <option value="GET">GET</option>
+          <option value="POST">POST</option>
+          <option value="PUT">PUT</option>
+          <option value="DELETE">DELETE</option>
+        </select>
+        <select class="select" id="kindFilter" aria-label="按路由性质过滤">
+          <option value="all">全部类型</option>
+          <option value="native">原生业务端点</option>
+          <option value="proxy">纯反代 CRM</option>
+          <option value="hybrid">混合分发（本地+反代）</option>
+          <option value="authd_subservice">crm-authd 子进程 (:8021)</option>
+        </select>
+      </div>
+      <div class="table-wrap"><table id="routesTable"></table></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">静态文件挂载与框架内置端点（StaticFiles / OpenAPI）</h2>
+        <span class="card-note">与手写业务路由分开计数，避免虚增或漏报运行时入口</span>
+      </div>
+      <div class="table-wrap"><table id="mountsTable"></table></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">MCP 工具注册目录（stdio · AST 精确识别 @server.tool）</h2>
+          <div class="card-note" id="mcpCountLabel"></div>
+        </div>
+        <span class="pill blue" id="mcpConsistencyPill"></span>
+      </div>
+      <div class="notice-banner info" id="mcpScopeBanner"></div>
+      <div class="filter-bar">
+        <input class="input" id="mcpSearch" type="search" placeholder="搜索工具名、moduleId 或描述...">
+        <select class="select" id="mcpServiceFilter" aria-label="按MCP服务过滤">
+          <option value="all">全部 MCP Server</option>
+          <option value="crm_connector">crm_connector (crm-mcp)</option>
+          <option value="property_verification">property_verification (pv-mcp)</option>
+        </select>
+      </div>
+      <div class="table-wrap"><table id="mcpTable"></table></div>
+    </div>
+  </section>
+
+  <!-- TAB 6: DEPLOYMENT, SERVICES & GOVERNANCE -->
+  <section class="panel" id="panel-governance" role="tabpanel" aria-labelledby="tab-governance">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">微服务矩阵与 services/catalog.yaml 核对</h2>
+          <div class="card-note">直接对比 catalog.yaml 声明与仓库代码实际依赖/存储/源码规模</div>
+        </div>
+        <span id="catalogLinkHolder"></span>
+      </div>
+      <div class="table-wrap"><table id="servicesMatrixTable"></table></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">部署单元与本地编排清单（有仓库文件依据）</h2>
+        <span class="pill green">单机多进程隔离</span>
+      </div>
+      <div class="table-wrap"><table id="systemdTable"></table></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">packages/ 无业务公共包</h2>
+          <span class="card-note">跨服务仅共享无业务基础包</span>
+        </div>
+        <div class="table-wrap"><table id="packagesTable"></table></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">平台骨架与工程脚本目录</h2>
+          <span class="card-note">预留扩展点与自动化交付资产</span>
+        </div>
+        <div class="table-wrap"><table id="skeletonsTable"></table></div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">治理规范、安全研究与历史档案枢纽</h2>
+          <span class="pill blue">可点击相对文档链接</span>
+        </div>
+        <div id="researchList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">当前工作树 Git 状态与近期提交（独立于历史快照）</h2>
+          <span class="pill purple" id="gitBranchPill"></span>
+        </div>
+        <div class="table-wrap"><table id="gitTable"></table></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span id="footerGen"></span>
+    <span id="footerSource"></span>
+  </footer>
+  <section class="panel" id="panel-ke-architecture" role="tabpanel" aria-labelledby="tab-ke-architecture">
+    <div class="enterprise-heading">
+      <h2>ke.com 企业系统架构</h2>
+      <p class="card-note">员工账号视角的应用入口与浏览器依赖。内部服务关系与全企业资产范围仍待系统负责人确认。<span id="keArchitectureDate"></span></p>
+    </div>
+    <div class="enterprise-grid" id="keArchitectureMetrics"></div>
+    <div class="card enterprise-section">
+      <h3 class="card-title">从员工入口到业务应用</h3>
+      <div class="enterprise-node enterprise-step">
+        <strong>员工门户与工作台</strong>
+        <p class="card-note">从应用目录进入各业务域。</p>
+      </div>
+      <div class="enterprise-connector card-note">↓ 浏览器进入应用</div>
+      <div class="enterprise-node enterprise-step">
+        <strong>身份与网络边界</strong>
+        <p class="card-note">统一认证（IAM / CAS）、应用自身会话和部分内网准入策略。</p>
+      </div>
+      <div class="enterprise-connector card-note">↓ 已归类的业务域</div>
+      <div class="enterprise-domains">
+        <div class="enterprise-node"><strong>房产交易与 CRM</strong><p class="card-note">Link / A+、住宅、租赁、托管与新房业务。</p></div>
+        <div class="enterprise-node"><strong>办公协同</strong><p class="card-note">工作流、通知、人事与员工服务。</p></div>
+        <div class="enterprise-node"><strong>企业 AI</strong><p class="card-note">Moma、豌豆及企业智能助手。</p></div>
+        <div class="enterprise-node"><strong>经营与治理</strong><p class="card-note">数据分析、经营管理与风险治理。</p></div>
+      </div>
+      <div class="enterprise-node pending" style="margin-top: 12px">
+        <strong>待确认关系</strong>
+        <p class="card-note">IM 和轻应用的宿主依赖、跨应用会话边界、服务端转发与授权策略。</p>
+      </div>
+      <p class="card-note">实线框表示已整理的入口和业务域。虚线框表示待确认关系。各应用的认证和网络条件以各自观测为准。</p>
+    </div>
+    <div class="card enterprise-section">
+      <h3 class="card-title">业务系统入口</h3>
+      <p class="card-note">「直接进入」使用本机直达服务（当前工作台端口如 <code>:18025</code>/<code>:18026</code> 或 <code>:8020</code>），服务离线时会改用当前浏览器。「在浏览器打开」沿用当前浏览器已有的会话，应用权限以登录后的页面为准。办公网入口请按卡片提示连接网络。</p>
+      <div class="enterprise-tools">
+        <div class="enterprise-tools-left">
+          <a class="btn sm" id="keCrmEntry" target="_blank" rel="noopener noreferrer">打开 CRM（普通租赁）</a>
+          <button class="btn sm" id="keCheckConnectorBtn" type="button">检测本地直达通道</button>
+        </div>
+        <div class="enterprise-tools-right" id="keEntrySummaryPills"></div>
+      </div>
+      <div class="enterprise-launch-bar" id="keLaunchFeedback" role="status" aria-live="polite" hidden></div>
+      <div class="enterprise-apps" id="keArchitectureEntries"></div>
+    </div>
+    <div class="card enterprise-section">
+      <h3 class="card-title">架构资料</h3>
+      <div id="keArchitectureSources"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-ke-security" role="tabpanel" aria-labelledby="tab-ke-security">
+    <div class="enterprise-heading">
+      <h2>ke.com 企业安全检测</h2>
+      <p class="card-note" id="keSecurityStatus"></p>
+    </div>
+    <div class="enterprise-grid" id="keSecurityMetrics"></div>
+    <div class="card enterprise-section">
+      <h3 class="card-title">业务修复与待复核事项</h3>
+      <div class="enterprise-work">
+        <div class="enterprise-node"><strong>跨账号、跨门店、跨租户</strong><p class="card-note">条件阻塞 · 需要具有不同权限的受控账号和对象。</p></div>
+        <div class="enterprise-node"><strong>会话吊销</strong><p class="card-note">条件阻塞 · 需要可独立注销的受控测试会话。</p></div>
+        <div class="enterprise-node"><strong>IM 与轻应用</strong><p class="card-note">业务覆盖待补 · 需要宿主环境、测试角色和业务入口资料。</p></div>
+        <div class="enterprise-node"><strong>业务授权策略</strong><p class="card-note">待复核 · 需要模块与字段权限策略、负责人确认及审计记录。</p></div>
+        <div class="enterprise-node"><strong>生产修复复核</strong><p class="card-note">待业务确认 · 需要修复记录和对应的回归证据。</p></div>
+      </div>
+    </div>
+    <div class="card enterprise-section">
+      <h3 class="card-title">审核资料</h3>
+      <div id="keSecuritySources"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const DATA = __ARCH_DATA_JSON__;
+
+const SVG_LAYOUT = {
+  clients_web:           { x: 22,  y: 34,  w: 196, h: 50 },
+  clients_ops:           { x: 248, y: 34,  w: 212, h: 50 },
+  clients_mcp:           { x: 492, y: 34,  w: 214, h: 50 },
+  hermes_legacy:         { x: 742, y: 34,  w: 194, h: 50 },
+  store_media_proxy:     { x: 22,  y: 134, w: 308, h: 48 },
+  gateway:               { x: 382, y: 134, w: 226, h: 48 },
+  shared_platform:       { x: 642, y: 134, w: 294, h: 48 },
+  store_media:           { x: 22,  y: 236, w: 196, h: 108 },
+  crm_connector:         { x: 256, y: 236, w: 226, h: 108 },
+  vision_workers:        { x: 516, y: 236, w: 196, h: 108 },
+  property_verification: { x: 742, y: 236, w: 194, h: 108 },
+  db_store_media:        { x: 22,  y: 400, w: 196, h: 54 },
+  db_crm_archives:       { x: 256, y: 400, w: 226, h: 54 },
+  db_vision:             { x: 516, y: 400, w: 196, h: 54 },
+  db_pv:                 { x: 742, y: 400, w: 194, h: 54 },
+  ext_public_feeds:      { x: 22,  y: 510, w: 196, h: 58 },
+  ext_crm:               { x: 256, y: 510, w: 226, h: 58 },
+  ext_vision_ai:         { x: 516, y: 510, w: 196, h: 58 },
+  ext_gov:               { x: 742, y: 510, w: 194, h: 58 },
+};
+
+const EDGE_PATHS = {
+  e_web_proxy:       { d: "M 120 84 L 120 134", lx: 120, ly: 108, tag: "HTTP" },
+  e_ops_proxy:       { d: "M 284 84 L 268 134", lx: 256, ly: 108, tag: "仅租/售" },
+  e_ops_crm_direct:  { d: "M 356 84 L 356 236", lx: 356, ly: 158, tag: "隧道 :8020" },
+  e_mcp_crm:         { d: "M 575 84 L 575 102 L 625 102 L 625 204 L 424 204 L 424 236", lx: 500, ly: 204, tag: "crm-mcp" },
+  e_mcp_pv:          { d: "M 636 84 L 636 102 L 625 102 L 625 204 L 800 204 L 800 236", lx: 750, ly: 204, tag: "pv-mcp" },
+  e_hermes_hist:     { d: "M 742 59 L 706 59", lx: 724, ly: 46, tag: "停维" },
+  e_proxy_sm:        { d: "M 120 182 L 120 236", lx: 120, ly: 209, tag: "本地+静态" },
+  e_proxy_crm:       { d: "M 278 182 L 278 236", lx: 278, ly: 209, tag: "反代" },
+  e_sm_to_crm:       { d: "M 218 290 L 256 290", lx: 237, ly: 275, tag: "HTTP" },
+  e_gateway_sm:      { d: "M 455 182 L 455 194 L 188 194 L 188 236", lx: 455, ly: 194, tag: "规划入口" },
+  e_gateway_pv:      { d: "M 545 182 L 545 218 L 866 218 L 866 236", lx: 690, ly: 218, tag: "规划入口" },
+  e_sm_db:           { d: "M 120 344 L 120 400", lx: 120, ly: 372, tag: "读写" },
+  e_crm_db:          { d: "M 369 344 L 369 400", lx: 369, ly: 372, tag: "4库写入" },
+  e_crm_vision_db:   { d: "M 462 344 L 462 375 L 568 375 L 568 400", lx: 516, ly: 376, tag: "只读聚合" },
+  e_vision_read_crm: { d: "M 556 344 L 556 357 L 432 357 L 432 400", lx: 492, ly: 356, tag: "mode=ro" },
+  e_vision_write_db: { d: "M 634 344 L 634 400", lx: 634, ly: 372, tag: "写入特征" },
+  e_pv_db:           { d: "M 839 344 L 839 400", lx: 839, ly: 372, tag: "留7天" },
+  e_sm_ext:          { d: "M 218 326 L 234 326 L 234 528 L 218 528", lx: 210, ly: 476, tag: "资讯/图" },
+  e_crm_ext:         { d: "M 482 326 L 498 326 L 498 528 L 482 528", lx: 472, ly: 476, tag: "CAS SSO" },
+  e_vision_ext:      { d: "M 712 326 L 726 326 L 726 528 L 712 528", lx: 696, ly: 476, tag: "Moma/NIM" },
+  e_pv_ext:          { d: "M 936 315 L 948 315 L 948 539 L 936 539", lx: 902, ly: 476, tag: "OCR/政务" },
+};
+
+const NODE_MAP = Object.fromEntries(DATA.nodes.map(n => [n.id, n]));
+const EDGE_MAP = Object.fromEntries(DATA.edges.map(e => [e.id, e]));
+const CAP_MAP = Object.fromEntries(DATA.capabilities.map(c => [c.id, c]));
+const IMP_MAP = Object.fromEntries(DATA.improvements.map(i => [i.id, i]));
+
+const TAB_LABELS = {
+  "workbench": "工作台首页",
+  "archive": "归档与视觉监控",
+  "client-map": "客户地图管理",
+  "crm-login": "CRM 扫码登录",
+  "store-media": "门店发布与登录",
+  "overview": "架构全景与优先事项",
+  "capabilities": "能力目录",
+  "improvements": "改进列表与规划",
+  "pipelines": "归档与历史快照",
+  "apis": "HTTP 与 MCP 目录",
+  "ke-architecture": "ke.com 企业架构",
+  "ke-security": "ke.com 安全检测",
+  "governance": "部署与治理档案",
+};
+
+const LIVE_VIEW_SPECS = {
+  "archive": {
+    title: "房源归档与视觉识别监控台",
+    path: "/archive",
+    authBoundary: "本机直连/隧道 :8020/:18020 完整四源归档与双视觉；门店 :8080 代理仅租/售与视觉",
+    allowProxy: true,
+    fixedPorts: [
+      { label: "本机/隧道 :8020", url: "http://127.0.0.1:8020/archive" },
+      { label: "备用隧道 :18020", url: "http://127.0.0.1:18020/archive" },
+    ],
+    commands: [
+      "远程服务器看板隧道（自动复用 :8020 或回退 :18020）：scripts\\open_archive_dashboard.ps1",
+      "本机启动 CRM 连接器（:8020）：scripts\\start_crm_connector.ps1",
+    ],
+  },
+  "client-map": {
+    title: "客户地图管理（顾问定制 / 公开清单 / 短码反查）",
+    path: "/archive#client-map",
+    authBoundary: "严格仅限本机隧道 :8020/:18020 + 管理员令牌（X-Admin-Token），严禁经 :8080/:8010 代理",
+    allowProxy: false,
+    fixedPorts: [
+      { label: "本机/隧道 :8020", url: "http://127.0.0.1:8020/archive#client-map" },
+      { label: "备用隧道 :18020", url: "http://127.0.0.1:18020/archive#client-map" },
+    ],
+    commands: [
+      "建立归档与地图管理隧道（:8020 或备用 :18020）：scripts\\open_archive_dashboard.ps1",
+      "或本机启动 crm_connector：scripts\\start_crm_connector.ps1",
+    ],
+  },
+  "crm-login": {
+    title: "CRM 员工扫码登录",
+    path: "/login",
+    authBoundary: "员工企业账号扫码（Windows DPAPI 本地加密保存），工作台不读取、不复制任何凭证",
+    allowProxy: true,
+    fixedPorts: [
+      { label: "本机/隧道 :8020", url: "http://127.0.0.1:8020/login" },
+      { label: "备用隧道 :18020", url: "http://127.0.0.1:18020/login" },
+    ],
+    commands: [
+      "建立隧道访问远程扫码页：scripts\\open_archive_dashboard.ps1",
+      "或本机启动 crm_connector：scripts\\start_crm_connector.ps1",
+    ],
+  },
+  "store-media": {
+    title: "门店内容发布与账号登录",
+    path: "/",
+    authBoundary: "门店账号密码登录 + 四级 RBAC（系统管理员 / 区域经理 / 店长 / 店员）",
+    allowProxy: false,
+    fixedPorts: [
+      { label: "本机门店端 :8010", url: "http://127.0.0.1:8010/" },
+      { label: "容器/代理端口 :8080", url: "http://127.0.0.1:8080/" },
+      { label: "SSH 隧道 :18080", url: "http://127.0.0.1:18080/" },
+    ],
+    commands: [
+      "工作台默认启动会按需建立 127.0.0.1:18080 -> beike-server:8080 隧道：scripts\\open_architecture_dashboard.ps1",
+      "或本机启动 store_media（:8010）：scripts\\start_store_media.ps1",
+    ],
+  },
+};
+
+const ALLOWED_FIXED_EMBED_URLS = new Set(
+  Object.values(LIVE_VIEW_SPECS).flatMap(spec => spec.fixedPorts.map(item => item.url))
+);
+
+const state = {
+  tab: "workbench",
+  domain: "all",
+  selectedNode: "crm_connector",
+  selectedEdge: null,
+  focusedCapId: null,
+  focusedImpId: null,
+  expandedCaps: new Set(),
+};
+
+const workbenchState = {
+  probing: false,
+  probedAt: null,
+  probeError: null,
+  report: null,
+  manualEmbedUrls: {},
+};
+
+function isLoopbackHttpPage() {
+  return (
+    window.location.protocol === "http:" &&
+    (window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost")
+  );
+}
+
+function getWorkbenchLauncherBase() {
+  if (isLoopbackHttpPage()) return window.location.origin;
+  return String(DATA.workbench?.launcher_base || "http://127.0.0.1:18025").replace(/\/+$/, "");
+}
+
+function esc(str) {
+  return String(str == null ? "" : str)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
+function fmtOptNum(v, suffix = "") {
+  if (v === null || v === undefined || Number.isNaN(Number(v))) return "未取得";
+  return Number(v).toLocaleString("zh-CN") + suffix;
+}
+
+function renderLinkList(links) {
+  if (!links || !links.length) return '<span class="card-note">无</span>';
+  return `<div class="link-list">${links.map(l =>
+    `<a class="file-link" href="${esc(l.href)}" title="打开 ${esc(l.path)}">${esc(l.path)}</a>`
+  ).join("")}</div>`;
+}
+
+function renderSingleLink(link) {
+  if (!link) return '<span class="card-note">未取得</span>';
+  return `<a class="file-link" href="${esc(link.href)}" title="打开 ${esc(link.path)}">${esc(link.path)}</a>`;
+}
+
+function updateActiveViewPill() {
+  const pill = document.getElementById("wbActiveViewPill");
+  if (pill) {
+    pill.textContent = "当前视图：" + (TAB_LABELS[state.tab] || state.tab);
+  }
+}
+
+function switchTab(tabId, opts = {}) {
+  const targetTab = Object.prototype.hasOwnProperty.call(TAB_LABELS, tabId) ? tabId : "workbench";
+  const pushHistory = opts.pushHistory !== false;
+  state.tab = targetTab;
+  document.querySelectorAll(".tab-btn").forEach(b => {
+    const active = b.getAttribute("data-tab") === targetTab;
+    b.classList.toggle("active", active);
+    b.setAttribute("aria-selected", active ? "true" : "false");
+  });
+  document.querySelectorAll(".panel").forEach(p => {
+    p.classList.toggle("active", p.id === "panel-" + targetTab);
+  });
+  updateActiveViewPill();
+
+  if (pushHistory && window.location.hash !== "#" + targetTab) {
+    try {
+      window.history.pushState({ tab: targetTab }, "", "#" + targetTab);
+    } catch (_) {
+      window.location.hash = "#" + targetTab;
+    }
+  }
+
+  if (LIVE_VIEW_SPECS[targetTab]) {
+    renderLivePanel(targetTab);
+    if (!workbenchState.report && !workbenchState.probing) {
+      probeWorkbenchServices({ silent: true });
+    }
+  }
+}
+
+function jumpToNode(nodeId) {
+  if (!NODE_MAP[nodeId]) return;
+  state.selectedEdge = null;
+  switchTab("overview");
+  selectNode(nodeId);
+  const el = document.querySelector(`.svg-node[data-node="${nodeId}"]`);
+  if (el) el.focus({ preventScroll: false });
+}
+
+function jumpToCapability(capId) {
+  if (!CAP_MAP[capId]) return;
+  state.focusedCapId = capId;
+  state.expandedCaps.add(capId);
+  document.getElementById("capSearch").value = "";
+  document.getElementById("capDomainFilter").value = "all";
+  document.getElementById("capServiceFilter").value = "all";
+  document.getElementById("capStatusFilter").value = "all";
+  switchTab("capabilities");
+  renderCapabilities();
+  const card = document.getElementById("cap-" + capId);
+  if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function jumpToImprovement(impId, filterVerifiedOnly = false) {
+  document.getElementById("impSearch").value = "";
+  document.getElementById("impPriorityFilter").value = "all";
+  document.getElementById("impNodeFilter").value = "all";
+  document.getElementById("impKindFilter").value = filterVerifiedOnly ? "verified_issue" : "all";
+  state.focusedImpId = impId || null;
+  switchTab("improvements");
+  renderImprovements();
+  if (impId) {
+    const card = document.getElementById("imp-" + impId);
+    if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+}
+
+function renderHeaderAndFooter() {
+  const g = DATA.git;
+  const p = DATA.production;
+  const gitPill = g.available
+    ? `<span class="pill blue">工作树 ${esc(g.branch)} @ ${esc(g.head)}${g.dirty_count > 0 ? ` · 未提交 ${g.dirty_count} 项` : " · 干净"}</span>`
+    : `<span class="pill amber">工作树 Git 信息未取得</span>`;
+
+  const totalPipelines = p.expected_pipeline_count || (p.pipelines ? p.pipelines.length : 4);
+  const matchedPipelines = p.matched_pipeline_count ?? 0;
+  const snapPill = !p.available
+    ? `<span class="pill amber">历史验收快照：未取得</span>`
+    : p.parse_status === "partial"
+      ? `<span class="pill amber">历史验收快照(部分 ${matchedPipelines}/${totalPipelines}) ${esc(p.release || "版本未取得")} (${esc(p.snapshot_time || "时间未取得")})</span>`
+      : `<span class="pill green">历史验收快照 ${esc(p.release || "未取得")} (${esc(p.snapshot_time || "时间未取得")})</span>`;
+
+  document.getElementById("headerMeta").innerHTML =
+    `<span class="pill blue" id="wbActiveViewPill">当前视图：${esc(TAB_LABELS[state.tab] || state.tab)}</span>` +
+    `<span class="pill" id="wbHeaderConnPill">${isLoopbackHttpPage() ? "本机 loopback 入口" : "离线文件模式"}</span>` +
+    gitPill + snapPill + `<span class="pill">离线脱敏</span>`;
+
+  const s = DATA.summary;
+  document.getElementById("jumpPrioritiesBtn").textContent = `先改什么 (${s.verified_improvement_count} 项核实待改)`;
+  document.getElementById("footerGen").textContent = `生成时间：${DATA.generated_at} · 仓库：${DATA.repo_name}`;
+  document.getElementById("footerSource").innerHTML =
+    `生成器：${renderSingleLink(DATA.generator_link)} · 离线零外部依赖 · 已通过脱敏校验`;
+}
+
+function buildArchSvg() {
+  const svg = document.getElementById("archSvg");
+  const layers = [
+    { y: 12,  h: 82,  label: "L1 终端与调用入口（门店 / 运维 / Agent / 历史停维参考）" },
+    { y: 112, h: 78,  label: "L2 临时反代入口与跨服务平台骨架" },
+    { y: 212, h: 142, label: "L3 业务微服务与双独立视觉 Worker（api → application → domain ← infrastructure）" },
+    { y: 378, h: 86,  label: "L4 独占数据持久化层（严禁跨服务直连数据库）" },
+    { y: 486, h: 96,  label: "L5 外部上游系统与 AI 推理后端" },
+  ];
+
+  let html = `
+    <defs>
+      <marker id="arr-runtime" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+      </marker>
+      <marker id="arr-skeleton" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/>
+      </marker>
+      <marker id="arr-upstream" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb7185"/>
+      </marker>
+      <marker id="arr-hist" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+      </marker>
+    </defs>`;
+
+  layers.forEach(l => {
+    html += `<rect x="10" y="${l.y}" width="940" height="${l.h}" rx="8" class="svg-layer-box"/>`;
+    html += `<text x="22" y="${l.y + 15}" class="svg-layer-label">${esc(l.label)}</text>`;
+  });
+
+  DATA.edges.forEach(edge => {
+    const g = EDGE_PATHS[edge.id];
+    if (!g) return;
+    const stroke =
+      edge.status === "skeleton" ? "#a78bfa" :
+      edge.status === "upstream" ? "#fb7185" :
+      edge.status === "historical" ? "#64748b" : "#38bdf8";
+    const dash =
+      edge.status === "skeleton" ? 'stroke-dasharray="5 3"' :
+      edge.status === "upstream" ? 'stroke-dasharray="4 3"' :
+      edge.status === "historical" ? 'stroke-dasharray="2 3"' : "";
+    const marker =
+      edge.status === "skeleton" ? "url(#arr-skeleton)" :
+      edge.status === "upstream" ? "url(#arr-upstream)" :
+      edge.status === "historical" ? "url(#arr-hist)" : "url(#arr-runtime)";
+
+    const tw = Math.max(34, g.tag.length * 7.5 + 12);
+    html += `
+      <g class="svg-edge" data-edge="${esc(edge.id)}" data-from="${esc(edge.from)}" data-to="${esc(edge.to)}">
+        <title>${esc(edge.label)}：${esc(edge.detail)}</title>
+        <path class="edge-path" d="${g.d}" fill="none" stroke="${stroke}" stroke-width="1.6" ${dash} marker-end="${marker}"/>
+        <path d="${g.d}" fill="none" stroke="transparent" stroke-width="11"/>
+        <rect class="edge-pill-rect" x="${g.lx - tw / 2}" y="${g.ly - 8}" width="${tw}" height="15"/>
+        <text class="edge-pill-text" x="${g.lx}" y="${g.ly + 2.5}" text-anchor="middle">${esc(g.tag)}</text>
+      </g>`;
+  });
+
+  DATA.nodes.forEach(node => {
+    const box = SVG_LAYOUT[node.id];
+    if (!box) return;
+    const fillVar =
+      node.kind === "store" ? "var(--svg-node-store)" :
+      node.kind === "external" ? "var(--svg-node-ext)" :
+      node.kind === "historical" ? "var(--svg-node-hist)" :
+      (node.kind === "skeleton" || node.kind === "proxy") ? "var(--svg-node-alt)" : "var(--svg-node-bg)";
+    const stroke =
+      node.kind === "service" ? (node.id === "crm_connector" ? "#34d399" : node.id === "property_verification" ? "#a78bfa" : "#38bdf8") :
+      node.kind === "worker" ? "#22d3ee" :
+      node.kind === "proxy" ? "#fbbf24" :
+      node.kind === "skeleton" ? "#818cf8" :
+      node.kind === "store" ? "#fbbf24" :
+      node.kind === "external" ? "#fb7185" :
+      node.kind === "historical" ? "#64748b" : "#38bdf8";
+    const dash = (node.kind === "skeleton" || node.kind === "historical") ? 'stroke-dasharray="5 3"' : "";
+    const cx = box.x + box.w / 2;
+    const isTall = box.h >= 90;
+    const titleY = isTall ? box.y + 24 : box.y + 20;
+    const subY = isTall ? box.y + 42 : box.y + 36;
+    const lines = isTall ? (node.bullets || []).slice(0, 2) : [];
+
+    const portLine = (node.port || "").length > 26 ? (node.port || "").slice(0, 25) + "…" : (node.port || "");
+    const subLine = (node.short_sub || "").length > 34 ? (node.short_sub || "").slice(0, 33) + "…" : (node.short_sub || "");
+
+    html += `
+      <g class="svg-node" data-node="${esc(node.id)}" tabindex="0" role="button" aria-pressed="false" aria-label="${esc(node.title)} (${esc(node.badge)})">
+        <rect class="node-box" x="${box.x}" y="${box.y}" width="${box.w}" height="${box.h}" rx="8" fill="${fillVar}" stroke="${stroke}" stroke-width="1.6" ${dash}/>
+        <text class="node-title" x="${cx}" y="${titleY}" text-anchor="middle">${esc(node.title)}</text>
+        <text class="node-sub" x="${cx}" y="${subY}" text-anchor="middle">${esc(subLine)}</text>
+        ${isTall ? `<text class="node-kind" x="${cx}" y="${box.y + 62}" text-anchor="middle" fill="${stroke}">${esc(node.badge)}</text>` : ""}
+        ${lines.length ? `<text class="node-sub" x="${cx}" y="${box.y + 80}" text-anchor="middle">${esc(portLine)}</text>` : ""}
+        ${isTall && node.improvement_ids && node.improvement_ids.length ? `<text class="node-sub" x="${cx}" y="${box.y + 96}" text-anchor="middle">关联待改 ${node.improvement_ids.length} 项</text>` : ""}
+      </g>`;
+  });
+
+  svg.innerHTML = html;
+
+  svg.querySelectorAll(".svg-node").forEach(el => {
+    const id = el.getAttribute("data-node");
+    el.addEventListener("click", () => { state.selectedEdge = null; selectNode(id); });
+    el.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        state.selectedEdge = null;
+        selectNode(id);
+      } else if (["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp"].includes(e.key)) {
+        e.preventDefault();
+        const visibleNodes = Array.from(svg.querySelectorAll(".svg-node"));
+        const idx = visibleNodes.indexOf(el);
+        const delta = (e.key === "ArrowRight" || e.key === "ArrowDown") ? 1 : -1;
+        const next = visibleNodes[(idx + delta + visibleNodes.length) % visibleNodes.length];
+        if (next) {
+          next.focus();
+          state.selectedEdge = null;
+          selectNode(next.getAttribute("data-node"));
+        }
+      }
+    });
+  });
+
+  svg.querySelectorAll(".svg-edge").forEach(el => {
+    el.addEventListener("click", () => {
+      const eid = el.getAttribute("data-edge");
+      state.selectedEdge = eid;
+      updateDiagramHighlight();
+      renderEdgeCallout();
+    });
+  });
+}
+
+function renderDomainBar() {
+  const bar = document.getElementById("domainBar");
+  bar.innerHTML = DATA.domains.map(d =>
+    `<button class="btn sm chip" type="button" data-domain="${esc(d.id)}" aria-pressed="${state.domain === d.id ? "true" : "false"}">${esc(d.label)}</button>`
+  ).join("");
+  const cur = DATA.domains.find(d => d.id === state.domain) || DATA.domains[0];
+  document.getElementById("domainDescNote").textContent = cur.desc;
+
+  bar.querySelectorAll("button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.domain = btn.getAttribute("data-domain");
+      state.selectedEdge = null;
+      const firstMatch = DATA.nodes.find(n => (n.domains || []).includes(state.domain));
+      if (firstMatch && !(NODE_MAP[state.selectedNode]?.domains || []).includes(state.domain)) {
+        state.selectedNode = firstMatch.id;
+      }
+      renderDomainBar();
+      selectNode(state.selectedNode);
+    });
+  });
+}
+
+function updateDiagramHighlight() {
+  const dom = state.domain;
+  const selNode = state.selectedNode;
+  const selEdge = state.selectedEdge;
+
+  const connectedNodes = new Set([selNode]);
+  DATA.edges.forEach(e => {
+    const edgeInDom = dom === "all" || (e.domains || []).includes(dom);
+    if (edgeInDom && (e.from === selNode || e.to === selNode)) {
+      connectedNodes.add(e.from);
+      connectedNodes.add(e.to);
+    }
+  });
+
+  document.querySelectorAll(".svg-node").forEach(el => {
+    const nid = el.getAttribute("data-node");
+    const node = NODE_MAP[nid];
+    const inDomain = dom === "all" || (node?.domains || []).includes(dom);
+    const isSel = nid === selNode;
+    el.classList.toggle("selected", isSel);
+    el.setAttribute("aria-pressed", isSel ? "true" : "false");
+    el.classList.toggle("dimmed", Boolean(dom === "all" && selNode && !connectedNodes.has(nid)));
+    el.classList.toggle("domain-dimmed", Boolean(dom !== "all" && !inDomain));
+  });
+
+  document.querySelectorAll(".svg-edge").forEach(el => {
+    const eid = el.getAttribute("data-edge");
+    const edge = EDGE_MAP[eid];
+    const inDomain = dom === "all" || (edge?.domains || []).includes(dom);
+    const touchesSel = edge && (edge.from === selNode || edge.to === selNode);
+    el.classList.toggle("highlighted", Boolean(touchesSel && inDomain));
+    el.classList.toggle("selected", eid === selEdge);
+    el.classList.toggle("dimmed", dom === "all" ? !touchesSel : !inDomain);
+  });
+}
+
+function renderEdgeCallout() {
+  const box = document.getElementById("edgeCallout");
+  if (state.selectedEdge && EDGE_MAP[state.selectedEdge]) {
+    const e = EDGE_MAP[state.selectedEdge];
+    const fromN = NODE_MAP[e.from];
+    const toN = NODE_MAP[e.to];
+    box.innerHTML = `
+      <div>
+        <span class="pill blue">${esc(e.label)}</span>
+        <strong>${esc(fromN?.title || e.from)} → ${esc(toN?.title || e.to)}</strong>：
+        <span class="card-note">${esc(e.detail)}</span>
+      </div>
+      <div>${renderLinkList(e.evidence)}</div>`;
+    return;
+  }
+  const n = NODE_MAP[state.selectedNode];
+  const relEdges = DATA.edges.filter(e => e.from === state.selectedNode || e.to === state.selectedNode);
+  box.innerHTML = `
+    <div>
+      <strong>${esc(n?.title || "")}</strong> 关联 ${relEdges.length} 条链路（点击箭头可看链路依据，点击节点右侧可跳转）
+    </div>
+    <div class="chip-row">
+      ${relEdges.slice(0, 5).map(e => {
+        const peerId = e.from === state.selectedNode ? e.to : e.from;
+        const dir = e.from === state.selectedNode ? "→" : "←";
+        return `<button class="btn sm" type="button" data-jump-node="${esc(peerId)}">${dir} ${esc(NODE_MAP[peerId]?.title || peerId)} (${esc(e.label)})</button>`;
+      }).join("")}
+    </div>`;
+  box.querySelectorAll("[data-jump-node]").forEach(btn => {
+    btn.addEventListener("click", () => selectNode(btn.getAttribute("data-jump-node")));
+  });
+}
+
+function selectNode(nodeId) {
+  if (!NODE_MAP[nodeId]) return;
+  state.selectedNode = nodeId;
+  updateDiagramHighlight();
+  renderEdgeCallout();
+
+  const n = NODE_MAP[nodeId];
+  const inbound = DATA.edges.filter(e => e.to === nodeId);
+  const outbound = DATA.edges.filter(e => e.from === nodeId);
+
+  const capsHtml = (n.capability_ids || []).map(cid => {
+    const c = CAP_MAP[cid];
+    return c ? `<button class="btn sm" type="button" data-jump-cap="${esc(cid)}">能力: ${esc(c.title.slice(0, 26))}</button>` : "";
+  }).join("");
+
+  const impsHtml = (n.improvement_ids || []).map(iid => {
+    const imp = IMP_MAP[iid];
+    return imp ? `<button class="btn sm primary" type="button" data-jump-imp="${esc(iid)}">${esc(imp.priority)} ${esc(imp.id)}: ${esc(imp.title.slice(0, 20))}…</button>` : "";
+  }).join("");
+
+  const renderRelChips = (edges, isOutbound) => edges.map(e => {
+    const peerId = isOutbound ? e.to : e.from;
+    const peer = NODE_MAP[peerId];
+    return `<button class="btn sm" type="button" data-peer-node="${esc(peerId)}" title="${esc(e.detail)}">${isOutbound ? "→" : "←"} ${esc(peer?.title || peerId)} (${esc(e.label)})</button>`;
+  }).join("");
+
+  const inspector = document.getElementById("nodeInspector");
+  inspector.innerHTML = `
+    <div class="card-head" style="margin-bottom:4px;">
+      <span class="pill ${esc(n.badge_class || "blue")}">${esc(n.badge)}</span>
+      <span class="card-note">${esc(n.layer)} · 节点检视</span>
+    </div>
+    <h3 style="margin:0 0 3px;font-size:15px;">${esc(n.title)}</h3>
+    <div class="card-note">${esc(n.summary)}</div>
+    <div class="kv-grid" style="margin:8px 0;">
+      <div class="kv-k">所有者</div><div class="kv-v mono">${esc(n.owner)}</div>
+      <div class="kv-k">端口/入口</div><div class="kv-v mono">${esc(n.port)}</div>
+      <div class="kv-k">部署依据</div><div class="kv-v mono">${esc(n.deploy_ref)}</div>
+      <div class="kv-k">数据所有权</div><div class="kv-v mono">${esc((n.data_stores || []).join(" · "))}</div>
+    </div>
+    <ul class="bullet-list">${(n.bullets || []).map(b => `<li>${esc(b)}</li>`).join("")}</ul>
+    ${(inbound.length || outbound.length) ? `
+      <div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-top:8px;">上下游连接（点击跳转）</div>
+      <div class="chip-row">${renderRelChips(inbound, false)}${renderRelChips(outbound, true)}</div>
+    ` : ""}
+    ${capsHtml ? `<div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-top:8px;">跳转到对应能力</div><div class="chip-row">${capsHtml}</div>` : ""}
+    ${impsHtml ? `<div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-top:8px;">关联改进项</div><div class="chip-row">${impsHtml}</div>` : ""}
+    <div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-top:8px;">真实源码与文档依据</div>
+    ${renderLinkList(n.sources)}
+  `;
+
+  inspector.querySelectorAll("[data-peer-node]").forEach(btn => {
+    btn.addEventListener("click", () => selectNode(btn.getAttribute("data-peer-node")));
+  });
+  inspector.querySelectorAll("[data-jump-cap]").forEach(btn => {
+    btn.addEventListener("click", () => jumpToCapability(btn.getAttribute("data-jump-cap")));
+  });
+  inspector.querySelectorAll("[data-jump-imp]").forEach(btn => {
+    btn.addEventListener("click", () => jumpToImprovement(btn.getAttribute("data-jump-imp")));
+  });
+}
+
+function renderOverviewSideAndBottom() {
+  const verifiedImps = DATA.improvements.filter(i => i.kind === "verified_issue").slice(0, 2);
+  document.getElementById("prioritySummaryList").innerHTML = verifiedImps.map(imp => `
+    <div class="priority-item" style="padding:7px 9px;margin-bottom:6px;">
+      <div class="priority-item-head" style="margin-bottom:2px;">
+        <span class="pill ${imp.priority === "P0" ? "rose" : "amber"}">${esc(imp.priority)} · ${esc(imp.id)}</span>
+        <button class="btn sm" type="button" data-open-imp="${esc(imp.id)}">查看与验收 →</button>
+      </div>
+      <div style="font-weight:700;font-size:12.5px;">${esc(imp.title)}</div>
+      <div class="card-note">${esc(imp.module_label)}</div>
+    </div>
+  `).join("");
+
+  document.querySelectorAll("[data-open-imp]").forEach(btn => {
+    btn.addEventListener("click", () => jumpToImprovement(btn.getAttribute("data-open-imp")));
+  });
+
+  document.getElementById("overviewDeployGrid").innerHTML = DATA.deploy_units.slice(0, 4).map(u => `
+    <div class="priority-item">
+      <div class="priority-item-head">
+        <strong class="mono">${esc(u.unit)}</strong>
+        <span class="pill blue">${esc(u.port)}</span>
+      </div>
+      <div class="card-note">${esc(u.kind)} · ${esc(u.window)}</div>
+      <div style="margin-top:6px;">${renderLinkList(u.sources)}</div>
+    </div>
+  `).join("");
+
+  document.getElementById("boundaryRulesGrid").innerHTML = DATA.boundary_rules.map(r => `
+    <div class="rule-item">
+      <strong>${esc(r.title)}：</strong>${esc(r.text)}
+      <div style="margin-top:4px;">${renderSingleLink(r.source)}</div>
+    </div>
+  `).join("");
+}
+
+function renderCapabilities() {
+  const domFilterEl = document.getElementById("capDomainFilter");
+  if (!domFilterEl.options.length) {
+    const domains = [...new Set(DATA.capabilities.map(c => c.domain))];
+    domFilterEl.innerHTML = `<option value="all">全部业务域 (${DATA.capabilities.length})</option>` +
+      domains.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join("");
+  }
+
+  const q = (document.getElementById("capSearch").value || "").trim().toLowerCase();
+  const dom = domFilterEl.value;
+  const svc = document.getElementById("capServiceFilter").value;
+  const st = document.getElementById("capStatusFilter").value;
+
+  const filtered = DATA.capabilities.filter(c => {
+    if (dom !== "all" && c.domain !== dom) return false;
+    if (svc !== "all" && c.service_id !== svc) return false;
+    if (st !== "all" && c.status_kind !== st) return false;
+    if (q) {
+      const hay = [c.title, c.domain, c.service_id, c.summary, ...(c.details || []), ...(c.sources || []).map(s => s.path)].join(" ").toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  document.getElementById("capCountNote").textContent = `显示 ${filtered.length} / ${DATA.capabilities.length} 项能力`;
+  const listEl = document.getElementById("capabilitiesList");
+
+  if (!filtered.length) {
+    listEl.innerHTML = `<div class="card-note">未匹配到符合条件的能力条目，请放宽搜索或筛选条件。</div>`;
+    return;
+  }
+
+  const statusPillClass = k =>
+    k === "production_evidenced" ? "green" :
+    k === "implemented" ? "blue" :
+    k === "default_off" ? "cyan" :
+    k === "transitional" ? "amber" :
+    k === "skeleton" ? "purple" : "muted";
+
+  listEl.innerHTML = filtered.map(c => {
+    const expanded = state.expandedCaps.has(c.id);
+    const focused = state.focusedCapId === c.id;
+    return `
+      <article class="cap-card ${focused ? "focused" : ""}" id="cap-${esc(c.id)}">
+        <div class="cap-header">
+          <div>
+            <div class="chip-row" style="margin-top:0;margin-bottom:5px;">
+              <span class="pill blue">${esc(c.domain)}</span>
+              <span class="pill mono">${esc(c.service_id)}</span>
+              <span class="pill ${statusPillClass(c.status_kind)}">${esc(c.status_label)}</span>
+            </div>
+            <h3 style="margin:0;font-size:14.5px;">${esc(c.title)}</h3>
+            <div class="card-note" style="margin-top:3px;">${esc(c.summary)}</div>
+          </div>
+          <div class="chip-row">
+            <button class="btn sm" type="button" data-toggle-cap="${esc(c.id)}" aria-expanded="${expanded ? "true" : "false"}">${expanded ? "收起详情" : "展开定位"}</button>
+            ${(c.node_ids || [])[0] ? `<button class="btn sm" type="button" data-cap-node="${esc(c.node_ids[0])}">架构图定位</button>` : ""}
+          </div>
+        </div>
+        <div class="cap-body" ${expanded ? "" : "hidden"}>
+          <ul class="bullet-list">${(c.details || []).map(d => `<li>${esc(d)}</li>`).join("")}</ul>
+          <div style="margin-top:8px;font-size:12px;font-weight:700;color:var(--text-muted);">源码与文档依据</div>
+          ${renderLinkList(c.sources)}
+          ${(c.improvement_ids || []).length ? `
+            <div style="margin-top:8px;font-size:12px;font-weight:700;color:var(--text-muted);">关联改进项</div>
+            <div class="chip-row">
+              ${c.improvement_ids.map(iid => {
+                const imp = IMP_MAP[iid];
+                return imp ? `<button class="btn sm primary" type="button" data-cap-imp="${esc(iid)}">${esc(imp.priority)} ${esc(imp.id)}: ${esc(imp.title.slice(0, 26))}…</button>` : "";
+              }).join("")}
+            </div>` : ""}
+        </div>
+      </article>`;
+  }).join("");
+
+  listEl.querySelectorAll("[data-toggle-cap]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const cid = btn.getAttribute("data-toggle-cap");
+      if (state.expandedCaps.has(cid)) state.expandedCaps.delete(cid);
+      else state.expandedCaps.add(cid);
+      renderCapabilities();
+    });
+  });
+  listEl.querySelectorAll("[data-cap-node]").forEach(btn => {
+    btn.addEventListener("click", () => jumpToNode(btn.getAttribute("data-cap-node")));
+  });
+  listEl.querySelectorAll("[data-cap-imp]").forEach(btn => {
+    btn.addEventListener("click", () => jumpToImprovement(btn.getAttribute("data-cap-imp")));
+  });
+}
+
+function renderImprovements() {
+  const nodeSel = document.getElementById("impNodeFilter");
+  if (nodeSel.options.length <= 1) {
+    nodeSel.innerHTML = `<option value="all">全部模块/节点</option>` +
+      DATA.nodes.map(n => `<option value="${esc(n.id)}">${esc(n.title)}</option>`).join("");
+  }
+
+  const q = (document.getElementById("impSearch").value || "").trim().toLowerCase();
+  const kind = document.getElementById("impKindFilter").value;
+  const prio = document.getElementById("impPriorityFilter").value;
+  const nid = nodeSel.value;
+
+  const filtered = DATA.improvements.filter(imp => {
+    if (kind !== "all" && imp.kind !== kind) return false;
+    if (prio !== "all" && imp.priority !== prio) return false;
+    if (nid !== "all" && !(imp.node_ids || []).includes(nid)) return false;
+    if (q) {
+      const hay = [imp.id, imp.title, imp.category, imp.module_label, imp.trigger, imp.phenomenon, imp.impact, imp.action, imp.acceptance, ...(imp.evidence || []).map(e => e.path)].join(" ").toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  document.getElementById("impCountNote").textContent = `显示 ${filtered.length} / ${DATA.improvements.length} 条`;
+  const listEl = document.getElementById("improvementsList");
+  if (!filtered.length) {
+    listEl.innerHTML = `<div class="card-note">未匹配到符合条件的改进项。</div>`;
+    return;
+  }
+
+  listEl.innerHTML = filtered.map(imp => {
+    const focused = state.focusedImpId === imp.id;
+    const prioClass = imp.priority === "P0" ? "rose" : imp.priority === "P1" ? "amber" : "blue";
+    return `
+      <article class="imp-card ${focused ? "focused" : ""}" id="imp-${esc(imp.id)}">
+        <div class="imp-header">
+          <div>
+            <div class="chip-row" style="margin-top:0;margin-bottom:5px;">
+              <span class="pill ${prioClass}">${esc(imp.priority)} · ${esc(imp.id)}</span>
+              <span class="pill ${imp.kind === "verified_issue" ? "amber" : "purple"}">${imp.kind === "verified_issue" ? "仓库核实问题" : "ADR-0001 演进规划"}</span>
+              <span class="pill">${esc(imp.category)}</span>
+              <span class="pill mono">${esc(imp.module_label)}</span>
+            </div>
+            <h3 style="margin:0;font-size:14.5px;">${esc(imp.title)}</h3>
+            <div class="card-note" style="margin-top:3px;"><strong>触发条件：</strong>${esc(imp.trigger)}</div>
+          </div>
+          <div class="chip-row">
+            ${(imp.node_ids || [])[0] ? `<button class="btn sm" type="button" data-imp-node="${esc(imp.node_ids[0])}">架构节点</button>` : ""}
+            ${(imp.capability_ids || [])[0] ? `<button class="btn sm" type="button" data-imp-cap="${esc(imp.capability_ids[0])}">对应能力</button>` : ""}
+          </div>
+        </div>
+        <div class="imp-grid">
+          <div class="imp-box"><div class="imp-box-label">当前现象与核查证据</div>${esc(imp.phenomenon)}</div>
+          <div class="imp-box"><div class="imp-box-label">工程影响</div>${esc(imp.impact)}</div>
+          <div class="imp-box"><div class="imp-box-label">建议动作</div>${esc(imp.action)}</div>
+          <div class="imp-box"><div class="imp-box-label">验收标准</div>${esc(imp.acceptance)}</div>
+        </div>
+        <div style="margin-top:8px;">${renderLinkList(imp.evidence)}</div>
+      </article>`;
+  }).join("");
+
+  listEl.querySelectorAll("[data-imp-node]").forEach(btn => {
+    btn.addEventListener("click", () => jumpToNode(btn.getAttribute("data-imp-node")));
+  });
+  listEl.querySelectorAll("[data-imp-cap]").forEach(btn => {
+    btn.addEventListener("click", () => jumpToCapability(btn.getAttribute("data-imp-cap")));
+  });
+}
+
+function renderPipelines() {
+  const p = DATA.production;
+  const banner = document.getElementById("snapshotNoticeBanner");
+  const pill = document.getElementById("prodReleasePill");
+  const note = document.getElementById("prodSnapshotNote");
+  const totalPipelines = p.expected_pipeline_count || (p.pipelines ? p.pipelines.length : 4);
+  const matchedPipelines = p.matched_pipeline_count ?? 0;
+
+  if (!p.available) {
+    banner.innerHTML =
+      `<strong>历史验收快照未取得（${esc(p.parse_status === "missing_source" ? "未找到历史快照文件" : "快照文件解析失败")}）：</strong>` +
+      `当前不显示任何虚构版本、时间或历史房源数量；下方仍保留四源归档的完整代码结构、默认配置与流程边界。期望来源：<code>${esc(p.expected_doc)}</code>。`;
+    pill.className = "pill amber";
+    pill.textContent = "历史快照：未取得";
+    note.textContent = "历史统计：未取得（独立于当前工作树 Git 与静态代码扫描）";
+  } else if (p.parse_status === "partial") {
+    const hasFourTotals =
+      p.total_listings !== null && p.total_listings !== undefined && matchedPipelines === totalPipelines;
+    const totalSummary = hasFourTotals
+      ? `四源累计快照汇总：归档 ${fmtOptNum(p.total_listings, " 套")} · 详情 ${fmtOptNum(p.total_details, " 套")}`
+      : `四源总数：未知（部分快照，仅取得 ${matchedPipelines}/${totalPipelines} 源；下方保留逐行已知数据）`;
+    banner.innerHTML =
+      `<strong>历史验收快照声明（部分快照 · 已取得 ${matchedPipelines}/${totalPipelines}）：</strong>以下数量与版本摘自历史验收文档 ${renderSingleLink({ path: p.source_doc, href: p.source_href })}，` +
+      `<strong>仅代表当时部分快照</strong>，不等同当前实时线上状态，也独立于工作树 Git 改动。` +
+      `${totalSummary}。`;
+    pill.className = "pill amber";
+    pill.textContent = `部分快照 (${matchedPipelines}/${totalPipelines}) · ${p.release || "版本未取得"}`;
+    note.textContent = `快照时间：${p.snapshot_time || "未取得"} · 解析状态：${p.parse_status}（部分快照 · 已取得 ${matchedPipelines}/${totalPipelines}） · 工作窗口 Asia/Shanghai 09:00–21:00`;
+  } else {
+    banner.innerHTML =
+      `<strong>历史验收快照声明（已取得 ${matchedPipelines}/${totalPipelines}）：</strong>以下数量与版本摘自历史验收文档 ${renderSingleLink({ path: p.source_doc, href: p.source_href })}，` +
+      `<strong>仅代表当时快照</strong>，不等同当前实时线上状态，也独立于工作树 Git 改动。` +
+      `累计快照汇总：归档 ${fmtOptNum(p.total_listings, " 套")} · 详情 ${fmtOptNum(p.total_details, " 套")}。`;
+    pill.className = "pill green";
+    pill.textContent = `快照版本：${p.release || "未取得"} (${matchedPipelines}/${totalPipelines})`;
+    note.textContent = `快照时间：${p.snapshot_time || "未取得"} · 解析状态：${p.parse_status}（已取得 ${matchedPipelines}/${totalPipelines}） · 工作窗口 Asia/Shanghai 09:00–21:00`;
+  }
+
+  document.getElementById("pipelineCards").innerHTML = p.pipelines.map(pl => {
+    const pctText = pl.detail_pct === null || pl.detail_pct === undefined ? "未取得" : `${pl.detail_pct}%`;
+    const barW = pl.detail_pct === null || pl.detail_pct === undefined ? 0 : Math.min(100, pl.detail_pct);
+    return `
+      <div class="card" style="margin-bottom:0;">
+        <div class="card-head" style="margin-bottom:6px;">
+          <strong>${esc(pl.label)} <span class="mono card-note">(${esc(pl.key)})</span></strong>
+          <span class="pill ${pl.detail_pct == null ? "muted" : "green"}">历史详情率 ${esc(pctText)}</span>
+        </div>
+        <div class="kv-grid" style="margin:6px 0;">
+          <div class="kv-k">历史归档数</div><div class="kv-v mono"><strong>${esc(fmtOptNum(pl.total, " 套"))}</strong></div>
+          <div class="kv-k">历史详情数</div><div class="kv-v mono">${esc(fmtOptNum(pl.detail_done, " 套"))}</div>
+          <div class="kv-k">默认开关</div><div class="kv-v mono">${esc(pl.default_flag)}</div>
+          <div class="kv-k">SQLite 库</div><div class="kv-v mono">${esc(pl.db)}</div>
+          <div class="kv-k">上游与窗口</div><div class="kv-v mono">${esc(pl.upstream)} · ${esc(pl.window)}</div>
+          <div class="kv-k">分段与策略</div><div class="kv-v">${esc(pl.strategy)}</div>
+          <div class="kv-k">实现源码</div><div class="kv-v">${renderSingleLink({ path: pl.source_path, href: pl.source_href })}</div>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width:${barW}%"></div></div>
+      </div>`;
+  }).join("");
+}
+
+function renderApis() {
+  const httpMeta = DATA.scan_meta.http;
+  const mcpMeta = DATA.scan_meta.mcp;
+
+  document.getElementById("scanLimitationsBanner").innerHTML = `
+    <strong>仓库静态扫描声明（${esc(httpMeta.scan_method)}）：</strong>
+    <ul class="bullet-list" style="margin-top:4px;">
+      ${httpMeta.limitations.map(l => `<li>${esc(l)}</li>`).join("")}
+    </ul>`;
+
+  const q = (document.getElementById("routeSearch").value || "").trim().toLowerCase();
+  const svc = document.getElementById("serviceFilter").value;
+  const meth = document.getElementById("methodFilter").value;
+  const kind = document.getElementById("kindFilter").value;
+
+  const filteredRoutes = DATA.routes.filter(r => {
+    if (svc !== "all" && r.service !== svc) return false;
+    if (meth !== "all" && r.method !== meth) return false;
+    if (kind !== "all" && r.kind !== kind) return false;
+    if (q) {
+      const hay = `${r.service} ${r.process} ${r.method} ${r.path} ${r.handler} ${r.file} ${r.kind} ${r.runtime_note}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  document.getElementById("routeCountLabel").textContent =
+    `显示 ${filteredRoutes.length} / ${DATA.routes.length} 条去重有效端点（AST 共扫描 ${httpMeta.ast_decorator_count} 个路由装饰器，其中 ${httpMeta.shadowed_count} 个被前置路由遮蔽）`;
+
+  const kCounts = httpMeta.by_kind || {};
+  document.getElementById("routeScanBadges").innerHTML =
+    `<span class="pill green">原生 ${kCounts.native || 0}</span>` +
+    `<span class="pill amber">纯反代 ${kCounts.proxy || 0}</span>` +
+    `<span class="pill rose">混合分发 ${kCounts.hybrid || 0}</span>` +
+    `<span class="pill cyan">authd :8021 ${kCounts.authd_subservice || 0}</span>`;
+
+  const kindPill = k => {
+    if (k === "proxy") return '<span class="pill amber">反代 CRM</span>';
+    if (k === "hybrid") return '<span class="pill rose">混合(本地+反代)</span>';
+    if (k === "authd_subservice") return '<span class="pill cyan">authd 子进程</span>';
+    return '<span class="pill green">原生端点</span>';
+  };
+
+  document.getElementById("routesTable").innerHTML = `
+    <thead><tr><th>方法</th><th>路径</th><th>服务 / 进程</th><th>性质</th><th>源码位置</th><th>运行时语义与扫描限制</th></tr></thead>
+    <tbody>${filteredRoutes.map(r => `
+      <tr>
+        <td><span class="method-tag m-${esc(r.method)}">${esc(r.method)}</span></td>
+        <td class="mono">${esc(r.path)}</td>
+        <td class="mono">${esc(r.service)}<div class="card-note">${esc(r.process)}</div></td>
+        <td>${kindPill(r.kind)}</td>
+        <td>${renderSingleLink({ path: `${r.file}:${r.line}`, href: r.file_href })}</td>
+        <td class="card-note">${esc(r.runtime_note || "—")}</td>
+      </tr>
+    `).join("")}</tbody>`;
+
+  const mountRows = (httpMeta.mounts || []).map(m => `
+    <tr>
+      <td class="mono">${esc(m.service)}</td>
+      <td class="mono">${esc(m.path)}</td>
+      <td><span class="pill blue">StaticFiles (${esc(m.name)})</span></td>
+      <td class="mono">${esc((m.static_html_files || []).join(", ") || "无")}</td>
+      <td>${renderSingleLink({ path: `${m.file}:${m.line}`, href: m.file_href })}</td>
+    </tr>`).join("");
+
+  document.getElementById("mountsTable").innerHTML = `
+    <thead><tr><th>服务</th><th>挂载前缀</th><th>类型</th><th>静态 HTML 页面</th><th>源码位置</th></tr></thead>
+    <tbody>
+      ${mountRows}
+      <tr>
+        <td class="mono">三服务 FastAPI 实例</td>
+        <td class="mono">${esc(httpMeta.framework_builtin.join(", "))}</td>
+        <td><span class="pill">FastAPI 框架内置</span></td>
+        <td class="card-note">运行期由 FastAPI 自动生成（store_media 前置路由设 include_in_schema=False 不入 schema；其中 POST /api/v1/auth/login 因 router.py 同路径未设该标记，OpenAPI 仍描述本地密码登录，未表达前置双语义）</td>
+        <td class="card-note">框架自动注册</td>
+      </tr>
+    </tbody>`;
+
+  const mq = (document.getElementById("mcpSearch").value || "").trim().toLowerCase();
+  const msvc = document.getElementById("mcpServiceFilter").value;
+  const filteredMcp = DATA.mcp_tools.filter(t => {
+    if (msvc !== "all" && t.service !== msvc) return false;
+    if (mq && !`${t.name} ${t.service} ${t.module_id} ${t.description}`.toLowerCase().includes(mq)) return false;
+    return true;
+  });
+
+  document.getElementById("mcpCountLabel").textContent =
+    `显示 ${filteredMcp.length} / ${mcpMeta.total_count} 个真实注册工具（crm_connector ${mcpMeta.by_service.crm_connector} · property_verification ${mcpMeta.by_service.property_verification} · store_media ${mcpMeta.by_service.store_media}）`;
+  document.getElementById("mcpConsistencyPill").textContent =
+    mcpMeta.crm_registry_consistent ? "CRM server.py 与 tools.py 注册完全一致" : "CRM server.py 与 tools.py 存在不一致";
+  document.getElementById("mcpScopeBanner").innerHTML =
+    `<strong>MCP 注册口径与局限（${esc(mcpMeta.scan_method)}）：</strong> ${mcpMeta.limitations.map(esc).join("；")}`;
+
+  document.getElementById("mcpTable").innerHTML = `
+    <thead><tr><th>工具名称</th><th>所属服务</th><th>moduleId</th><th>只读注解</th><th>注册文件</th><th>说明摘要</th></tr></thead>
+    <tbody>${filteredMcp.map(t => `
+      <tr>
+        <td class="mono"><strong>${esc(t.name)}</strong></td>
+        <td class="mono">${esc(t.service)}</td>
+        <td class="mono">${esc(t.module_id)}</td>
+        <td>${t.read_only ? '<span class="pill green">readOnly</span>' : '<span class="pill amber">写/提交操作</span>'}</td>
+        <td>${renderSingleLink({ path: `${t.source}:${t.line}`, href: t.source_href })}</td>
+        <td class="card-note">${esc(t.description)}</td>
+      </tr>
+    `).join("")}</tbody>`;
+}
+
+function renderGovernance() {
+  document.getElementById("catalogLinkHolder").innerHTML = renderSingleLink(DATA.catalog_link);
+  document.getElementById("servicesMatrixTable").innerHTML = `
+    <thead><tr><th>服务</th><th>catalog 声明 (maturity / deps)</th><th>代码实际依赖与端口</th><th>代码规模 (AST/文件统计)</th><th>数据所有权</th><th>文档</th></tr></thead>
+    <tbody>${DATA.services.map(svc => `
+      <tr>
+        <td><strong class="mono">${esc(svc.name)}</strong><div class="card-note">${esc(svc.cn_name)}</div></td>
+        <td>
+          <span class="pill ${svc.catalog_maturity === "runnable" ? "green" : "amber"}">${esc(svc.catalog_maturity)}</span>
+          <div class="mono card-note" style="margin-top:4px;">owner: ${esc(svc.catalog_owner)}</div>
+          <div class="mono card-note">deps: ${esc(svc.catalog_dependencies.length ? svc.catalog_dependencies.join(", ") : "[]")}</div>
+        </td>
+        <td>
+          <div class="mono">${esc(svc.port)}</div>
+          <div class="card-note" style="margin-top:3px;">${esc(svc.observed_dependencies.join("；"))}</div>
+          <div class="mono card-note">HTTP ${svc.route_count} · MCP ${svc.mcp_count}</div>
+        </td>
+        <td class="mono">App ${svc.app_code.files} 文件 / ${fmtOptNum(svc.app_code.lines)} 行<div class="card-note">Test ${svc.test_code.files} 文件 / ${fmtOptNum(svc.test_code.lines)} 行</div></td>
+        <td class="mono">${esc(svc.data_stores.join(" · "))}</td>
+        <td>${renderSingleLink(svc.source)}</td>
+      </tr>
+    `).join("")}</tbody>`;
+
+  document.getElementById("systemdTable").innerHTML = `
+    <thead><tr><th>单元 / 入口</th><th>形态</th><th>端口</th><th>工作目录与存储</th><th>配置要点</th><th>运行窗口</th><th>仓库依据</th></tr></thead>
+    <tbody>${DATA.deploy_units.map(u => `
+      <tr>
+        <td class="mono"><strong>${esc(u.unit)}</strong></td>
+        <td>${esc(u.kind)}</td>
+        <td class="mono">${esc(u.port)}</td>
+        <td class="mono">${esc(u.workdir)}<div class="card-note">${esc(u.storage)}</div></td>
+        <td class="card-note">${esc(u.details)}</td>
+        <td><span class="pill blue">${esc(u.window)}</span></td>
+        <td>${renderLinkList(u.sources)}</td>
+      </tr>
+    `).join("")}</tbody>`;
+
+  document.getElementById("packagesTable").innerHTML = `
+    <thead><tr><th>包名</th><th>文件 / 行数</th><th>定位</th><th>文档</th></tr></thead>
+    <tbody>${DATA.packages.map(p => `
+      <tr>
+        <td class="mono"><strong>${esc(p.name)}</strong></td>
+        <td class="mono">${p.code.files} / ${fmtOptNum(p.code.lines)} 行</td>
+        <td>${esc(p.desc)}</td>
+        <td>${renderSingleLink(p.source)}</td>
+      </tr>
+    `).join("")}</tbody>`;
+
+  document.getElementById("skeletonsTable").innerHTML = `
+    <thead><tr><th>目录</th><th>文件 / 行数</th><th>当前定位与状态</th><th>入口/文档</th></tr></thead>
+    <tbody>${DATA.skeletons.map(s => `
+      <tr>
+        <td class="mono"><strong>${esc(s.name)}</strong></td>
+        <td class="mono">${s.code.files} / ${fmtOptNum(s.code.lines)} 行</td>
+        <td>${esc(s.status)}</td>
+        <td>${renderSingleLink(s.source)}</td>
+      </tr>
+    `).join("")}</tbody>`;
+
+  document.getElementById("researchList").innerHTML = DATA.research_hub.map(item => `
+    <div style="padding:10px 0;border-bottom:1px solid var(--border);">
+      <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;">
+        <strong>${esc(item.title)}</strong>
+        <span class="pill ${item.badge.includes("停维") ? "muted" : item.badge.includes("强制") ? "rose" : "blue"}">${esc(item.badge)}</span>
+      </div>
+      <div style="margin:4px 0;">${renderSingleLink(item.source)}</div>
+      <div class="card-note">${esc(item.summary)}</div>
+    </div>
+  `).join("");
+
+  const g = DATA.git;
+  document.getElementById("gitBranchPill").textContent =
+    g.available ? `${g.branch} (${g.head})` : "Git 未取得";
+  document.getElementById("gitTable").innerHTML = g.commits.length
+    ? `<thead><tr><th>Commit</th><th>日期</th><th>提交摘要</th></tr></thead>
+       <tbody>${g.commits.map(c => `
+         <tr>
+           <td class="mono">${esc(c.hash)}</td>
+           <td class="mono" style="white-space:nowrap;">${esc(c.date)}</td>
+           <td>${esc(c.subject)}</td>
+         </tr>`).join("")}</tbody>`
+    : `<tbody><tr><td class="card-note">未取得 Git 提交记录</td></tr></tbody>`;
+}
+
+function renderEnterpriseViews() {
+  const {architecture, security} = DATA.enterprise;
+  const metrics = (id, cards) => {
+    document.getElementById(id).innerHTML = cards.map(([label, value, note]) =>
+      '<div class="card enterprise-card"><span class="card-note">' + esc(label) +
+      '</span><strong>' + esc(value) + '</strong><p class="card-note">' +
+      esc(note) + '</p></div>'
+    ).join("");
+  };
+  const ratio = (count, total) => count == null || total == null ? "未取得" : count + " / " + total;
+  const missing = [["资料不可用", "未取得", "可检查项目中的本地来源文件。"]];
+  metrics("keArchitectureMetrics", architecture.available ? [
+    ["浏览器观测入口", fmtOptNum(architecture.observed), "员工账号视角的历史测绘"],
+    ["候选入口组", fmtOptNum(architecture.groups), "按重定向终态归并，企业系统总量待确认"],
+    ["公网观测 A/B 入口", fmtOptNum(architecture.public_ab), "历史双网测绘口径"],
+    ["内网观测 A/B 且公网未测", fmtOptNum(architecture.intranet_only_ab), "历史测绘口径，后续入口覆盖见安全检测"],
+    ["公网失败、内网进入 A/B", fmtOptNum(architecture.public_failed_ab), "同一历史测绘样本的网络差异"],
+  ] : missing);
+  metrics("keSecurityMetrics", security.available ? [
+    ["逐主机覆盖台账", fmtOptNum(security.ledger_hosts), "审核台账记录，业务权限需要逐模块确认"],
+    ["离线工具回归", ratio(security.regression_passed, security.regression_total), "合成样例回归通过项 / 总项"],
+    ["专项中已定位真实 API 的站点", ratio(security.api_located, security.api_scope), "统计 API 定位进度，业务权限待逐项确认"],
+  ] : missing);
+  if (architecture.available && architecture.date) {
+    document.getElementById("keArchitectureDate").textContent = " 校准数据生成日期 " + architecture.date + "（UTC）。";
+  }
+  const securityStatus = document.getElementById("keSecurityStatus");
+  securityStatus.textContent = security.available
+    ? "审核状态日期 " + security.date + "。历史 76 个公网未测入口已有后续尝试，业务权限与生产修复仍按对应证据复核。"
+    : "资料不可用。下方保留待复核事项，最新进度待本地审核索引恢复后加载。";
+  document.getElementById("keCrmEntry").href = architecture.crm_entry;
+  const baseList = (
+    Array.isArray(architecture.local_connector_bases) && architecture.local_connector_bases.length
+      ? architecture.local_connector_bases
+      : (architecture.local_connector_base ? [architecture.local_connector_base] : [])
+  ).map(u => String(u || "").replace(/\/+$/, "")).filter(Boolean);
+  const connectorBases = isLoopbackHttpPage()
+    ? [window.location.origin, ...baseList.filter(base => base !== window.location.origin)]
+    : baseList;
+  const allEntries = architecture.entry_groups.flatMap(g => g.entries || []);
+  const ssoCount = allEntries.filter(e => e.uses_sso).length;
+  const clickableCount = allEntries.filter(e => Boolean(e.url)).length;
+  document.getElementById("keEntrySummaryPills").innerHTML =
+    `<span class="pill green">免登录直达 ${ssoCount} 项</span>` +
+    `<span class="pill blue">可打开入口 ${clickableCount} / ${allEntries.length} 项</span>`;
+
+  const loginTones = {
+    sso: "green", browser_sso: "green", trusteeship: "green", wandou: "green",
+    cas_token_sso: "green", restricted: "amber"
+  };
+  const loginBadge = entry =>
+    `<span class="pill ${loginTones[entry.login_kind] || "muted"}">${esc(entry.login || "无直达入口")}</span>`;
+  const netPillClass = code =>
+    code === "direct" ? "cyan" : (code === "office_crm" || code === "restricted") ? "amber" : "muted";
+
+  const entries = document.getElementById("keArchitectureEntries");
+  entries.innerHTML = architecture.entry_groups.map(group => {
+    const gSso = group.entries.filter(e => e.uses_sso).length;
+    return `
+      <div class="enterprise-group">
+        <div class="enterprise-group-head">
+          <h4>${esc(group.title)}</h4>
+          <div class="chip-row" style="margin-top:0;">
+            <span class="pill green">可沿用 ${gSso} 项</span>
+            <span class="pill">共 ${group.entries.length} 项</span>
+          </div>
+        </div>
+        <div class="enterprise-entry-grid">${group.entries.map(entry => {
+          const cardCls = entry.url
+            ? (entry.uses_sso ? "enterprise-entry-card is-clickable is-sso" : "enterprise-entry-card is-clickable is-external")
+            : "enterprise-entry-card is-disabled";
+          const ssoAttrs = entry.uses_sso && entry.entry_id
+            ? ` data-sso-entry-id="${esc(entry.entry_id)}" data-entry-name="${esc(entry.name)}"`
+            : "";
+          const titleEl = entry.url
+            ? `<a class="enterprise-entry-link" href="${esc(entry.url)}" target="_blank" rel="noopener noreferrer"${ssoAttrs}>${esc(entry.name)}</a>`
+            : `<span>${esc(entry.name)}</span>`;
+          const extraLogin = [
+            entry.login_note ? `<p class="entry-card-note">${esc(entry.login_note)}</p>` : "",
+            entry.runtime_note ? `<p class="entry-card-note" style="color:var(--amber);">${esc(entry.runtime_note)}</p>` : "",
+          ].join("");
+          const ctaEl = entry.url
+            ? (entry.uses_sso
+                ? '<span class="entry-cta" aria-hidden="true">直接进入 →</span>'
+                : '<span class="entry-cta" aria-hidden="true">在浏览器打开 ↗</span>')
+            : "";
+          return `
+            <article class="${cardCls}" data-sso="${entry.uses_sso}">
+              <div>
+                <div class="entry-card-top">
+                  <div class="entry-card-title">${titleEl}</div>
+                  ${loginBadge(entry)}
+                </div>
+                ${entry.host ? `<div class="entry-card-host mono">${esc(entry.host)}</div>` : ""}
+                <p class="entry-card-note" style="margin-top:6px;">${esc(entry.network)}</p>
+                ${extraLogin}
+              </div>
+              <div class="entry-card-foot">
+                <span class="pill ${netPillClass(entry.network_code)}">${esc(entry.network_tag || "网络条件见说明")}</span>
+                ${ctaEl}
+              </div>
+            </article>`;
+        }).join("")}
+        </div>
+      </div>`;
+  }).join("");
+
+  const feedbackEl = document.getElementById("keLaunchFeedback");
+  const showFeedback = (tone, html) => {
+    feedbackEl.className = "enterprise-launch-bar is-" + tone;
+    feedbackEl.innerHTML = html;
+    feedbackEl.hidden = false;
+  };
+  let connectorOfflineUntil = 0;
+
+  async function fetchJsonWithTimeout(url, options, timeoutMs) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const resp = await fetch(url, { ...options, signal: controller.signal });
+      let data = null;
+      try { data = await resp.json(); } catch (_) {}
+      return { ok: resp.ok, status: resp.status, data };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function openBrowserDirect(url) {
+    window.open(url, "_blank", "noopener,noreferrer");
+  }
+
+  function resolveLoginHref(base, loginPath) {
+    if (!loginPath) return base + "/login";
+    if (/^https?:\/\//i.test(loginPath)) return loginPath;
+    return base + loginPath;
+  }
+
+  async function probeConnectorStatus(force = false) {
+    if (!connectorBases.length) return { reachable: false };
+    if (!force && Date.now() < connectorOfflineUntil) return { reachable: false };
+    let firstReachable = null;
+    for (const base of connectorBases) {
+      try {
+        const res = await fetchJsonWithTimeout(
+          base + "/api/v1/workbench/enterprise/status",
+          { method: "GET" },
+          1500
+        );
+        if (res.ok && res.data) {
+          const hit = { reachable: true, base, status: res.data };
+          if (isLoopbackHttpPage() && base === window.location.origin && typeof res.data.available === "boolean") {
+            connectorOfflineUntil = 0;
+            return hit;
+          }
+          if (res.data.available && res.data.authenticated) {
+            connectorOfflineUntil = 0;
+            return hit;
+          }
+          if (!firstReachable) firstReachable = hit;
+        }
+      } catch (_) {}
+    }
+    if (firstReachable) {
+      connectorOfflineUntil = 0;
+      return firstReachable;
+    }
+    connectorOfflineUntil = Date.now() + 8000;
+    return { reachable: false };
+  }
+
+  document.getElementById("keCheckConnectorBtn").addEventListener("click", async () => {
+    showFeedback("info", "<span>正在检测本机企业直达通道...</span>");
+    const probed = await probeConnectorStatus(true);
+    if (!probed.reachable) {
+      showFeedback(
+        "warn",
+        "<span>本机直达服务未运行（请通过桌面快捷方式重新打开看板，或运行 <code>scripts/open_architecture_dashboard.ps1</code>）。当前点击入口将回退为普通浏览器打开。</span>"
+      );
+      return;
+    }
+    const st = probed.status;
+    if (st.available && st.authenticated) {
+      const srcNote = st.credential_source ? ` · 会话来源 ${esc(st.credential_source)}` : "";
+      showFeedback(
+        "ok",
+        `<span>本地直达通道就绪（覆盖 ${esc(st.entry_count)} 项入口${st.has_sso_ticket ? " · 已含统一登录票据" : ""}${srcNote}），可使用「直接进入 →」。</span>`
+      );
+    } else {
+      const loginHref = resolveLoginHref(probed.base, st.login_path);
+      showFeedback(
+        "warn",
+        `<span>本地直达服务在线但尚未取得登录会话（状态：<code>${esc(st.state)}</code>）。</span>` +
+        `<span class="chip-row" style="margin-top:0;">` +
+        `<button class="btn sm" type="button" data-wb-goto="crm-login">在工作台扫码登录</button>` +
+        `<a class="btn sm" href="${esc(loginHref)}" target="_blank" rel="noopener noreferrer">独立打开扫码页 ↗</a>` +
+        `</span>`
+      );
+    }
+  });
+
+  entries.querySelectorAll("a[data-sso-entry-id]").forEach(link => {
+    link.addEventListener("click", async e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      const entryId = link.getAttribute("data-sso-entry-id");
+      const entryName = link.getAttribute("data-entry-name") || link.textContent.trim();
+      const targetUrl = link.href;
+      if (!entryId || !connectorBases.length) return;
+      e.preventDefault();
+
+      const card = link.closest(".enterprise-entry-card");
+      if (card && card.classList.contains("is-launching")) return;
+      if (card) card.classList.add("is-launching");
+      try {
+        const probed = await probeConnectorStatus(false);
+        if (!probed.reachable || !probed.status.available) {
+          openBrowserDirect(targetUrl);
+          showFeedback(
+            "info",
+            `<span>未检测到本机直达服务，已在当前浏览器新标签页打开「<strong>${esc(entryName)}</strong>」。</span>`
+          );
+          return;
+        }
+        const activeBase = probed.base;
+        if (!probed.status.authenticated) {
+          const loginHref = resolveLoginHref(activeBase, probed.status.login_path);
+          openBrowserDirect(targetUrl);
+          showFeedback(
+            "warn",
+            `<span>未取得有效企业会话（<code>${esc(probed.status.state)}</code>），已改用当前浏览器打开「<strong>${esc(entryName)}</strong>」。</span>` +
+            `<a class="btn sm" href="${esc(loginHref)}" target="_blank" rel="noopener noreferrer">前往扫码登录</a>`
+          );
+          return;
+        }
+        showFeedback("info", `<span>正在注入企业统一登录并进入「<strong>${esc(entryName)}</strong>」（办公网入口首次启动隧道约需数秒）...</span>`);
+        const launched = await fetchJsonWithTimeout(
+          activeBase + "/api/v1/workbench/enterprise/" + encodeURIComponent(entryId) + "/open",
+          { method: "POST" },
+          65000
+        );
+        if (launched.ok && launched.data && launched.data.opened) {
+          const modeLabel = launched.data.mode === "office_tunnel"
+            ? "办公网安全隧道 + 自动登录"
+            : (launched.data.mode === "wandou_token"
+                ? "本机直连 + 豌豆令牌免登"
+                : (launched.data.mode === "moma_app_cas"
+                    ? "本机直连 + TGC 换票免登"
+                    : "本机直连 + 自动登录"));
+          showFeedback(
+            "ok",
+            `<span>已直接进入「<strong>${esc(entryName)}</strong>」（${modeLabel}，已在工作台浏览器窗口中打开）。</span>` +
+            `<a class="btn sm" href="${esc(targetUrl)}" target="_blank" rel="noopener noreferrer">也在当前浏览器打开</a>`
+          );
+          return;
+        }
+        if (launched.status === 400 && launched.data?.detail?.message?.includes("not an allowlisted enterprise SSO entry")) {
+          const launcherPort = new URL(activeBase).port;
+          const otherWorkbench = [DATA.workbench?.launcher_base, DATA.workbench?.launcher_fallback_base]
+            .find(base => isValidLoopbackTarget(base) && new URL(base).port !== launcherPort);
+          const switchLink = otherWorkbench
+            ? `<a class="btn sm" href="${esc(otherWorkbench + "/docs/architecture-dashboard.html#ke-architecture")}">切换工作台</a>`
+            : "";
+          showFeedback(
+            "warn",
+            `<span>当前启动器尚未加载「<strong>${esc(entryName)}</strong>」，请从桌面重新打开管理工作台。</span>` + switchLink
+          );
+          return;
+        }
+        if (launched.status === 401) {
+          const loginHref = resolveLoginHref(activeBase, probed.status.login_path);
+          showFeedback(
+            "warn",
+            `<span>企业统一登录会话已失效，请先完成扫码登录后再直达「<strong>${esc(entryName)}</strong>」。</span>` +
+            `<span class="chip-row" style="margin-top:0;">` +
+            `<a class="btn sm" href="${esc(loginHref)}" target="_blank" rel="noopener noreferrer">前往扫码登录</a>` +
+            `<a class="btn sm" href="${esc(targetUrl)}" target="_blank" rel="noopener noreferrer">改用当前浏览器打开</a>` +
+            `</span>`
+          );
+          return;
+        }
+        const msg = launched.data?.detail?.message || ("HTTP " + launched.status);
+        showFeedback(
+          "warn",
+          `<span>「<strong>${esc(entryName)}</strong>」直达未完成（${esc(msg)}），请重试。</span>` +
+          `<a class="btn sm" href="${esc(targetUrl)}" target="_blank" rel="noopener noreferrer">在当前浏览器打开 ↗</a>`
+        );
+      } catch (_) {
+        showFeedback(
+          "warn",
+          `<span>「<strong>${esc(entryName)}</strong>」直达请求失败，请重试。</span>` +
+          `<a class="btn sm" href="${esc(targetUrl)}" target="_blank" rel="noopener noreferrer">在当前浏览器打开 ↗</a>`
+        );
+      } finally {
+        if (card) card.classList.remove("is-launching");
+      }
+    });
+  });
+
+  document.getElementById("keArchitectureSources").innerHTML = renderLinkList(architecture.sources);
+  document.getElementById("keSecuritySources").innerHTML = renderLinkList(security.sources);
+}
+
+function isValidLoopbackTarget(url) {
+  return typeof url === "string" && /^http:\/\/127\.0\.0\.1:\d+(?:\/[^?#]*)?(?:#[a-z-]+)?$/i.test(url);
+}
+
+function formatCrmSessionLabel(connState) {
+  if (connState === "ready") return { text: "CRM 已登录 (ready)", cls: "green" };
+  if (connState === "expiring") return { text: "CRM 即将续期 (expiring)", cls: "amber" };
+  if (connState === "auth_required") return { text: "CRM 需扫码登录", cls: "rose" };
+  return { text: "会话状态未知", cls: "muted" };
+}
+
+function resolveLiveViewTarget(viewKey) {
+  const spec = LIVE_VIEW_SPECS[viewKey];
+  const r = workbenchState.report?.resolved || null;
+  const manual = workbenchState.manualEmbedUrls[viewKey] || null;
+  if (!spec) return { reachable: false, url: null, viaProxy: false, modeText: "未知视图" };
+
+  if (viewKey === "archive") {
+    if (r?.crm_direct_base && isValidLoopbackTarget(r.crm_direct_base + spec.path)) {
+      return {
+        reachable: true,
+        url: r.crm_direct_base + spec.path,
+        viaProxy: false,
+        tone: "green",
+        modeText: `直连/隧道 ${r.crm_direct_base}${spec.path}（完整四源归档 + 双视觉）`,
+      };
+    }
+    if (r?.archive_embed_base && isValidLoopbackTarget(r.archive_embed_base + spec.path)) {
+      return {
+        reachable: true,
+        url: r.archive_embed_base + spec.path,
+        viaProxy: true,
+        tone: "amber",
+        modeText: `门店代理 ${r.archive_embed_base}${spec.path}（仅租/售与视觉，商办与客户地图受限）`,
+      };
+    }
+    if (manual && ALLOWED_FIXED_EMBED_URLS.has(manual)) {
+      return {
+        reachable: true,
+        url: manual,
+        viaProxy: false,
+        manual: true,
+        tone: "blue",
+        modeText: `手动加载固定地址 ${manual}`,
+      };
+    }
+    return {
+      reachable: false,
+      url: null,
+      fallbackUrl: spec.fixedPorts[0].url,
+      altFallbackUrl: spec.fixedPorts[1].url,
+      tone: "muted",
+      modeText: workbenchState.report ? "未检测到运行中的归档服务" : "尚未探测本机服务",
+    };
+  }
+
+  if (viewKey === "client-map") {
+    if (r?.client_map_admin_base && isValidLoopbackTarget(r.client_map_admin_base + spec.path)) {
+      return {
+        reachable: true,
+        url: r.client_map_admin_base + spec.path,
+        viaProxy: false,
+        tone: "green",
+        modeText: `本机隧道 ${r.client_map_admin_base}${spec.path}（管理员边界有效）`,
+      };
+    }
+    if (manual && spec.fixedPorts.some(item => item.url === manual)) {
+      return {
+        reachable: true,
+        url: manual,
+        viaProxy: false,
+        manual: true,
+        tone: "blue",
+        modeText: `手动加载本机隧道地址 ${manual}`,
+      };
+    }
+    return {
+      reachable: false,
+      url: null,
+      fallbackUrl: spec.fixedPorts[0].url,
+      altFallbackUrl: spec.fixedPorts[1].url,
+      proxyBlockedNote: Boolean(r?.store_media_base),
+      storeMediaBase: r?.store_media_base || null,
+      tone: r?.store_media_base ? "amber" : "muted",
+      modeText: workbenchState.report ? "未检测到 :8020 / :18020 本机隧道" : "尚未探测本机隧道",
+    };
+  }
+
+  if (viewKey === "crm-login") {
+    if (r?.crm_direct_base && isValidLoopbackTarget(r.crm_direct_base + spec.path)) {
+      return {
+        reachable: true,
+        url: r.crm_direct_base + spec.path,
+        viaProxy: false,
+        tone: "green",
+        modeText: `直连/隧道 ${r.crm_direct_base}${spec.path}`,
+      };
+    }
+    if (r?.crm_login_base && isValidLoopbackTarget(r.crm_login_base + spec.path)) {
+      return {
+        reachable: true,
+        url: r.crm_login_base + spec.path,
+        viaProxy: true,
+        tone: "amber",
+        modeText: `门店代理 ${r.crm_login_base}${spec.path}`,
+      };
+    }
+    if (manual && ALLOWED_FIXED_EMBED_URLS.has(manual)) {
+      return {
+        reachable: true,
+        url: manual,
+        viaProxy: false,
+        manual: true,
+        tone: "blue",
+        modeText: `手动加载固定地址 ${manual}`,
+      };
+    }
+    return {
+      reachable: false,
+      url: null,
+      fallbackUrl: spec.fixedPorts[0].url,
+      altFallbackUrl: spec.fixedPorts[1].url,
+      tone: "muted",
+      modeText: workbenchState.report ? "未检测到扫码登录后端" : "尚未探测本机服务",
+    };
+  }
+
+  if (viewKey === "store-media") {
+    if (r?.store_media_base && isValidLoopbackTarget(r.store_media_base + spec.path)) {
+      return {
+        reachable: true,
+        url: r.store_media_base + spec.path,
+        viaProxy: false,
+        tone: "green",
+        modeText: `门店后端 ${r.store_media_base}${spec.path}`,
+      };
+    }
+    if (manual && ALLOWED_FIXED_EMBED_URLS.has(manual)) {
+      return {
+        reachable: true,
+        url: manual,
+        viaProxy: false,
+        manual: true,
+        tone: "blue",
+        modeText: `手动加载固定地址 ${manual}`,
+      };
+    }
+    return {
+      reachable: false,
+      url: null,
+      fallbackUrl: spec.fixedPorts[0].url,
+      altFallbackUrl: spec.fixedPorts[1].url,
+      tone: "muted",
+      modeText: workbenchState.report ? "未检测到 :8010 / :8080 门店服务" : "尚未探测门店服务",
+    };
+  }
+
+  return { reachable: false, url: null, modeText: "未配置" };
+}
+
+function renderLivePanel(viewKey, { forceReload = false } = {}) {
+  const panel = document.getElementById("panel-" + viewKey);
+  const spec = LIVE_VIEW_SPECS[viewKey];
+  if (!panel || !spec) return;
+
+  if (!panel.querySelector(".wb-view-bar")) {
+    panel.innerHTML = `
+      <div class="wb-view-bar">
+        <div class="wb-view-meta">
+          <h2>${esc(spec.title)}</h2>
+          <span class="pill" id="wb-src-pill-${esc(viewKey)}"></span>
+          <span class="pill blue">${esc(spec.authBoundary)}</span>
+        </div>
+        <div class="top-actions">
+          <button class="btn sm" type="button" data-wb-reload="${esc(viewKey)}">重新检测并刷新</button>
+          <a class="btn sm" id="wb-ext-${esc(viewKey)}" target="_blank" rel="noopener noreferrer">新标签页独立打开 ↗</a>
+          <button class="btn sm" type="button" data-wb-goto="workbench">返回工作台首页</button>
+        </div>
+      </div>
+      <div class="notice-banner info" id="wb-notice-${esc(viewKey)}"></div>
+      <div id="wb-body-${esc(viewKey)}"></div>
+    `;
+  }
+
+  const target = resolveLiveViewTarget(viewKey);
+  const srcPill = document.getElementById("wb-src-pill-" + viewKey);
+  srcPill.className = "pill " + (target.tone || "muted");
+  srcPill.textContent = target.modeText;
+
+  const extLink = document.getElementById("wb-ext-" + viewKey);
+  const extUrl = target.url || target.fallbackUrl;
+  if (extUrl) {
+    extLink.href = extUrl;
+    extLink.style.display = "inline-flex";
+  } else {
+    extLink.removeAttribute("href");
+    extLink.style.display = "none";
+  }
+
+  const noticeEl = document.getElementById("wb-notice-" + viewKey);
+  const bodyEl = document.getElementById("wb-body-" + viewKey);
+
+  if (target.reachable && target.url) {
+    const warnings = [];
+    if (target.viaProxy) {
+      warnings.push("<strong>代理受限提示：</strong>当前通过门店代理访问，商办归档与客户地图管理不可用；完整能力请通过 <code>127.0.0.1:8020</code> 或 <code>18020</code> 隧道打开。");
+    }
+    if (viewKey === "store-media") {
+      const base = target.url.replace(/\/+$/, "");
+      warnings.push(
+        `快捷独立页（不占后台登录）：` +
+        `<a href="${esc(base)}/featured.html" target="_blank" rel="noopener noreferrer">精选大屏 ↗</a> · ` +
+        `<a href="${esc(base)}/display.html" target="_blank" rel="noopener noreferrer">门店轮播 ↗</a> · ` +
+        `<a href="${esc(base)}/roughcast.html" target="_blank" rel="noopener noreferrer">清水房浏览 ↗</a> · ` +
+        `<a href="${esc(base)}/roughcast-rank.html" target="_blank" rel="noopener noreferrer">清水房排名 ↗</a> · ` +
+        `<a href="${esc(base)}/score-review.html" target="_blank" rel="noopener noreferrer">清水房核分 ↗</a>`
+      );
+    }
+    warnings.push("已保留目标服务原生登录与会话隔离；若浏览器限制内嵌或显示空白，请点击右上角「新标签页独立打开 ↗」。");
+    noticeEl.className = "notice-banner " + (target.viaProxy ? "" : "info");
+    noticeEl.innerHTML = warnings.join(" ");
+
+    let frame = document.getElementById("wb-frame-" + viewKey);
+    if (!frame) {
+      bodyEl.innerHTML = `<div class="wb-frame-wrap"><iframe class="wb-frame" id="wb-frame-${esc(viewKey)}" title="${esc(spec.title)}"></iframe></div>`;
+      frame = document.getElementById("wb-frame-" + viewKey);
+    }
+    if (forceReload || frame.dataset.loadedSrc !== target.url) {
+      frame.dataset.loadedSrc = target.url;
+      frame.src = target.url;
+    }
+    return;
+  }
+
+  noticeEl.className = "notice-banner";
+  noticeEl.innerHTML = `<strong>服务未就绪或尚未检测：</strong>${esc(target.modeText)}。如服务已在外部启动，可点击下方固定本机入口直接打开或手动内嵌。`;
+
+  const proxyWarn = target.proxyBlockedNote
+    ? `<div class="notice-banner" style="margin-top:8px;"><strong>安全边界提醒：</strong>已检测到门店代理（<code>${esc(target.storeMediaBase)}</code>）在线，但客户地图管理严禁通过 <code>:8080/:8010/:18080</code> 代理访问或授权，必须使用本机 <code>127.0.0.1:8020</code> 或备用 <code>127.0.0.1:18020</code> 隧道。</div>`
+    : "";
+
+  const fixedButtons = spec.fixedPorts.map(fp =>
+    `<a class="btn sm" href="${esc(fp.url)}" target="_blank" rel="noopener noreferrer">独立打开 ${esc(fp.label)} ↗</a>` +
+    `<button class="btn sm" type="button" data-wb-force-view="${esc(viewKey)}" data-wb-force-url="${esc(fp.url)}">尝试工作台内加载 ${esc(fp.label)}</button>`
+  ).join("");
+
+  bodyEl.innerHTML = `
+    <div class="wb-offline-box">
+      <h3>${esc(spec.title)} · 当前未连接</h3>
+      <div class="card-note">${esc(spec.authBoundary)}</div>
+      ${proxyWarn}
+      <ul class="wb-cmd-list">
+        ${spec.commands.map(c => `<li><code>${esc(c)}</code></li>`).join("")}
+      </ul>
+      <div class="chip-row" style="margin-top:12px;">
+        <button class="btn sm primary" type="button" data-wb-reload="${esc(viewKey)}">重新检测服务状态</button>
+        ${fixedButtons}
+      </div>
+    </div>
+  `;
+}
+
+function renderWorkbench() {
+  const wbData = DATA.workbench || {};
+  const report = workbenchState.report;
+  const r = report?.resolved || null;
+  const ports = report?.ports || null;
+
+  const headerConn = document.getElementById("wbHeaderConnPill");
+  if (headerConn) {
+    if (report) {
+      const onlineCnt = Object.values(ports || {}).filter(p => p.reachable).length;
+      headerConn.className = "pill " + (onlineCnt > 0 ? "green" : "amber");
+      headerConn.textContent = `工作台服务在线 · 已发现 ${onlineCnt} 个本机端口`;
+    } else if (workbenchState.probeError) {
+      headerConn.className = "pill amber";
+      headerConn.textContent = isLoopbackHttpPage() ? "状态探测异常" : "离线文件模式 (:18025 未连接)";
+    } else {
+      headerConn.className = "pill";
+      headerConn.textContent = isLoopbackHttpPage() ? "正在检测本机服务..." : "离线文件模式 (点击检测)";
+    }
+  }
+
+  const probePill = document.getElementById("wbProbeTimePill");
+  if (probePill) {
+    if (workbenchState.probing) {
+      probePill.className = "pill blue";
+      probePill.textContent = "正在检测...";
+    } else if (report) {
+      probePill.className = "pill green";
+      probePill.textContent = "已检测 · " + (workbenchState.probedAt || "");
+    } else if (workbenchState.probeError) {
+      probePill.className = "pill amber";
+      probePill.textContent = workbenchState.probeError;
+    } else {
+      probePill.className = "pill";
+      probePill.textContent = "离线未探测";
+    }
+  }
+
+  const modeBanner = document.getElementById("wbModeBanner");
+  if (modeBanner) {
+    if (report) {
+      const crmBadge = r?.crm_direct_base
+        ? `CRM 隧道/直连就绪（<code>${esc(r.crm_direct_base)}</code>）`
+        : "CRM（:8020/:18020）未运行";
+      const storeBadge = r?.store_media_base
+        ? `门店就绪（<code>${esc(r.store_media_base)}</code>）`
+        : "门店（:8010/:8080/:18080）未运行";
+      modeBanner.className = "notice-banner info";
+      modeBanner.innerHTML =
+        `<strong>工作台在线：</strong><code>${esc(report.workbench?.base_url || getWorkbenchLauncherBase())}</code> · ` +
+        `${crmBadge} · ${storeBadge}。`;
+    } else {
+      modeBanner.className = "notice-banner";
+      modeBanner.innerHTML =
+        `<strong>${isLoopbackHttpPage() ? "本机探测未完成：" : "离线文件模式："}</strong>` +
+        `当前未连接本机工作台状态接口${workbenchState.probeError ? "（" + esc(workbenchState.probeError) + "）" : ""}。` +
+        `双击「项目架构看板」或运行 <code>scripts\\open_architecture_dashboard.ps1</code> 可自动托管并建立所需隧道，也可手动点击下方固定入口。`;
+    }
+  }
+
+  const crmSession = formatCrmSessionLabel(r?.crm_connection_state);
+  const launcherOnline = Boolean(report?.workbench?.reachable);
+  const wbPort = report?.workbench?.port || (isLoopbackHttpPage() ? window.location.port : "");
+  const wbPortLabel = wbPort ? `:${wbPort}` : ":18025 / :18026";
+  const storePortLabel = r?.store_media_kind === "proxy_8080"
+    ? ":8080"
+    : (r?.store_media_kind === "tunnel_18080" ? ":18080 (隧道)" : ":8010 / :8080 / :18080");
+  const statusCards = [
+    {
+      title: "统一入口 / 企业直达",
+      port: wbPortLabel,
+      ok: launcherOnline,
+      tone: launcherOnline ? "is-ok" : "is-muted",
+      badge: launcherOnline ? "在线" : (isLoopbackHttpPage() ? "未连接" : "离线文件"),
+      pillCls: launcherOnline ? "green" : "muted",
+      noteHtml: launcherOnline
+        ? '<a href="#ke-architecture" data-wb-goto="ke-architecture">打开企业系统架构查看登录状态</a>'
+        : "运行 scripts\\open_architecture_dashboard.ps1 启动",
+    },
+    {
+      title: "CRM / 归档与地图管理",
+      port: r?.crm_direct_kind === "fallback_18020" ? ":18020 (备用)" : ":8020 / :18020",
+      ok: Boolean(r?.crm_direct_base),
+      tone: r?.crm_direct_base ? "is-ok" : "is-muted",
+      badge: r?.crm_direct_base ? crmSession.text : (report ? "未启动" : "未检测"),
+      pillCls: r?.crm_direct_base ? crmSession.cls : "muted",
+      noteHtml: r?.crm_direct_base
+        ? esc(`当前使用 ${r.crm_direct_base}`)
+        : "运行 scripts\\open_archive_dashboard.ps1 或 start_crm_connector.ps1",
+    },
+    {
+      title: "门店内容发布与 RBAC",
+      port: storePortLabel,
+      ok: Boolean(r?.store_media_base),
+      tone: r?.store_media_base ? "is-ok" : "is-muted",
+      badge: r?.store_media_base ? "在线" : (report ? "未启动" : "未检测"),
+      pillCls: r?.store_media_base ? "green" : "muted",
+      noteHtml: r?.store_media_base
+        ? esc(`当前使用 ${r.store_media_base}${r.store_crm_proxy_ready ? " · 代理可达" : ""}`)
+        : "默认启动会自动尝试 :18080 隧道，或本机运行 start_store_media.ps1",
+    },
+    {
+      title: "客户找房地图（访客端）",
+      port: ":8030",
+      ok: Boolean(r?.client_map_public_base),
+      tone: r?.client_map_public_base ? "is-ok" : "is-muted",
+      badge: r?.client_map_public_base ? `在线 (${r.client_map_public_status || "ok"})` : (report ? "未启动" : "未检测"),
+      pillCls: r?.client_map_public_base ? "green" : "muted",
+      noteHtml: r?.client_map_public_base
+        ? "公开只读地图与 /s/{short_id} 就绪"
+        : "client_map_finder 未监听 :8030",
+    },
+    {
+      title: "产权证查档核验",
+      port: ":8000",
+      ok: Boolean(r?.property_verification_base),
+      tone: r?.property_verification_base ? "is-ok" : "is-muted",
+      badge: r?.property_verification_base ? "在线" : (report ? "未启动" : "未检测"),
+      pillCls: r?.property_verification_base ? "green" : "muted",
+      noteHtml: r?.property_verification_base
+        ? "OCR + 蓉e办核验服务在线"
+        : "property_verification 未监听 :8000",
+    },
+  ];
+
+  const statusGrid = document.getElementById("wbStatusGrid");
+  if (statusGrid) {
+    statusGrid.innerHTML = statusCards.map(c => `
+      <div class="wb-stat-card ${c.tone}">
+        <div class="wb-stat-head">
+          <span>${esc(c.title)}</span>
+          <span class="pill mono">${esc(c.port)}</span>
+        </div>
+        <div><span class="pill ${c.pillCls}">${esc(c.badge)}</span></div>
+        <div class="card-note">${c.noteHtml}</div>
+      </div>
+    `).join("");
+  }
+
+  const archiveTarget = resolveLiveViewTarget("archive");
+  const clientMapTarget = resolveLiveViewTarget("client-map");
+  const crmLoginTarget = resolveLiveViewTarget("crm-login");
+  const storeMediaTarget = resolveLiveViewTarget("store-media");
+
+  const adminCardsHtml = [
+    {
+      tab: "archive",
+      title: "房源归档与视觉识别监控台",
+      badge: archiveTarget.reachable ? (archiveTarget.viaProxy ? "代理仅租/售" : "四源就绪") : "未连接",
+      pillCls: archiveTarget.reachable ? (archiveTarget.viaProxy ? "amber" : "green") : "muted",
+      desc: "住宅租/售、商办租/售四条归档管线进度、失败重试明细及户型/实勘双视觉监控。",
+      url: archiveTarget.url || "http://127.0.0.1:8020/archive",
+      urlLabel: archiveTarget.url ? "独立打开 /archive ↗" : "独立打开 :8020/archive ↗",
+      primaryLabel: "切换归档监控",
+    },
+    {
+      tab: "client-map",
+      title: "客户地图管理",
+      badge: clientMapTarget.reachable ? "隧道已就绪" : "仅限 :8020/:18020",
+      pillCls: clientMapTarget.reachable ? "green" : "amber",
+      desc: "顾问定制短链、公开房源清单、宽表同步与防跳单短码反查（严格禁止走 :8080/:18080 代理）。",
+      url: clientMapTarget.url || "http://127.0.0.1:8020/archive#client-map",
+      urlLabel: clientMapTarget.url ? "独立打开 #client-map ↗" : "隧道地址 :8020#client-map ↗",
+      primaryLabel: "切换地图管理",
+    },
+    {
+      tab: "crm-login",
+      title: "CRM 员工扫码登录",
+      badge: r?.crm_direct_base ? crmSession.text : (crmLoginTarget.reachable ? "代理可用" : "本机认证"),
+      pillCls: r?.crm_direct_base ? crmSession.cls : (crmLoginTarget.reachable ? "amber" : "muted"),
+      desc: "员工企业账号二维码登录与会话状态检查，使用 Windows DPAPI 本地加密保存。",
+      url: crmLoginTarget.url || "http://127.0.0.1:8020/login",
+      urlLabel: crmLoginTarget.url ? "独立打开 /login ↗" : "独立打开 :8020/login ↗",
+      primaryLabel: "切换扫码登录",
+    },
+    {
+      tab: "store-media",
+      title: "门店内容发布与账号登录",
+      badge: storeMediaTarget.reachable ? "服务在线" : "未启动",
+      pillCls: storeMediaTarget.reachable ? "green" : "muted",
+      desc: "门店图片/视频播放清单管理、四级 RBAC 账号权限与门店范围管理（账号密码独立登录）。",
+      url: storeMediaTarget.url || "http://127.0.0.1:8010/",
+      urlLabel: storeMediaTarget.url ? "独立打开门店后台 ↗" : "独立打开 :8010/ ↗",
+      primaryLabel: "切换门店后台",
+    },
+    {
+      tab: "ke-architecture",
+      title: "项目架构 & ke.com 企业直达",
+      badge: `企业直达 ${report?.enterprise_launcher?.entry_count ?? 44} 项`,
+      pillCls: "blue",
+      desc: "本地 AST 架构全景、HTTP/MCP 目录与 ke.com 企业系统入口；打开企业系统架构查看登录状态。",
+      extraTabs: [
+        { tab: "overview", label: "架构全景" },
+        { tab: "ke-architecture", label: "企业系统架构" },
+        { tab: "ke-security", label: "企业安全检测" },
+        { tab: "apis", label: "HTTP/MCP" },
+      ],
+    },
+  ].map(item => {
+    const actions = item.extraTabs
+      ? item.extraTabs.map(t => `<button class="btn sm" type="button" data-wb-goto="${esc(t.tab)}">${esc(t.label)}</button>`).join("")
+      : `<button class="btn sm primary" type="button" data-wb-goto="${esc(item.tab)}">${esc(item.primaryLabel)}</button>` +
+        `<a class="btn sm" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.urlLabel)}</a>`;
+    return `
+      <article class="wb-entry-card is-admin">
+        <div>
+          <div class="wb-entry-head">
+            <h3>${esc(item.title)}</h3>
+            <span class="pill ${item.pillCls}">${esc(item.badge)}</span>
+          </div>
+          <p class="card-note" style="margin:6px 0 0;">${esc(item.desc)}</p>
+        </div>
+        <div class="wb-entry-actions">${actions}</div>
+      </article>`;
+  }).join("");
+
+  const adminGrid = document.getElementById("wbAdminGrid");
+  if (adminGrid) adminGrid.innerHTML = adminCardsHtml;
+
+  const storeBase = (r?.store_media_base || wbData.store_media_bases?.[0] || "http://127.0.0.1:8010").replace(/\/+$/, "");
+  const mapPublicBase = (r?.client_map_public_base || wbData.client_map_public_base || "http://127.0.0.1:8030").replace(/\/+$/, "");
+  const pvBase = (r?.property_verification_base || wbData.property_verification_base || "http://127.0.0.1:8000").replace(/\/+$/, "");
+
+  const visitorGrid = document.getElementById("wbVisitorGrid");
+  if (visitorGrid) {
+    visitorGrid.innerHTML = `
+      <article class="wb-entry-card is-visitor">
+        <div>
+          <div class="wb-entry-head">
+            <h3>客户地图找房 &amp; 对外分享</h3>
+          </div>
+          <p class="card-note" style="margin:6px 0 0;">公开只读客户找房地图（/map，零 CRM 凭证）；对外分享短链（/s/{short_id}）在「客户地图管理」中生成与预览。</p>
+        </div>
+        <div class="wb-entry-actions">
+          <a class="btn sm" href="${esc(mapPublicBase)}/map" target="_blank" rel="noopener noreferrer">打开客户地图 /map ↗</a>
+          <span class="pill ${r?.client_map_public_base ? "green" : "muted"}">${r?.client_map_public_base ? ":8030 在线" : ":8030 未启动"}</span>
+        </div>
+      </article>
+      <article class="wb-entry-card is-visitor">
+        <div>
+          <div class="wb-entry-head">
+            <h3>门店展示大屏 &amp; 清水房历史页面</h3>
+          </div>
+          <p class="card-note" style="margin:6px 0 0;">门店无文字轮播（/display.html?store_id=...）、社区精选（/featured.html）及清水房浏览、本地排名、核分页面，均不占用后台登录。</p>
+        </div>
+        <div class="wb-entry-actions">
+          <a class="btn sm" href="${esc(storeBase)}/featured.html" target="_blank" rel="noopener noreferrer">精选房源大屏 ↗</a>
+          <a class="btn sm" href="${esc(storeBase)}/display.html" target="_blank" rel="noopener noreferrer">门店轮播大屏 ↗</a>
+          <a class="btn sm" href="${esc(storeBase)}/roughcast.html" target="_blank" rel="noopener noreferrer">清水房浏览 ↗</a>
+          <a class="btn sm" href="${esc(storeBase)}/roughcast-rank.html" target="_blank" rel="noopener noreferrer">清水房排名 ↗</a>
+          <a class="btn sm" href="${esc(storeBase)}/score-review.html" target="_blank" rel="noopener noreferrer">清水房核分 ↗</a>
+          <span class="pill ${r?.store_media_base ? "green" : "muted"}">${esc(storeBase)}</span>
+        </div>
+      </article>
+      <article class="wb-entry-card is-visitor">
+        <div>
+          <div class="wb-entry-head">
+            <h3>不动产权证查档核验</h3>
+          </div>
+          <p class="card-note" style="margin:6px 0 0;">property_verification 免登录上传产权证 OCR 提取与政务查档核验独立入口（原件核验即删）。</p>
+        </div>
+        <div class="wb-entry-actions">
+          <a class="btn sm" href="${esc(pvBase)}/" target="_blank" rel="noopener noreferrer">打开产权核验 (:8000) ↗</a>
+          <span class="pill ${r?.property_verification_base ? "green" : "muted"}">${r?.property_verification_base ? ":8000 在线" : ":8000 未启动"}</span>
+        </div>
+      </article>
+    `;
+  }
+
+  const portsTable = document.getElementById("wbPortsTable");
+  if (portsTable) {
+    const portRows = [
+      {
+        port: wbPort ? `127.0.0.1:${wbPort}` : "127.0.0.1:18025 / 18026",
+        role: "工作台主入口 & 企业直达 launcher",
+        status: launcherOnline ? "在线" : (isLoopbackHttpPage() ? "未连接" : "离线文件模式"),
+        auth: "仅限真实 loopback listener 与同源访问",
+        cmd: wbData.startup_commands?.workbench || "scripts\\open_architecture_dashboard.ps1",
+      },
+      {
+        port: "127.0.0.1:8020 / 18020",
+        role: "crm_connector（归档监控 · 客户地图管理 · 扫码登录）",
+        status: ports?.crm_primary?.reachable ? ":8020 在线" : (ports?.crm_fallback?.reachable ? ":18020 备用隧道在线" : (report ? "未启动" : "未检测")),
+        auth: "员工扫码 DPAPI + 客户地图管理员令牌 / 回环直连",
+        cmd: wbData.startup_commands?.tunnel || "scripts\\open_archive_dashboard.ps1",
+      },
+      {
+        port: "127.0.0.1:8010 / 8080 / 18080",
+        role: "store_media（门店发布 · 大屏 · 仅租/售/登录代理）",
+        status: ports?.store_local?.reachable ? ":8010 在线" : (ports?.store_proxy?.reachable ? ":8080 在线" : (ports?.store_tunnel?.reachable ? ":18080 隧道在线" : (report ? "未启动" : "未检测"))),
+        auth: "门店账号密码 + 四级 RBAC（禁止代理客户地图管理）",
+        cmd: wbData.startup_commands?.store_local || "scripts\\start_store_media.ps1",
+      },
+      {
+        port: "127.0.0.1:8030",
+        role: "client_map_finder（访客地图找房 /map · 对外分享 /s/{id}）",
+        status: ports?.client_map_public?.reachable ? ":8030 在线" : (report ? "未启动" : "未检测"),
+        auth: "访客只读公开端（零 CRM 凭证、仅对外短码）",
+        cmd: wbData.startup_commands?.client_map || "uvicorn app.main:create_app --port 8030",
+      },
+      {
+        port: "127.0.0.1:8000",
+        role: "property_verification（产权证 OCR 与查档核验）",
+        status: ports?.property_verification?.reachable ? ":8000 在线" : (report ? "未启动" : "未检测"),
+        auth: "免登上传校验 + job_id 凭据",
+        cmd: wbData.startup_commands?.property_verification || "uvicorn app.main:create_app --port 8000",
+      },
+    ];
+    portsTable.innerHTML = `
+      <thead><tr><th>本机来源</th><th>职责与边界</th><th>检测状态</th><th>认证方式</th><th>启动 / 隧道脚本</th></tr></thead>
+      <tbody>${portRows.map(row => `
+        <tr>
+          <td class="mono">${esc(row.port)}</td>
+          <td>${esc(row.role)}</td>
+          <td><span class="pill ${row.status.includes("在线") ? "green" : "muted"}">${esc(row.status)}</span></td>
+          <td class="card-note">${esc(row.auth)}</td>
+          <td><code>${esc(row.cmd)}</code></td>
+        </tr>`).join("")}
+      </tbody>`;
+  }
+}
+
+async function probeWorkbenchServices({ force = false, silent = false } = {}) {
+  if (workbenchState.probing && !force) return;
+  workbenchState.probing = true;
+  if (!silent) renderWorkbench();
+
+  const endpoint = getWorkbenchLauncherBase() + "/api/v1/workbench/services/status";
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 5000);
+  try {
+    const resp = await fetch(endpoint, { method: "GET", cache: "no-store", signal: controller.signal });
+    if (resp.ok) {
+      const data = await resp.json();
+      if (data && typeof data === "object" && data.resolved) {
+        workbenchState.report = data;
+        workbenchState.probeError = null;
+        workbenchState.probedAt = new Date().toLocaleTimeString("zh-CN", { hour12: false });
+      } else {
+        workbenchState.report = null;
+        workbenchState.probeError = "状态接口响应格式异常";
+      }
+    } else {
+      workbenchState.report = null;
+      workbenchState.probeError = "服务状态接口返回 HTTP " + resp.status;
+    }
+  } catch (_) {
+    workbenchState.report = null;
+    workbenchState.probeError = "未连接到本机工作台检测服务";
+  } finally {
+    clearTimeout(timer);
+    workbenchState.probing = false;
+    renderWorkbench();
+    if (LIVE_VIEW_SPECS[state.tab]) {
+      renderLivePanel(state.tab);
+    }
+  }
+}
+
+function initInteractions() {
+  const tabs = Array.from(document.querySelectorAll(".tab-btn"));
+  tabs.forEach((btn, idx) => {
+    btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
+    btn.addEventListener("keydown", e => {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        const next = tabs[(idx + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length];
+        next.focus();
+        switchTab(next.getAttribute("data-tab"));
+      }
+    });
+  });
+
+  document.addEventListener("click", e => {
+    const gotoBtn = e.target.closest("[data-wb-goto]");
+    if (gotoBtn) {
+      switchTab(gotoBtn.getAttribute("data-wb-goto"));
+      return;
+    }
+    const reloadBtn = e.target.closest("[data-wb-reload]");
+    if (reloadBtn) {
+      const vk = reloadBtn.getAttribute("data-wb-reload");
+      probeWorkbenchServices({ force: true }).then(() => {
+        if (LIVE_VIEW_SPECS[vk]) renderLivePanel(vk, { forceReload: true });
+      });
+      return;
+    }
+    const forceBtn = e.target.closest("[data-wb-force-view]");
+    if (forceBtn) {
+      const vk = forceBtn.getAttribute("data-wb-force-view");
+      const url = forceBtn.getAttribute("data-wb-force-url");
+      if (LIVE_VIEW_SPECS[vk] && url && ALLOWED_FIXED_EMBED_URLS.has(url)) {
+        if (vk !== "client-map" || LIVE_VIEW_SPECS["client-map"].fixedPorts.some(item => item.url === url)) {
+          workbenchState.manualEmbedUrls[vk] = url;
+          renderLivePanel(vk, { forceReload: true });
+        }
+      }
+    }
+  });
+
+  document.getElementById("wbProbeAllBtn").addEventListener("click", () => probeWorkbenchServices({ force: true }));
+
+  window.addEventListener("popstate", () => {
+    const hashTab = (window.location.hash || "").slice(1) || "workbench";
+    switchTab(hashTab, { pushHistory: false });
+  });
+  window.addEventListener("hashchange", () => {
+    const hashTab = (window.location.hash || "").slice(1) || "workbench";
+    switchTab(hashTab, { pushHistory: false });
+  });
+
+  document.getElementById("jumpPrioritiesBtn").addEventListener("click", () => {
+    const firstImp = DATA.improvements.find(i => i.kind === "verified_issue");
+    jumpToImprovement(firstImp ? firstImp.id : null, true);
+  });
+  document.getElementById("railSeeAllBtn").addEventListener("click", () => jumpToImprovement(null, true));
+
+  ["capSearch", "capDomainFilter", "capServiceFilter", "capStatusFilter"].forEach(id => {
+    const el = document.getElementById(id);
+    el.addEventListener("input", renderCapabilities);
+    el.addEventListener("change", renderCapabilities);
+  });
+  document.getElementById("capExpandAllBtn").addEventListener("click", () => {
+    DATA.capabilities.forEach(c => state.expandedCaps.add(c.id));
+    renderCapabilities();
+  });
+  document.getElementById("capCollapseAllBtn").addEventListener("click", () => {
+    state.expandedCaps.clear();
+    renderCapabilities();
+  });
+
+  ["impSearch", "impKindFilter", "impPriorityFilter", "impNodeFilter"].forEach(id => {
+    const el = document.getElementById(id);
+    el.addEventListener("input", renderImprovements);
+    el.addEventListener("change", renderImprovements);
+  });
+
+  ["routeSearch", "serviceFilter", "methodFilter", "kindFilter", "mcpSearch", "mcpServiceFilter"].forEach(id => {
+    const el = document.getElementById(id);
+    el.addEventListener("input", renderApis);
+    el.addEventListener("change", renderApis);
+  });
+
+  const themeBtn = document.getElementById("themeToggle");
+  const applyTheme = t => {
+    document.documentElement.setAttribute("data-theme", t);
+    themeBtn.textContent = t === "dark" ? "切换浅色主题" : "切换深色主题";
+  };
+  try {
+    const saved = localStorage.getItem("beike_arch_theme");
+    if (saved === "light" || saved === "dark") applyTheme(saved);
+  } catch (_) {}
+  themeBtn.addEventListener("click", () => {
+    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    applyTheme(next);
+    try { localStorage.setItem("beike_arch_theme", next); } catch (_) {}
+  });
+
+  document.getElementById("printBtn").addEventListener("click", () => window.print());
+}
+
+renderHeaderAndFooter();
+buildArchSvg();
+renderDomainBar();
+selectNode("crm_connector");
+renderOverviewSideAndBottom();
+renderCapabilities();
+renderImprovements();
+renderPipelines();
+renderApis();
+renderGovernance();
+renderEnterpriseViews();
+renderWorkbench();
+initInteractions();
+{
+  const initialHash = (window.location.hash || "").slice(1);
+  if (initialHash && Object.prototype.hasOwnProperty.call(TAB_LABELS, initialHash)) {
+    switchTab(initialHash, { pushHistory: false });
+  } else {
+    switchTab("workbench", { pushHistory: false });
+  }
+  if (isLoopbackHttpPage()) {
+    probeWorkbenchServices({ silent: true });
+  }
+}
+</script>
+</body>
+</html>

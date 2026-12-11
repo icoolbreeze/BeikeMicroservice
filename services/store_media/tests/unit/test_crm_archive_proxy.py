@@ -42,3 +42,45 @@ def test_new_dashboard_timeout_is_504(tmp_path) -> None:
     with patch("app.main.urlopen", side_effect=TimeoutError("timed out")), TestClient(app) as client:
         response = client.get("/api/v1/archive/vision/status")
     assert response.status_code == 504
+
+
+def test_8080_never_proxies_client_map_admin_routes(tmp_path) -> None:
+    app = create_app(Settings(storage_dir=tmp_path, crm_connector_base_url="http://127.0.0.1:8020"))
+    with patch("app.main.urlopen") as mock_urlopen, TestClient(app) as client:
+        endpoints = (
+            ("GET", "/api/v1/archive/client-map/status"),
+            ("POST", "/api/v1/archive/client-map/rebuild-index"),
+            ("GET", "/api/v1/archive/client-map/collections"),
+            ("GET", "/api/v1/archive/client-map/collections/TEST1234/qr"),
+            ("POST", "/api/v1/archive/client-map/collections"),
+            ("PATCH", "/api/v1/archive/client-map/collections/ABCD2345"),
+            ("POST", "/api/v1/archive/client-map/resolve-codes"),
+        )
+        for method, path in endpoints:
+            resp = client.request(method, path)
+            assert resp.status_code in (404, 405), f"{method} {path} unexpectedly returned {resp.status_code}"
+        mock_urlopen.assert_not_called()
+
+
+
+def test_8080_never_proxies_live_map_routes(tmp_path) -> None:
+    app = create_app(Settings(storage_dir=tmp_path, crm_connector_base_url="http://127.0.0.1:8020"))
+    with patch("app.main.urlopen") as mock_urlopen, TestClient(app) as client:
+        routes = (
+            ("GET", "/api/v1/internal/live-map/health", None),
+            ("POST", "/api/v1/internal/live-map/bubbles", {"biz_type": "rental"}),
+            ("POST", "/api/v1/internal/live-map/listings", {"biz_type": "rental"}),
+            ("POST", "/api/v1/internal/live-map/detail", {"public_code": "CD-R-TEST1234"}),
+            ("POST", "/api/v1/internal/live-map/listings-by-codes", {"public_codes": ["CD-R-TEST1234"]}),
+            ("GET", "/api/v1/internal/live-map/suggest?q=test", None),
+        )
+        for method, path, payload in routes:
+            resp = (
+                client.request(method, path, json=payload)
+                if payload is not None
+                else client.request(method, path)
+            )
+            assert resp.status_code in (404, 405), (
+                f"Expected 404/405 for {method} {path}, got {resp.status_code}"
+            )
+        mock_urlopen.assert_not_called()

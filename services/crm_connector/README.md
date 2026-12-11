@@ -2,6 +2,10 @@
 
 员工专属的 CRM MCP Connector 服务。它将语义化的 CRM 查询工具与认证/会话提供器隔离，默认不包含任何真实凭据（Cookie、Token、Ticket、二维码 Payload、员工 UCID）。`Settings` 的默认 `crm_login_base` 等指向厂商公开 SSO 主机（`login.ke.com`、`lease-pz.link.lianjia.com`），属厂商公开域名而非部署机密；覆盖方式见 `.env.example` 中的 `CC_*` 变量。
 
+## 周边应用研究（2026-11-20）
+
+后续 Agent 涉及 Moma、豌豆或文案 App 时，先读 [凭证复用与只读接口研究总览](../../docs/ke-app-credential-reuse.md)。其中豌豆已用 CRM 的 `puzu_lease_token` 验证身份、客源、在售房源分页与单条回查；详见 [豌豆实测接口](docs/wandou-api-probe-2026-11-20.md)。文案 App 的匿名接口、CAS 登录及生成能力见 [实测记录](docs/moma-app-access-probe-2026-11-20.md)。研究不等于已实现生产 Adapter，不能据此停用现有云枢归档通道。
+
 ## 当前能力
 
 > **完整链路已于 2026-08-06 用真实扫码验证打通**：扫码登录 → CAS 双跳 bootstrap → 凭证入库 → `authorizedFetch` 业务调用 → TGC 无感刷新。
@@ -120,6 +124,26 @@ CC_RENTAL_ARCHIVE_ENABLED=0
 ## 买卖房源本地化（默认开启）
 
 与租赁归档并行的独立归档：**爬取范围与租赁本地化相同的 14 个区**（主城/近郊，外加天府新区、高新西、高新、天府新区南区，游标按同一顺序在这 14 区间循环），并同样跳过青白江、新津、都江堰、简阳、金堂、崇州、彭州、大邑、邛崃、蒲江这 10 个远郊区县；始终用 `vertical=all`（不限，绝不发 `gdiv_mt`）；价格是**总价万元**，上游固定每页 **30 行**（pageSize 被忽略、不发送）。某单元首页 `total > 1000`（与租赁列表同一深分页硬顶）即递归切分——先总价、再面积、最后室数——用尽切分维度仍超 1000 则只采可达的 1000 行且不做失效下架。独立 runner、SQLite（默认 `./run/sale_archive.sqlite3`，`CC_SALE_ARCHIVE_DB_PATH`）与游标，与租赁归档**共用同一个 CRM 账号**和 09:00–21:00 窗口及延迟/封顶默认值；HTTP 路由同构于 `/api/v1/archive/sale/`（status/tick/listings/listings/{id}）。
+
+## 商办（商铺 / 写字楼）本地化（默认关闭）
+
+现有生产环境已于 2026-12-01 完成真实采集、模型和页面验收并显式启用，与住宅归档联合运行；通用配置默认值仍为关闭。详见 [上线记录](../../docs/commercial-archive-deployment-2026-12-01.md)。
+
+商办入口为 `listing-de.ke.com`（别名 `zhenzhu.ke.com`），与住宅租售完全分离，默认关闭（`CC_COMMERCIAL_RENTAL_ARCHIVE_ENABLED=0`、`CC_COMMERCIAL_SALE_ARCHIVE_ENABLED=0`），新安装环境完成真实小样本验收后再显式开启：
+
+- **默认真实契约与全城分页**：默认内置真实契约（无需用户手填商业 API JSON），按 `del_type` 四组合枚举（`13` 办公出租、`14` 办公出售、`15` 商铺出租、`16` 商铺出售）通过 `GET /api/pc/kemis/pc/house/list`（`city_id=510100`、`del_type[0]`、`page`、`page_count=50`、`status=1`）全城按物业类型完整分页；因上游 `dict/listForIndex` 实测返回北京地区且未证明商办存在 1000 条硬顶，默认不复用住宅 14 区与 1000 上限。详情与图片联动 `GET /api/pc/delegate/basic/info` 与 `GET /api/pc/prospect/detail/info`（按 `housedel_code` + `del_type`，保留结构化 ID 与实勘/户型图区分）。
+- **采集时段复核（2026-12-02）**：上游超过 1,000 条后会重复最后可达页；前述高页码 HTTP 成功不代表独立记录。已补充 total_price[0]（元）与 area[0]（㎡）闭区间自适应分段；父分段标记 partial 且禁止下架，叶分段仍通过完整性检查。详细记录见 [运行期复核](../../docs/commercial-runtime-window-2026-12-01.md)。
+- **双库隔离与防误下架**：`commercial_rental_archive.sqlite3`（`CC_COMMERCIAL_RENTAL_ARCHIVE_DB_PATH`）与 `commercial_sale_archive.sqlite3`（`CC_COMMERCIAL_SALE_ARCHIVE_DB_PATH`）通过 `trade_type`、`property_type`、`del_type` 和组合主键（如 `rental:office:<housedel_code>`）严格区分；遇提前空页、重复页、total 变化、唯一 ID 少于 total、触及可选扫描上限或重启续扫时自动标记 `partial` 并禁止误下架，遇 HTTP 429 按指数退避暂停。
+- **鉴权与隐私脱敏边界**：`crep-listing-token` / `de_*` Cookie 严格隔离于商办域，按需内存换票并在遇 `100302` / `10030201` 时受控清商业缓存重换一次，不吊销健康主 CRM 会话；身份 ID 与已验证媒体 URL 免于手机号正则破坏，白名单剥离员工信息与具体楼层/门牌号，仅保留粗楼层/总楼层。
+- **HTTP / 看板入口**：`/api/v1/archive/commercial_rental/{status,tick,listings,listings/{id},dashboard,issues}`、`/api/v1/archive/commercial_sale/{...}` 及 `/archive` 看板「商办租赁」「商办买卖」页签。
+- **双视觉通道接入**：`archive_vision`（户型图分类/OCR，`biz="commercial_rental"` / `"commercial_sale"`）与 `archive_photo_vision`（实拍特征提取）均支持传入 `--commercial-rental-db` 与 `--commercial-sale-db`，并在 `/api/v1/archive/vision/status` 按实际已配置源展示明细。
+
+启用及运行示例（仅在真实契约与小样本验收通过后执行）：
+
+```powershell
+python -m app.application.archive_vision --rental-db ./run/rental_archive.sqlite3 --sale-db ./run/sale_archive.sqlite3 --commercial-rental-db ./run/commercial_rental_archive.sqlite3 --commercial-sale-db ./run/commercial_sale_archive.sqlite3 --vision-db ./run/archive_vision.sqlite3 --backfill --limit 20
+python -m app.application.archive_photo_vision --rental-db ./run/rental_archive.sqlite3 --sale-db ./run/sale_archive.sqlite3 --commercial-rental-db ./run/commercial_rental_archive.sqlite3 --commercial-sale-db ./run/commercial_sale_archive.sqlite3 --vision-db ./run/archive_vision.sqlite3 --backfill --limit 20
+```
 
 ## 归档视觉持续处理（archive_vision）
 
@@ -254,3 +278,9 @@ api -> application -> domain <- infrastructure
 详细架构与实施计划见 [`docs/personal-crm-mcp-connector-plan.md`](../../docs/personal-crm-mcp-connector-plan.md)。
 
 认证流程实测结果与协议固化见 [`docs/crm-auth-flow-analysis.md`](../../docs/crm-auth-flow-analysis.md)：覆盖 `authentication/initialize`、`qrcode/query`（CREATED→BINDING→CONFIRMED→EXPIRED 状态机）、CONFIRMED 后 `lease-pz.link.lianjia.com/login?...&ticket=...` 的 cookie 注入、业务域受控路由 `GET /api/houseList/search/pc/list` 的请求与响应契约。该文档不含任何真实凭据，是后续 `CredentialBootstrapProvider`、`SessionProvider.authorizedFetch`、CRM HTTP Adapter 实现的事基准。
+
+## 2026-12-02 持续运行复核
+
+商办分段与四源视觉持续运行已复核。统计接口的聚合快照采用 15 秒 TTL、按数据库与来源身份隔离、过期异步刷新和并发去重；computed_at 保留聚合统计时间，stale/refreshing/snapshot_age_seconds 表示当前快照状态，心跳与运行状态每次请求实时读取。首次没有快照时仍同步聚合。替换或移除数据库、切换来源或模型配置会隔离缓存。
+
+正式图片下载器保留 JPEG 原始行为，新增静态 PNG 解码并转为模型使用的 JPEG；透明区域铺白，尺寸最多 2048 像素，源文件/输出最多 5 MiB、解码像素最多 2500 万，损坏或动画输入拒绝。详见 [持续运行复核](../../docs/commercial-cache-png-acceptance-2026-12-02.md)。

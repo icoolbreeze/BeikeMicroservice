@@ -1,0 +1,86 @@
+{
+  "result": "diagnostic",
+  "media": [
+    {
+      "kind": "floor_plan",
+      "host": "p.ke.com",
+      "suffix": ".jpg",
+      "path_segment_lengths": [
+        2,
+        6,
+        17,
+        45
+      ],
+      "query_keys": [],
+      "normalization_changed": false,
+      "default": {
+        "error": "download_http_404"
+      },
+      "probes": [
+        {
+          "candidate": "original",
+          "status": 200,
+          "type": "image/jpeg",
+          "bytes": 133529,
+          "jpeg": true,
+          "png": false,
+          "webp": false
+        },
+        {
+          "candidate": "canonical",
+          "status": 200,
+          "type": "image/jpeg",
+          "bytes": 133529,
+          "jpeg": true,
+          "png": false,
+          "webp": false
+        },
+        {
+          "candidate": "thumbnail",
+          "status": 404
+        }
+      ]
+    },
+    {
+      "kind": "real_photo",
+      "host": "p.ke.com",
+      "suffix": ".jpg",
+      "path_segment_lengths": [
+        2,
+        6,
+        17,
+        45
+      ],
+      "query_keys": [],
+      "normalization_changed": false,
+      "default": {
+        "error": "download_http_404"
+      },
+      "probes": [
+        {
+          "candidate": "original",
+          "status": 200,
+          "type": "image/jpeg",
+          "bytes": 130055,
+          "jpeg": true,
+          "png": false,
+          "webp": false
+        },
+        {
+          "candidate": "canonical",
+          "status": 200,
+          "type": "image/jpeg",
+          "bytes": 130055,
+          "jpeg": true,
+          "png": false,
+          "webp": false
+        },
+        {
+          "candidate": "thumbnail",
+          "status": 404
+        }
+      ]
+    }
+  ],
+  "source_tree_sha256": "45bc8add9371e61995381b662c9ad46592d0c44137ec824c7ba794463785bc3c"
+}

@@ -1,0 +1,338 @@
+{
+  "tag": "commercial-live-20261202T072548Z-53506046ef",
+  "since_utc": "2026-12-02T07:29:52.258553+00:00",
+  "time_utc": "2026-12-02T07:33:14.447241+00:00",
+  "time_shanghai": "2026-12-02T15:33:14.447330+08:00",
+  "sources": {
+    "rental": {
+      "total": 196544,
+      "complete": 195822,
+      "inactive": 95586,
+      "today_counters": [
+        {
+          "local_date": "2026-12-02",
+          "request_count": 8824,
+          "detail_count": 3103
+        }
+      ],
+      "recent_calls": [
+        {
+          "kind": "list",
+          "status": "ok",
+          "count": 2,
+          "latest": "2026-12-02T07:32:12.602326+00:00"
+        },
+        {
+          "kind": "redirect",
+          "status": "ok",
+          "count": 51,
+          "latest": "2026-12-02T07:33:13.984369+00:00"
+        },
+        {
+          "kind": "tuoguan",
+          "status": "ok",
+          "count": 50,
+          "latest": "2026-12-02T07:33:11.522118+00:00"
+        }
+      ]
+    },
+    "sale": {
+      "total": 228799,
+      "complete": 228781,
+      "inactive": 0,
+      "today_counters": [
+        {
+          "local_date": "2026-12-02",
+          "request_count": 17223,
+          "detail_count": 2446
+        }
+      ],
+      "recent_calls": [
+        {
+          "kind": "detail",
+          "status": "ok",
+          "count": 168,
+          "latest": "2026-12-02T07:33:14.690386+00:00"
+        },
+        {
+          "kind": "list",
+          "status": "ok",
+          "count": 2,
+          "latest": "2026-12-02T07:32:12.017406+00:00"
+        }
+      ]
+    },
+    "commercial_rental": {
+      "total": 2158,
+      "complete": 2158,
+      "inactive": 0,
+      "today_counters": [
+        {
+          "local_date": "2026-12-02",
+          "request_count": 2468,
+          "detail_count": 2216
+        }
+      ],
+      "recent_calls": [
+        {
+          "kind": "detail",
+          "status": "ok",
+          "count": 1,
+          "latest": "2026-12-02T07:30:06.260517+00:00"
+        },
+        {
+          "kind": "list",
+          "status": "ok",
+          "count": 10,
+          "latest": "2026-12-02T07:31:21.930465+00:00"
+        }
+      ],
+      "property_types": {
+        "office": 1145,
+        "shop": 1013
+      },
+      "runs_since_fix": [],
+      "cursor": [
+        {
+          "property_type": "shop",
+          "price_band": "0-5005",
+          "area_band": null,
+          "page": 7,
+          "consecutive_errors": 0,
+          "paused_until": null,
+          "updated_at": "2026-12-02T07:31:21.194159+00:00"
+        }
+      ]
+    },
+    "commercial_sale": {
+      "total": 2062,
+      "complete": 2055,
+      "inactive": 0,
+      "today_counters": [
+        {
+          "local_date": "2026-12-02",
+          "request_count": 2342,
+          "detail_count": 2067
+        }
+      ],
+      "recent_calls": [
+        {
+          "kind": "detail",
+          "status": "ok",
+          "count": 17,
+          "latest": "2026-12-02T07:33:13.017405+00:00"
+        },
+        {
+          "kind": "list",
+          "status": "ok",
+          "count": 10,
+          "latest": "2026-12-02T07:31:23.452829+00:00"
+        }
+      ],
+      "property_types": {
+        "office": 1029,
+        "shop": 1033
+      },
+      "runs_since_fix": [
+        {
+          "status": "RUNNING",
+          "coverage_status": null,
+          "abort_reason": null,
+          "count": 1,
+          "max_pages": 5,
+          "max_items": 250
+        }
+      ],
+      "cursor": [
+        {
+          "property_type": "office",
+          "price_band": "0-600000",
+          "area_band": null,
+          "page": 6,
+          "consecutive_errors": 0,
+          "paused_until": null,
+          "updated_at": "2026-12-02T07:33:05.320100+00:00"
+        }
+      ]
+    }
+  },
+  "vision": {
+    "listing_vision": [
+      {
+        "biz": "commercial_rental",
+        "total": 221,
+        "latest": "2026-12-02T01:04:32.636600+00:00",
+        "updated_since_fix": 0
+      },
+      {
+        "biz": "commercial_sale",
+        "total": 222,
+        "latest": "2026-12-02T01:03:05.170540+00:00",
+        "updated_since_fix": 0
+      },
+      {
+        "biz": "rent",
+        "total": 111103,
+        "latest": "2026-12-02T07:33:12.631718+00:00",
+        "updated_since_fix": 39
+      },
+      {
+        "biz": "sale",
+        "total": 208104,
+        "latest": "2026-12-02T07:33:12.549567+00:00",
+        "updated_since_fix": 83
+      }
+    ],
+    "listing_photo_vision": [
+      {
+        "biz": "commercial_rental",
+        "total": 121,
+        "latest": "2026-12-02T07:33:12.937417+00:00",
+        "updated_since_fix": 11
+      },
+      {
+        "biz": "commercial_sale",
+        "total": 111,
+        "latest": "2026-12-02T07:33:07.122470+00:00",
+        "updated_since_fix": 11
+      },
+      {
+        "biz": "rent",
+        "total": 5960,
+        "latest": "2026-12-02T07:33:07.143051+00:00",
+        "updated_since_fix": 6
+      },
+      {
+        "biz": "sale",
+        "total": 13512,
+        "latest": "2026-12-02T07:33:12.916754+00:00",
+        "updated_since_fix": 11
+      }
+    ],
+    "image_observation": [],
+    "photo_observation": [
+      {
+        "biz": "commercial_sale",
+        "status": "ok",
+        "model_id": "doubao-seed-1.6-251015",
+        "count": 26,
+        "latest": "2026-12-02T07:32:53.000167+00:00"
+      }
+    ]
+  },
+  "services": {
+    "crm-connector.service": {
+      "MainPID": "812628",
+      "NRestarts": "0",
+      "ActiveState": "active",
+      "SubState": "running",
+      "same_release": true,
+      "journal_errors": 0
+    },
+    "archive-vision.service": {
+      "MainPID": "812630",
+      "NRestarts": "0",
+      "ActiveState": "active",
+      "SubState": "running",
+      "same_release": true,
+      "journal_errors": 0
+    },
+    "archive-photo-vision.service": {
+      "MainPID": "812632",
+      "NRestarts": "0",
+      "ActiveState": "active",
+      "SubState": "running",
+      "same_release": true,
+      "journal_errors": 0
+    }
+  },
+  "vision_progress": {
+    "listing_vision": {
+      "commercial_rental": {
+        "before_total": 121,
+        "added_since_cutover": 100,
+        "fresh_image_label_summaries": 0
+      },
+      "commercial_sale": {
+        "before_total": 100,
+        "added_since_cutover": 122,
+        "fresh_image_label_summaries": 0
+      }
+    },
+    "listing_photo_vision": {
+      "commercial_rental": {
+        "before_total": 121,
+        "added_since_cutover": 0,
+        "fresh_image_label_summaries": 11
+      },
+      "commercial_sale": {
+        "before_total": 100,
+        "added_since_cutover": 11,
+        "fresh_image_label_summaries": 11
+      }
+    }
+  },
+  "vision_http": [
+    {
+      "http": 200,
+      "seconds": 2.607,
+      "businesses": {
+        "rental": {
+          "stored_listing_results": 96466,
+          "source_without_summary": 4492,
+          "photo_results_count": 4930
+        },
+        "sale": {
+          "stored_listing_results": 208105,
+          "source_without_summary": 20694,
+          "photo_results_count": 11879
+        },
+        "commercial_rental": {
+          "stored_listing_results": 226,
+          "source_without_summary": 1932,
+          "photo_results_count": 44
+        },
+        "commercial_sale": {
+          "stored_listing_results": 227,
+          "source_without_summary": 1835,
+          "photo_results_count": 23
+        }
+      }
+    },
+    {
+      "http": 200,
+      "seconds": 2.594,
+      "businesses": {
+        "rental": {
+          "stored_listing_results": 96466,
+          "source_without_summary": 4492,
+          "photo_results_count": 4930
+        },
+        "sale": {
+          "stored_listing_results": 208105,
+          "source_without_summary": 20694,
+          "photo_results_count": 11879
+        },
+        "commercial_rental": {
+          "stored_listing_results": 227,
+          "source_without_summary": 1931,
+          "photo_results_count": 44
+        },
+        "commercial_sale": {
+          "stored_listing_results": 228,
+          "source_without_summary": 1834,
+          "photo_results_count": 23
+        }
+      }
+    }
+  ],
+  "checks": {
+    "three_services_healthy": true,
+    "four_sources_make_requests": true,
+    "commercial_no_failed_details": true,
+    "listing_vision_commercial_fresh": true,
+    "listing_photo_vision_commercial_fresh": true,
+    "vision_http_responsive": true
+  },
+  "result": "passed"
+}

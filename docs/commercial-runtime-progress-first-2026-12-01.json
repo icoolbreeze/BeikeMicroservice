@@ -1,0 +1,294 @@
+{
+  "tag": "commercial-live-20261202T072548Z-53506046ef",
+  "since_utc": "2026-12-02T07:29:52.258553+00:00",
+  "time_utc": "2026-12-02T07:31:05.748119+00:00",
+  "time_shanghai": "2026-12-02T15:31:05.748262+08:00",
+  "sources": {
+    "rental": {
+      "total": 196544,
+      "complete": 195822,
+      "inactive": 95587,
+      "today_counters": [
+        {
+          "local_date": "2026-12-02",
+          "request_count": 8762,
+          "detail_count": 3073
+        }
+      ],
+      "recent_calls": [
+        {
+          "kind": "redirect",
+          "status": "ok",
+          "count": 20,
+          "latest": "2026-12-02T07:31:03.537733+00:00"
+        },
+        {
+          "kind": "tuoguan",
+          "status": "ok",
+          "count": 20,
+          "latest": "2026-12-02T07:31:04.599944+00:00"
+        }
+      ]
+    },
+    "sale": {
+      "total": 228775,
+      "complete": 228768,
+      "inactive": 0,
+      "today_counters": [
+        {
+          "local_date": "2026-12-02",
+          "request_count": 17129,
+          "detail_count": 2433
+        }
+      ],
+      "recent_calls": [
+        {
+          "kind": "detail",
+          "status": "ok",
+          "count": 75,
+          "latest": "2026-12-02T07:31:13.003723+00:00"
+        }
+      ]
+    },
+    "commercial_rental": {
+      "total": 2158,
+      "complete": 2158,
+      "inactive": 0,
+      "today_counters": [
+        {
+          "local_date": "2026-12-02",
+          "request_count": 2468,
+          "detail_count": 2216
+        }
+      ],
+      "recent_calls": [
+        {
+          "kind": "detail",
+          "status": "ok",
+          "count": 1,
+          "latest": "2026-12-02T07:30:06.260517+00:00"
+        },
+        {
+          "kind": "list",
+          "status": "ok",
+          "count": 10,
+          "latest": "2026-12-02T07:31:21.930465+00:00"
+        }
+      ],
+      "property_types": {
+        "office": 1145,
+        "shop": 1013
+      },
+      "runs_since_fix": [],
+      "cursor": [
+        {
+          "property_type": "shop",
+          "price_band": "0-5005",
+          "area_band": null,
+          "page": 7,
+          "consecutive_errors": 0,
+          "paused_until": null,
+          "updated_at": "2026-12-02T07:31:21.194159+00:00"
+        }
+      ]
+    },
+    "commercial_sale": {
+      "total": 2062,
+      "complete": 2038,
+      "inactive": 0,
+      "today_counters": [
+        {
+          "local_date": "2026-12-02",
+          "request_count": 2325,
+          "detail_count": 2050
+        }
+      ],
+      "recent_calls": [
+        {
+          "kind": "list",
+          "status": "ok",
+          "count": 10,
+          "latest": "2026-12-02T07:31:23.452829+00:00"
+        }
+      ],
+      "property_types": {
+        "office": 1029,
+        "shop": 1033
+      },
+      "runs_since_fix": [
+        {
+          "status": "RUNNING",
+          "coverage_status": null,
+          "abort_reason": null,
+          "count": 1,
+          "max_pages": 5,
+          "max_items": 250
+        }
+      ],
+      "cursor": [
+        {
+          "property_type": "office",
+          "price_band": "0-600000",
+          "area_band": null,
+          "page": 6,
+          "consecutive_errors": 0,
+          "paused_until": null,
+          "updated_at": "2026-12-02T07:31:22.686246+00:00"
+        }
+      ]
+    }
+  },
+  "vision": {
+    "listing_vision": [
+      {
+        "biz": "commercial_rental",
+        "total": 171,
+        "latest": "2026-12-02T01:04:32.636600+00:00",
+        "updated_since_fix": 0
+      },
+      {
+        "biz": "commercial_sale",
+        "total": 172,
+        "latest": "2026-12-02T01:03:05.170540+00:00",
+        "updated_since_fix": 0
+      },
+      {
+        "biz": "rent",
+        "total": 111098,
+        "latest": "2026-12-02T07:31:19.401791+00:00",
+        "updated_since_fix": 14
+      },
+      {
+        "biz": "sale",
+        "total": 208094,
+        "latest": "2026-12-02T07:31:24.350434+00:00",
+        "updated_since_fix": 35
+      }
+    ],
+    "listing_photo_vision": [
+      {
+        "biz": "commercial_rental",
+        "total": 121,
+        "latest": "2026-12-02T07:31:20.709081+00:00",
+        "updated_since_fix": 5
+      },
+      {
+        "biz": "commercial_sale",
+        "total": 105,
+        "latest": "2026-12-02T07:31:13.543291+00:00",
+        "updated_since_fix": 5
+      },
+      {
+        "biz": "rent",
+        "total": 5960,
+        "latest": "2026-12-02T07:30:38.603980+00:00",
+        "updated_since_fix": 3
+      },
+      {
+        "biz": "sale",
+        "total": 13511,
+        "latest": "2026-12-02T07:31:20.629465+00:00",
+        "updated_since_fix": 5
+      }
+    ],
+    "image_observation": [],
+    "photo_observation": [
+      {
+        "biz": "commercial_sale",
+        "status": "ok",
+        "model_id": "doubao-seed-1.6-251015",
+        "count": 11,
+        "latest": "2026-12-02T07:31:08.171763+00:00"
+      }
+    ]
+  },
+  "services": {
+    "crm-connector.service": {
+      "MainPID": "812628",
+      "NRestarts": "0",
+      "ActiveState": "active",
+      "SubState": "running",
+      "same_release": true,
+      "journal_errors": 0
+    },
+    "archive-vision.service": {
+      "MainPID": "812630",
+      "NRestarts": "0",
+      "ActiveState": "active",
+      "SubState": "running",
+      "same_release": true,
+      "journal_errors": 0
+    },
+    "archive-photo-vision.service": {
+      "MainPID": "812632",
+      "NRestarts": "0",
+      "ActiveState": "active",
+      "SubState": "running",
+      "same_release": true,
+      "journal_errors": 0
+    }
+  },
+  "vision_http": [
+    {
+      "http": 200,
+      "seconds": 2.791,
+      "businesses": {
+        "rental": {
+          "stored_listing_results": 96460,
+          "source_without_summary": 4497,
+          "photo_results_count": 4930
+        },
+        "sale": {
+          "stored_listing_results": 208094,
+          "source_without_summary": 20681,
+          "photo_results_count": 11878
+        },
+        "commercial_rental": {
+          "stored_listing_results": 179,
+          "source_without_summary": 1979,
+          "photo_results_count": 44
+        },
+        "commercial_sale": {
+          "stored_listing_results": 180,
+          "source_without_summary": 1882,
+          "photo_results_count": 20
+        }
+      }
+    },
+    {
+      "http": 200,
+      "seconds": 2.623,
+      "businesses": {
+        "rental": {
+          "stored_listing_results": 96461,
+          "source_without_summary": 4496,
+          "photo_results_count": 4930
+        },
+        "sale": {
+          "stored_listing_results": 208094,
+          "source_without_summary": 20681,
+          "photo_results_count": 11878
+        },
+        "commercial_rental": {
+          "stored_listing_results": 179,
+          "source_without_summary": 1979,
+          "photo_results_count": 44
+        },
+        "commercial_sale": {
+          "stored_listing_results": 180,
+          "source_without_summary": 1882,
+          "photo_results_count": 20
+        }
+      }
+    }
+  ],
+  "checks": {
+    "three_services_healthy": true,
+    "four_sources_make_requests": true,
+    "commercial_no_failed_details": true,
+    "listing_vision_commercial_fresh": false,
+    "listing_photo_vision_commercial_fresh": true,
+    "vision_http_responsive": true
+  },
+  "result": "pending_or_failed"
+}

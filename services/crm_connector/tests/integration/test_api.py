@@ -901,3 +901,101 @@ def test_open_rental_workbench_uses_injected_opener(tmp_path) -> None:
     assert "ke.com/zufang" not in body["url"]
     assert opener.ids == ["106106022223"]
 
+
+
+def test_enterprise_workbench_status_and_open_endpoints(tmp_path) -> None:
+    from app.application.enterprise_entries import resolve_enterprise_entry
+
+    session = StubSession()
+    app, client = _wired_app(session, tmp_path)
+
+    status_resp = client.get("/api/v1/workbench/enterprise/status")
+    assert status_resp.status_code == 200
+    status_body = status_resp.json()
+    assert status_body["available"] is True
+    assert status_body["authenticated"] is False
+    assert status_body["entry_count"] == 45
+
+    bad_resp = client.post("/api/v1/workbench/enterprise/not_a_real_entry/open")
+    assert bad_resp.status_code == 400
+    assert bad_resp.json()["detail"]["code"] == "CRM_UPSTREAM_INVALID_INPUT"
+
+    unauth_resp = client.post("/api/v1/workbench/enterprise/moma_main/open")
+    assert unauth_resp.status_code == 401
+    assert unauth_resp.json()["detail"]["code"] == "CRM_AUTH_REQUIRED"
+
+    class FakeEnterpriseOpener:
+        def __init__(self) -> None:
+            self.entry_ids: list[str] = []
+
+        def enterprise_status(self) -> dict:
+            return {
+                "available": True,
+                "authenticated": True,
+                "has_sso_ticket": True,
+                "state": "ready",
+                "entry_count": 45,
+                "login_path": "/login",
+            }
+
+        def open_enterprise_entry(self, entry_id: str):
+            entry = resolve_enterprise_entry(entry_id)
+            self.entry_ids.append(entry.entry_id)
+            return entry, entry.url
+
+    fake = FakeEnterpriseOpener()
+    app.state.crm_workbench_opener = fake
+
+    ready_resp = client.get("/api/v1/workbench/enterprise/status")
+    assert ready_resp.status_code == 200
+    assert ready_resp.json()["authenticated"] is True
+
+    open_resp = client.post("/api/v1/workbench/enterprise/moma_main/open")
+    assert open_resp.status_code == 200
+    body = open_resp.json()
+    assert body["opened"] is True
+    assert body["entry_id"] == "moma_main"
+    assert body["name"] == "Moma 主站"
+    assert body["url"].endswith("/nchat")
+    assert fake.entry_ids == ["moma_main"]
+
+
+def test_enterprise_workbench_cors_is_strictly_local_scoped(tmp_path) -> None:
+    session = StubSession()
+    _app, client = _wired_app(session, tmp_path)
+
+    opt_null = client.options(
+        "/api/v1/workbench/enterprise/moma_main/open",
+        headers={
+            "Origin": "null",
+            "Access-Control-Request-Method": "POST",
+            "Access-Control-Request-Private-Network": "true",
+        },
+    )
+    assert opt_null.status_code == 204
+    assert opt_null.headers.get("access-control-allow-origin") == "null"
+    assert opt_null.headers.get("access-control-allow-private-network") == "true"
+    assert "access-control-allow-credentials" not in opt_null.headers
+
+    get_loopback = client.get(
+        "/api/v1/workbench/enterprise/status",
+        headers={"Origin": "http://127.0.0.1:8080"},
+    )
+    assert get_loopback.status_code == 200
+    assert get_loopback.headers.get("access-control-allow-origin") == "http://127.0.0.1:8080"
+    assert "Origin" in get_loopback.headers.get("vary", "")
+    assert "access-control-allow-credentials" not in get_loopback.headers
+
+    opt_evil = client.options(
+        "/api/v1/workbench/enterprise/moma_main/open",
+        headers={"Origin": "https://evil.example", "Access-Control-Request-Method": "POST"},
+    )
+    assert opt_evil.status_code == 403
+    assert "access-control-allow-origin" not in opt_evil.headers
+
+    other_resp = client.get(
+        "/api/v1/connection/status",
+        headers={"Origin": "null"},
+    )
+    assert other_resp.status_code == 200
+    assert "access-control-allow-origin" not in other_resp.headers

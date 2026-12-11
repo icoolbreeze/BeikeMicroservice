@@ -1,0 +1,78 @@
+{
+  "provider": "moma",
+  "channels": {
+    "floor": {
+      "images": [
+        {
+          "format": "JPEG",
+          "width": 449,
+          "height": 505,
+          "bytes": 66140
+        },
+        {
+          "format": "JPEG",
+          "width": 720,
+          "height": 398,
+          "bytes": 78543
+        },
+        {
+          "format": "JPEG",
+          "width": 720,
+          "height": 540,
+          "bytes": 43951
+        },
+        {
+          "format": "JPEG",
+          "width": 720,
+          "height": 530,
+          "bytes": 207054
+        },
+        {
+          "format": "JPEG",
+          "width": 720,
+          "height": 405,
+          "bytes": 132494
+        }
+      ],
+      "real_model_result_valid": true,
+      "recorded_model": "doubao-seed-1.6-251015"
+    },
+    "photo": {
+      "images": [
+        {
+          "format": "JPEG",
+          "width": 720,
+          "height": 540,
+          "bytes": 124953
+        },
+        {
+          "format": "JPEG",
+          "width": 720,
+          "height": 540,
+          "bytes": 136742
+        },
+        {
+          "format": "JPEG",
+          "width": 720,
+          "height": 540,
+          "bytes": 108990
+        },
+        {
+          "format": "JPEG",
+          "width": 720,
+          "height": 540,
+          "bytes": 147653
+        },
+        {
+          "format": "JPEG",
+          "width": 720,
+          "height": 540,
+          "bytes": 147963
+        }
+      ],
+      "real_model_result_valid": true,
+      "recorded_model": "doubao-seed-1.6-251015"
+    }
+  },
+  "result": "passed"
+}

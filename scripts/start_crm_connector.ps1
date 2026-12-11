@@ -2,7 +2,7 @@ $ErrorActionPreference = 'Stop'
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $serviceDir = Join-Path $repoRoot 'services\crm_connector'
-$python = 'C:\ProgramData\miniconda3\python.exe'
+$python = Join-Path $serviceDir '.venv\Scripts\python.exe'
 $port = 8020
 $yunshuExe = 'C:\Program Files\YunShu\YunShu.exe'
 $yunshuLauncher = 'C:\Program Files\YunShu\YunShuLauncher.exe'

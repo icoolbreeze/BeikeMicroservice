@@ -105,6 +105,8 @@ CREATE TABLE IF NOT EXISTS daily_counters (
 );
 CREATE INDEX IF NOT EXISTS idx_crawl_log_listing_id ON crawl_log (listing_id, id);
 CREATE INDEX IF NOT EXISTS idx_listing_current_freshness ON listing_current (district_id, is_active, detail_status, detail_captured_at);
+CREATE INDEX IF NOT EXISTS idx_listing_current_id_active ON listing_current (listing_id, is_active);
+CREATE INDEX IF NOT EXISTS idx_listing_current_detail_delta ON listing_current (detail_captured_at, listing_id);
 """
 
 DETAIL_STATUS_NONE = "none"
@@ -229,6 +231,9 @@ class SaleArchiveStore:
                     self._initialized = True
                 yield connection
                 connection.commit()
+            except Exception:
+                connection.rollback()
+                raise
             finally:
                 connection.close()
 
@@ -290,6 +295,161 @@ class SaleArchiveStore:
                 detail_captured_at=_parse_iso(existing["detail_captured_at"]),
             )
 
+    def upsert_on_demand_row(
+        self, row: ArchiveListingRow, *, now: datetime
+    ) -> UpsertOutcome:
+        """Persist a live on-demand row without disturbing background run/price_band/is_active state.
+
+        Existing rows preserve ``is_active``, ``last_seen_run_id``, ``price_band``,
+        any existing non-empty ``district_id``, ``first_seen_at``, and any
+        previously localized ``detail`` payload. New rows start with
+        ``last_seen_run_id = NULL``, ``price_band = NULL``, ``is_active = 1``,
+        and ``detail_status = 'none'``.
+        """
+        stamp = _iso(now)
+        with self._connect() as connection:
+            existing = connection.execute(
+                "SELECT district_id, del_type, community, payload_json,"
+                " content_hash, detail_status, detail_captured_at, is_active"
+                " FROM listing_current WHERE listing_id = ?",
+                (row.listing_id,),
+            ).fetchone()
+            if existing is None:
+                connection.execute(
+                    "INSERT INTO listing_current ("
+                    " listing_id, district_id, price_band, del_type, community,"
+                    " payload_json, content_hash, detail_status, detail_captured_at,"
+                    " first_seen_at, last_seen_at, last_seen_run_id, is_active"
+                    ") VALUES (?, ?, NULL, ?, ?, ?, ?, ?, NULL, ?, ?, NULL, 1)",
+                    (
+                        row.listing_id, row.district_id, row.del_type,
+                        row.community, _dumps(row.payload), row.content_hash,
+                        DETAIL_STATUS_NONE, stamp, stamp,
+                    ),
+                )
+                _insert_snapshot(connection, row, None, stamp, row.payload)
+                return UpsertOutcome(
+                    content_changed=True,
+                    detail_status=DETAIL_STATUS_NONE,
+                    detail_captured_at=None,
+                )
+            merged = _loads(existing["payload_json"])
+            merged.update(row.payload)
+            changed = existing["content_hash"] != row.content_hash
+            existing_district = existing["district_id"]
+            next_district_id = (
+                existing_district
+                if existing_district not in (None, "")
+                else row.district_id
+            )
+            next_del_type = (
+                row.del_type if row.del_type is not None else existing["del_type"]
+            )
+            next_community = row.community or existing["community"]
+            connection.execute(
+                "UPDATE listing_current SET district_id = ?, del_type = ?,"
+                " community = ?, payload_json = ?, content_hash = ?,"
+                " last_seen_at = ? WHERE listing_id = ?",
+                (
+                    next_district_id, next_del_type, next_community,
+                    _dumps(merged), row.content_hash, stamp, row.listing_id,
+                ),
+            )
+            if changed:
+                _insert_snapshot(connection, row, None, stamp, merged)
+            return UpsertOutcome(
+                content_changed=changed,
+                detail_status=str(existing["detail_status"] or DETAIL_STATUS_NONE),
+                detail_captured_at=_parse_iso(existing["detail_captured_at"]),
+            )
+
+    def persist_on_demand_detail(
+        self,
+        row: ArchiveListingRow,
+        *,
+        detail_status: str,
+        detail: dict[str, object] | None,
+        now: datetime,
+        local_date: str,
+        requests: int,
+        details: int,
+        log_kind: str = "on_demand_detail",
+        log_status: str = "ok",
+        log_note: str | None = None,
+    ) -> None:
+        """Atomically persist on-demand row + detail + daily_counters + crawl_log."""
+        stamp = _iso(now)
+        with self._connect() as connection:
+            connection.execute("BEGIN IMMEDIATE")
+            existing = connection.execute(
+                "SELECT district_id, del_type, community, payload_json,"
+                " content_hash, detail_status, detail_captured_at, is_active"
+                " FROM listing_current WHERE listing_id = ?",
+                (row.listing_id,),
+            ).fetchone()
+            if existing is None:
+                merged = dict(row.payload)
+                if detail is not None:
+                    merged["detail"] = detail
+                captured_stamp = stamp if (detail is not None or detail_status != DETAIL_STATUS_NONE) else None
+                connection.execute(
+                    "INSERT INTO listing_current ("
+                    " listing_id, district_id, price_band, del_type, community,"
+                    " payload_json, content_hash, detail_status, detail_captured_at,"
+                    " first_seen_at, last_seen_at, last_seen_run_id, is_active"
+                    ") VALUES (?, ?, NULL, ?, ?, ?, ?, ?, ?, ?, ?, NULL, 1)",
+                    (
+                        row.listing_id, row.district_id, row.del_type,
+                        row.community, _dumps(merged), row.content_hash,
+                        detail_status, captured_stamp, stamp, stamp,
+                    ),
+                )
+                _insert_snapshot(connection, row, None, stamp, merged)
+            else:
+                merged = _loads(existing["payload_json"])
+                merged.update(row.payload)
+                if detail is not None:
+                    merged["detail"] = detail
+                changed = existing["content_hash"] != row.content_hash
+                existing_district = existing["district_id"]
+                next_district_id = (
+                    existing_district
+                    if existing_district not in (None, "")
+                    else row.district_id
+                )
+                next_del_type = (
+                    row.del_type if row.del_type is not None else existing["del_type"]
+                )
+                next_community = row.community or existing["community"]
+                connection.execute(
+                    "UPDATE listing_current SET district_id = ?, del_type = ?,"
+                    " community = ?, payload_json = ?, content_hash = ?,"
+                    " detail_status = ?, detail_captured_at = ?,"
+                    " last_seen_at = ? WHERE listing_id = ?",
+                    (
+                        next_district_id, next_del_type, next_community,
+                        _dumps(merged), row.content_hash,
+                        detail_status, stamp, stamp, row.listing_id,
+                    ),
+                )
+                if changed:
+                    _insert_snapshot(connection, row, None, stamp, merged)
+
+            if requests or details:
+                connection.execute(
+                    "INSERT INTO daily_counters (local_date, request_count, detail_count)"
+                    " VALUES (?, ?, ?)"
+                    " ON CONFLICT(local_date) DO UPDATE SET"
+                    " request_count = request_count + excluded.request_count,"
+                    " detail_count = detail_count + excluded.detail_count",
+                    (local_date, requests, details),
+                )
+            connection.execute(
+                "INSERT INTO crawl_log (run_id, requested_at, kind, listing_id,"
+                " status, note) VALUES (?, ?, ?, ?, ?, ?)",
+                (None, stamp, log_kind, row.listing_id, log_status, log_note),
+            )
+
     def mark_detail(
         self,
         listing_id: str,
@@ -324,6 +484,23 @@ class SaleArchiveStore:
             ).fetchone()
         return _stored_listing(row) if row is not None else None
 
+    def inactive_listing_ids(self, listing_ids: list[str]) -> set[str]:
+        return self._listing_ids_by_activity(listing_ids, active=False)
+
+    def active_listing_ids(self, listing_ids: list[str]) -> set[str]:
+        return self._listing_ids_by_activity(listing_ids, active=True)
+
+    def _listing_ids_by_activity(self, listing_ids: list[str], *, active: bool) -> set[str]:
+        if not listing_ids or not self._has_db():
+            return set()
+        params = ", ".join("?" for _ in listing_ids)
+        with self._connect() as connection:
+            rows = connection.execute(
+                f"SELECT listing_id FROM listing_current WHERE is_active = ? AND listing_id IN ({params})",
+                (int(active), *listing_ids),
+            )
+            return {str(row["listing_id"]) for row in rows}
+
     def list_listings(
         self,
         *,
@@ -331,6 +508,8 @@ class SaleArchiveStore:
         active: bool | None = True,
         page: int = 1,
         page_size: int = 20,
+        community_query: str | None = None,
+        order_by_listing_id: bool = False,
     ) -> tuple[tuple[StoredListing, ...], int]:
         if not self._has_db():
             return (), 0
@@ -342,6 +521,9 @@ class SaleArchiveStore:
         if active is not None:
             clauses.append("is_active = ?")
             params.append(1 if active else 0)
+        if community_query and community_query.strip():
+            clauses.append("instr(community, ?) > 0")
+            params.append(community_query.strip())
         where = f" WHERE {' AND '.join(clauses)}" if clauses else ""
         offset = max(page - 1, 0) * max(page_size, 1)
         with self._connect() as connection:
@@ -350,9 +532,9 @@ class SaleArchiveStore:
                     f"SELECT COUNT(*) AS total FROM listing_current{where}", params
                 ).fetchone()["total"]
             )
+            order = "listing_id ASC" if order_by_listing_id else "last_seen_at DESC, listing_id ASC"
             rows = connection.execute(
-                f"SELECT * FROM listing_current{where}"
-                " ORDER BY last_seen_at DESC, listing_id ASC LIMIT ? OFFSET ?",
+                f"SELECT * FROM listing_current{where} ORDER BY {order} LIMIT ? OFFSET ?",
                 (*params, max(page_size, 1), offset),
             ).fetchall()
         return tuple(_stored_listing(row) for row in rows), total

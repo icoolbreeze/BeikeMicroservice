@@ -8,6 +8,7 @@ import uuid
 from collections.abc import Mapping
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
+from email.utils import parsedate_to_datetime
 from typing import Callable
 
 import httpx
@@ -16,6 +17,7 @@ from app.domain.errors import (
     AuthenticationRequiredError,
     NetworkRequiredError,
     UpstreamChangedError,
+    UpstreamRateLimitedError,
 )
 from app.domain.models import ConnectionState, Principal, ProviderStatus
 from app.domain.providers.credential_bootstrap_provider import (
@@ -57,6 +59,18 @@ _COMPAT_COOKIES = (
     # required for the trusteeship business APIs (probed 2026-08-15).
     "lianjia_trusteeship_token",
     "lianjia_trusteeship_token_secure",
+)
+
+# Commercial (listing-de.ke.com) cookies: sent ONLY to origin == "commercial",
+# never mixed into residential/house/trusteeship compat cookies.
+_COMMERCIAL_COOKIE_NAMES = (
+    "crep-listing-token",
+    "de_city_id",
+    "de_role_id",
+    "de_role_id_list",
+    "de_uc_id",
+    "lianjia_ssid",
+    "lianjia_uuid",
 )
 
 # Account / whoami probe used by the keepalive timer to extend the
@@ -147,6 +161,9 @@ class KecomSessionProvider:
         # Status states the provider can report. The ConnectionState enum is
         # shared with the rest of the service.
         self._degraded_message: str | None = None
+        # In-memory CAS cookies for secondary business origins (e.g. listing-de.ke.com)
+        # exchanged via existing TGC without mutating stored credentials on disk.
+        self._commercial_cookies_by_session: dict[str, dict[str, str]] = {}
 
     # -- SessionProvider ----------------------------------------------------
 
@@ -186,8 +203,12 @@ class KecomSessionProvider:
             raise ValueError("AuthorizedRequest.route must be a non-empty string")
 
         request_id = request.request_id or str(uuid.uuid4())
+        _, _, origin = _resolve_route(request.route)
 
         active = self._require_active_or_raise()
+        if origin == "commercial":
+            return self._authorized_fetch_commercial(request, active, request_id)
+
         response = self._send_authorized(request, active, request_id)
 
         # Auto refresh once on a 401 / business "未登录" code.
@@ -209,10 +230,53 @@ class KecomSessionProvider:
         # used to do. Roll the local estimate forward so a used session is
         # never expired by the clock while an idle one stays untouched.
         self._roll_expiry_forward(refreshed if refreshed is not None else active)
+        return self._build_upstream_response(request, response)
 
+    def _authorized_fetch_commercial(
+        self, request: AuthorizedRequest, active: ActiveCredential, request_id: str
+    ) -> UpstreamResponse:
+        """Send a commercial request with isolated cookies and controlled 100302 retry.
+
+        A commercial CAS/session rejection (HTTP 401/403, login redirect, or
+        code=100302/errno=10030201) clears only the in-memory commercial cookie
+        cache and retries once after re-exchanging via TGC. It never revokes
+        or degrades an otherwise healthy main CRM session.
+        """
+        response = self._send_authorized(request, active, request_id)
+        if self._is_commercial_auth_failure(response):
+            logger.info("commercial.auth_retry route=%s action=clear_and_reexchange", request.route)
+            self._clear_commercial_cookies(active.session_id)
+            cookies = _decode_material(active.credential_material)
+            exchanged = self._ensure_commercial_cookies(active, cookies, force_refresh=True)
+            if exchanged:
+                response = self._send_authorized(
+                    request, active, request_id, commercial_cookies_override=exchanged
+                )
+            if self._is_commercial_auth_failure(response):
+                self._clear_commercial_cookies(active.session_id)
+                raise AuthenticationRequiredError(
+                    "commercial authorization rejected by listing-de; main CRM session preserved"
+                )
+        self._roll_expiry_forward(active)
+        return self._build_upstream_response(request, response)
+
+    @staticmethod
+    def _build_upstream_response(
+        request: AuthorizedRequest, response: httpx.Response
+    ) -> UpstreamResponse:
+        retry_after_seconds = (
+            _parse_retry_after_seconds(response.headers.get("retry-after"))
+            if response.status_code == 429
+            else None
+        )
         try:
             body = response.json()
         except (json.JSONDecodeError, ValueError) as exc:
+            if response.status_code == 429:
+                raise UpstreamRateLimitedError(
+                    f"{request.route} rate limited (HTTP 429)",
+                    retry_after_seconds=retry_after_seconds,
+                ) from exc
             # A 200 with an HTML body is the upstream answering with a login
             # or error page instead of the business envelope; surface the
             # contract drift instead of a raw JSONDecodeError.
@@ -220,7 +284,11 @@ class KecomSessionProvider:
                 f"{request.route} returned a non-JSON body "
                 f"(status {response.status_code})"
             ) from exc
-        return UpstreamResponse(status_code=response.status_code, body=body)
+        return UpstreamResponse(
+            status_code=response.status_code,
+            body=body,
+            retry_after_seconds=retry_after_seconds,
+        )
 
     def bound_principal(self) -> Principal | None:
         """Return the employee principal this session was bootstrapped with.
@@ -362,7 +430,12 @@ class KecomSessionProvider:
     # -- internals: send + refresh -----------------------------------------
 
     def _send_authorized(
-        self, request: AuthorizedRequest, active: ActiveCredential, request_id: str
+        self,
+        request: AuthorizedRequest,
+        active: ActiveCredential,
+        request_id: str,
+        *,
+        commercial_cookies_override: dict[str, str] | None = None,
     ) -> httpx.Response:
         cookies = _decode_material(active.credential_material)
         method = request.method.upper()
@@ -375,6 +448,8 @@ class KecomSessionProvider:
             base_url = self._settings.crm_trusteeship_origin
         elif origin == "haofang":
             base_url = self._settings.crm_haofang_origin
+        elif origin == "commercial":
+            base_url = self._settings.crm_commercial_origin
         else:
             base_url = self._settings.crm_business_origin
         url = f"{base_url}{path}"
@@ -425,11 +500,22 @@ class KecomSessionProvider:
             headers["referer"] = (
                 f"{self._settings.crm_trusteeship_origin}/house/detail/agent/"
             )
+        if origin == "commercial":
+            headers["referer"] = f"{self._settings.crm_commercial_origin}/pc/de/list"
+            headers["origin"] = self._settings.crm_commercial_origin
         if requires_city_header:
             headers[_DEFAULT_CITY_HEADER] = self._settings.crm_default_city_code
         headers["x-request-id"] = request_id
 
-        request_cookies = _select_cookies(cookies)
+        if origin == "commercial":
+            in_memory_commercial = (
+                commercial_cookies_override
+                if commercial_cookies_override is not None
+                else self._ensure_commercial_cookies(active, cookies)
+            )
+            request_cookies = _select_commercial_cookies(cookies, in_memory_commercial)
+        else:
+            request_cookies = _select_cookies(cookies)
         if origin == "trusteeship":
             # The 托管 SPA authenticates with the shared ke.com family;
             # live observation (2026-08-15) shows a fresh security_ticket
@@ -678,6 +764,55 @@ class KecomSessionProvider:
         if reason == "upstream_rejected" and is_current:
             self._degraded_message = "upstream rejected credential; refresh attempted"
 
+    def _clear_commercial_cookies(self, session_id: str) -> None:
+        with self._refresh_lock:
+            self._commercial_cookies_by_session.pop(session_id, None)
+
+    def _ensure_commercial_cookies(
+        self,
+        active: ActiveCredential,
+        cookies: dict[str, str],
+        *,
+        force_refresh: bool = False,
+    ) -> dict[str, str]:
+        if not force_refresh:
+            cached = self._commercial_cookies_by_session.get(active.session_id)
+            if cached:
+                return cached
+            if cookies.get("crep-listing-token"):
+                return {
+                    name: cookies[name]
+                    for name in _COMMERCIAL_COOKIE_NAMES
+                    if cookies.get(name)
+                }
+        exchanger = getattr(self._bootstrap, "exchange_commercial_cookies", None)
+        if not callable(exchanger):
+            return {}
+        with self._refresh_lock:
+            if not force_refresh:
+                cached = self._commercial_cookies_by_session.get(active.session_id)
+                if cached:
+                    return cached
+            else:
+                self._commercial_cookies_by_session.pop(active.session_id, None)
+            try:
+                exchanged = exchanger(active)
+            except Exception as exc:  # noqa: BLE001 - bootstrap boundary
+                logger.warning(
+                    "commercial.cas_exchange_failed class=%s", exc.__class__.__name__
+                )
+                return {}
+            if isinstance(exchanged, dict) and exchanged:
+                cleaned = {
+                    str(k): str(v)
+                    for k, v in exchanged.items()
+                    if v and str(k) in _COMMERCIAL_COOKIE_NAMES
+                }
+                if cleaned:
+                    self._commercial_cookies_by_session[active.session_id] = cleaned
+                    return cleaned
+            return {}
+
     def _clear_degraded_locked(self) -> None:
         self._degraded_message = None
         self._last_business_failure_at = None
@@ -692,6 +827,35 @@ class KecomSessionProvider:
     # -- internals: response interpretation -------------------------------
 
     @staticmethod
+    def _is_commercial_auth_failure(response: httpx.Response) -> bool:
+        if response.status_code in (401, 403):
+            return True
+        if response.status_code in (301, 302, 303, 307, 308):
+            location = response.headers.get("location", "").lower()
+            if "login" in location or "cas" in location:
+                return True
+        if KecomSessionProvider._is_auth_failure(response):
+            return True
+        if response.status_code != 200:
+            return False
+        try:
+            body = response.json()
+        except (json.JSONDecodeError, ValueError):
+            return False
+        if not isinstance(body, Mapping):
+            return False
+        code = body.get("code")
+        errno = body.get("errno")
+        data = body.get("data") if isinstance(body.get("data"), Mapping) else {}
+        data_errno = data.get("errno")
+        kemis_code = body.get("kemis_code") if body.get("kemis_code") is not None else data.get("kemis_code")
+        if code in (100302, "100302") or kemis_code in (100302, "100302"):
+            return True
+        if errno in (10030201, "10030201") or data_errno in (10030201, "10030201"):
+            return True
+        return False
+
+    @staticmethod
     def _is_auth_failure(response: httpx.Response) -> bool:
         if response.status_code in (401, 403):
             return True
@@ -704,12 +868,22 @@ class KecomSessionProvider:
             return False
         if not isinstance(body, Mapping):
             return False
+        data = body.get("data") if isinstance(body.get("data"), Mapping) else {}
         code = body.get("code")
-        msg = body.get("msg")
-        if code in (403, "403", 31002, "31002"):
+        kemis_code = body.get("kemis_code")
+        if kemis_code is None:
+            kemis_code = data.get("kemis_code")
+        msg = body.get("msg") or body.get("kemis_msg") or data.get("kemis_msg")
+        if code in (401, "401", 403, "403", 31002, "31002"):
+            return True
+        if kemis_code in (401, "401", 403, "403", 31002, "31002"):
             return True
         if isinstance(msg, str) and (
-            "未登录" in msg or "请先登录" in msg or "请重新登录" in msg
+            "未登录" in msg
+            or "请先登录" in msg
+            or "请重新登录" in msg
+            or "登录失效" in msg
+            or "会话过期" in msg
         ):
             return True
         return False
@@ -736,8 +910,41 @@ def _select_cookies(cookies: dict[str, str]) -> dict[str, str]:
     return out
 
 
+def _select_commercial_cookies(
+    base_cookies: dict[str, str], commercial_cookies: dict[str, str]
+) -> dict[str, str]:
+    """Select only listing-de commercial cookies (plus shared ssid/uuid if present)."""
+    out: dict[str, str] = {}
+    for name in ("lianjia_ssid", "lianjia_uuid"):
+        if base_cookies.get(name):
+            out[name] = base_cookies[name]
+    for name in _COMMERCIAL_COOKIE_NAMES:
+        if commercial_cookies.get(name):
+            out[name] = commercial_cookies[name]
+    return out
+
+
 def _utc_now() -> datetime:
     return datetime.now(UTC)
+
+
+def _parse_retry_after_seconds(raw: str | None) -> float | None:
+    if not raw or not isinstance(raw, str):
+        return None
+    stripped = raw.strip()
+    if not stripped:
+        return None
+    try:
+        return max(0.0, min(float(stripped), 3600.0))
+    except ValueError:
+        pass
+    try:
+        dt = parsedate_to_datetime(stripped)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=UTC)
+        return max(0.0, min((dt - _utc_now()).total_seconds(), 3600.0))
+    except (TypeError, ValueError):
+        return None
 
 
 # Route allow-list for authorized_fetch. New routes must be declared here
@@ -860,6 +1067,18 @@ _ROUTE_TABLE = {
         True,
         "trusteeship",
     ),
+    # 商办 / 商铺写字楼 (listing-de.ke.com). Only routes observed in
+    # docs/crm-sso-entry-review-2026-11-26 & final_ecosystem_dataset.json.
+    "commercial.user": ("/api/user", False, "commercial"),
+    "commercial.role_list": ("/api/pc/permission/role/list", False, "commercial"),
+    "commercial.city_config": ("/api/pc/city/config/info", False, "commercial"),
+    "commercial.dict_index": ("/api/pc/kemis/dict/listForIndex", False, "commercial"),
+    "commercial.dict_list": ("/api/pc/kemis/dict/list", False, "commercial"),
+    "commercial.dict_battlegroup": ("/api/pc/kemis/dict/battlegroup", False, "commercial"),
+    "commercial.house_list": ("/api/pc/kemis/pc/house/list", False, "commercial"),
+    "commercial.basic_info": ("/api/pc/delegate/basic/info", False, "commercial"),
+    "commercial.prospect_detail": ("/api/pc/prospect/detail/info", False, "commercial"),
+    "commercial.building_sug": ("/api/pc/kemis/pc/sug/buildingSug", False, "commercial"),
 }
 
 

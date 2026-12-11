@@ -501,6 +501,40 @@ class SaleArchiveRunner:
                 detail_listing_id=listing_id,
             )
 
+        head = detail.get("head") if isinstance(detail, dict) else None
+        has_head = isinstance(head, dict) and any(
+            head.get(k) not in (None, "", [], {})
+            for k in (
+                "display_name",
+                "resblock_id",
+                "latest_price_yuan",
+                "display_price",
+                "area_sqm",
+                "unit_price_text",
+                "bedroom_amount",
+                "house_usage",
+                "district_name",
+            )
+        )
+        if not has_head:
+            self._store.mark_detail(
+                listing_id, status=DETAIL_STATUS_FAILED, detail=None,
+                captured_at=moment,
+            )
+            self._store.log_call(
+                run_id=run_id, kind="detail", listing_id=listing_id,
+                status="error", note="empty_detail", requested_at=moment,
+            )
+            cursor = replace(cursor, pending_detail_ids=remaining)
+            self._save_cursor(cursor, moment)
+            return ArchiveTick(
+                True,
+                None,
+                cursor,
+                self._store.daily_counters(local_date),
+                detail_listing_id=listing_id,
+            )
+
         self._store.mark_detail(
             listing_id, status=DETAIL_STATUS_COMPLETE, detail=detail,
             captured_at=moment,

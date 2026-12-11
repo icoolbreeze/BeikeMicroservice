@@ -1,0 +1,127 @@
+{
+  "action": "deploy",
+  "tag": "commercial-live-20261202T120422Z-622f138739",
+  "exit_code": 0,
+  "events": [
+    {
+      "event": "stopping",
+      "tag": "commercial-live-20261202T120422Z-622f138739"
+    },
+    {
+      "event": "backup_ok",
+      "database": "commercial_rental_archive.sqlite3"
+    },
+    {
+      "event": "backup_ok",
+      "database": "commercial_sale_archive.sqlite3"
+    },
+    {
+      "event": "backup_ok",
+      "database": "archive_vision.sqlite3"
+    },
+    {
+      "event": "deployed",
+      "tag": "commercial-live-20261202T120422Z-622f138739",
+      "report": {
+        "services": {
+          "crm-connector.service": {
+            "MainPID": "956847",
+            "NRestarts": "0",
+            "ActiveState": "active",
+            "SubState": "running",
+            "actual_cwd": "/opt/crm-connector/releases/commercial-live-20261202T120422Z-622f138739"
+          },
+          "archive-vision.service": {
+            "MainPID": "956849",
+            "NRestarts": "0",
+            "ActiveState": "active",
+            "SubState": "running",
+            "actual_cwd": "/opt/crm-connector/releases/commercial-live-20261202T120422Z-622f138739",
+            "source_count": 4
+          },
+          "archive-photo-vision.service": {
+            "MainPID": "956851",
+            "NRestarts": "0",
+            "ActiveState": "active",
+            "SubState": "running",
+            "actual_cwd": "/opt/crm-connector/releases/commercial-live-20261202T120422Z-622f138739",
+            "source_count": 4
+          }
+        },
+        "archives": {
+          "rental": {
+            "enabled": true,
+            "running": true,
+            "within_window": true,
+            "listing_total": 197307,
+            "listing_complete": 196566,
+            "listing_failed": 229,
+            "property_type_counts": null
+          },
+          "sale": {
+            "enabled": true,
+            "running": true,
+            "within_window": true,
+            "listing_total": 230538,
+            "listing_complete": 230509,
+            "listing_failed": 0,
+            "property_type_counts": null
+          },
+          "commercial_rental": {
+            "enabled": true,
+            "running": true,
+            "within_window": true,
+            "listing_total": 4535,
+            "listing_complete": 4488,
+            "listing_failed": 0,
+            "property_type_counts": {
+              "office": 1145,
+              "shop": 3390
+            }
+          },
+          "commercial_sale": {
+            "enabled": true,
+            "running": true,
+            "within_window": true,
+            "listing_total": 4395,
+            "listing_complete": 4381,
+            "listing_failed": 0,
+            "property_type_counts": {
+              "office": 3362,
+              "shop": 1033
+            }
+          }
+        },
+        "vision_status": {
+          "http_seconds": 12.228,
+          "available": true,
+          "worker_state": "running",
+          "photo_worker_state": "running",
+          "businesses": {
+            "commercial_rental": {
+              "source_active": 4535,
+              "stored_listing_results": 3468,
+              "photo_results_count": 306
+            },
+            "commercial_sale": {
+              "source_active": 4395,
+              "stored_listing_results": 3505,
+              "photo_results_count": 215
+            },
+            "rental": {
+              "source_active": 100940,
+              "stored_listing_results": 95816,
+              "photo_results_count": 4846
+            },
+            "sale": {
+              "source_active": 230538,
+              "stored_listing_results": 208499,
+              "photo_results_count": 11906
+            }
+          }
+        },
+        "free_gib": 4.17
+      }
+    }
+  ]
+}

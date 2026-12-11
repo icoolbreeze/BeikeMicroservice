@@ -1,0 +1,24 @@
+{
+  "channels": {
+    "floor": {
+      "selected": 2,
+      "recovered": 2,
+      "failed": 0,
+      "summaries_republished": 2,
+      "remaining_errors": {}
+    },
+    "photo": {
+      "selected": 0,
+      "recovered": 0,
+      "failed": 0,
+      "summaries_republished": 0,
+      "remaining_errors": {}
+    }
+  },
+  "result": "passed",
+  "restored_services": {
+    "archive-vision.service": "active",
+    "archive-photo-vision.service": "active"
+  },
+  "tag": "commercial-live-20261202T122009Z-91baa62f46"
+}

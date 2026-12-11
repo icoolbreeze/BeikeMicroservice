@@ -10,8 +10,15 @@ from app.domain.errors import (
     AuthenticationRequiredError,
     UpstreamChangedError,
     UpstreamInvalidInputError,
+    UpstreamRateLimitedError,
 )
 from app.domain.models import (
+    CommercialContractConfig,
+    CommercialFilterOption,
+    CommercialListingDetail,
+    CommercialListingFilters,
+    CommercialListingPage,
+    CommercialUserContext,
     FollowRecord,
     HqiHeatItem,
     HqiScore,
@@ -72,6 +79,19 @@ from app.domain.providers.crm_client import CrmClient as CrmClientProtocol
 from app.domain.providers.session_provider import (
     AuthorizedRequest,
     SessionProvider,
+)
+from app.infrastructure.commercial_adapter import (
+    build_commercial_detail_request,
+    build_commercial_filter_index_request,
+    build_commercial_prospect_request,
+    build_commercial_roles_request,
+    build_commercial_search_request,
+    build_commercial_user_request,
+    parse_commercial_filter_index,
+    parse_commercial_house_detail,
+    parse_commercial_house_page,
+    parse_commercial_user_context,
+    raise_for_commercial_response,
 )
 
 logger = logging.getLogger(__name__)
@@ -2285,8 +2305,14 @@ class KecomCrmClient:
     degrades visibly rather than returning partial data.
     """
 
-    def __init__(self, session_provider: SessionProvider) -> None:
+    def __init__(
+        self,
+        session_provider: SessionProvider,
+        *,
+        commercial_contract: CommercialContractConfig | None = None,
+    ) -> None:
         self._session = session_provider
+        self._commercial_contract = commercial_contract or CommercialContractConfig()
 
     # -- CrmClient protocol ------------------------------------------------
 
@@ -2716,6 +2742,68 @@ class KecomCrmClient:
         body = _coerce_mapping(response.body)
         _sale_business_error(body)
         return _parse_sale_map_bubbles(body, filters.group_type)
+
+    # -- 商办 / 商铺写字楼 (listing-de.ke.com) -------------------------------
+
+    def get_commercial_user_context(self) -> CommercialUserContext:
+        user_req = build_commercial_user_request()
+        user_resp = self._session.authorized_fetch(user_req)
+        user_data = raise_for_commercial_response(user_resp, route=user_req.route)
+
+        role_req = build_commercial_roles_request()
+        role_resp = self._session.authorized_fetch(role_req)
+        role_data = raise_for_commercial_response(role_resp, route=role_req.route)
+        return parse_commercial_user_context(user_data, role_data)
+
+    def commercial_filter_options(self) -> tuple[CommercialFilterOption, ...]:
+        req = build_commercial_filter_index_request()
+        resp = self._session.authorized_fetch(req)
+        data = raise_for_commercial_response(resp, route=req.route)
+        return parse_commercial_filter_index(data)
+
+    def search_commercial_listings(
+        self, filters: CommercialListingFilters
+    ) -> CommercialListingPage:
+        req = build_commercial_search_request(filters, self._commercial_contract)
+        resp = self._session.authorized_fetch(req)
+        data = raise_for_commercial_response(resp, route=req.route)
+        return parse_commercial_house_page(data, filters, req.request_id)
+
+    def get_commercial_listing_detail(
+        self,
+        listing_id: str,
+        *,
+        trade_type: str,
+        property_type: str | None = None,
+        del_type: int | None = None,
+    ) -> CommercialListingDetail:
+        basic_req = build_commercial_detail_request(
+            listing_id,
+            self._commercial_contract,
+            trade_type=trade_type,
+            property_type=property_type,
+            del_type=del_type,
+        )
+        basic_resp = self._session.authorized_fetch(basic_req)
+        basic_data = raise_for_commercial_response(basic_resp, route=basic_req.route)
+
+        prospect_req = build_commercial_prospect_request(
+            listing_id,
+            self._commercial_contract,
+        )
+        prospect_resp = self._session.authorized_fetch(prospect_req)
+        prospect_data = raise_for_commercial_response(
+            prospect_resp, route=prospect_req.route
+        )
+
+        return parse_commercial_house_detail(
+            basic_data,
+            prospect_data,
+            listing_id=listing_id,
+            trade_type=trade_type,
+            property_type=property_type,
+            del_type=del_type,
+        )
 
 
 # satisfy static Protocol check without runtime isinstance

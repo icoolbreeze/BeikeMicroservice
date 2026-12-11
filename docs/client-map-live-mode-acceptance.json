@@ -1,0 +1,77 @@
+{
+  "phase": "client-map-live-mode-e2e",
+  "verified_at_utc": "2026-12-07T15:33:04.646102+00:00",
+  "real_crm_requests_made": 0,
+  "synthetic_crm_calls_total": 8,
+  "synthetic_crm_detail_calls_total": 2,
+  "client_map_health_day": {
+    "mode": "live_crm",
+    "status": "ok",
+    "within_window": true,
+    "public_index_ready": false,
+    "geo_master_ready": true
+  },
+  "isolation_8030_zero_icm_touch": true,
+  "desktop_1440x900": {
+    "viewport": "1440x900",
+    "daytime_14_00": {
+      "rental_district_bubbles": [
+        "锦江",
+        "青羊",
+        "高新",
+        "武侯"
+      ],
+      "rental_cards_count": 3,
+      "rental_parking_excluded": true,
+      "sale_district_bubbles_count": 2,
+      "sale_cards_count": 2,
+      "sale_parking_excluded": true,
+      "clicked_public_code": "CD-S-UJ9YYVBT",
+      "first_click_detail_source": "live_archived",
+      "archive_written_complete": true,
+      "second_click_detail_source": "archive_hit",
+      "detail_calls_after_first": 1,
+      "detail_calls_after_second": 1,
+      "zero_extra_detail_calls": true
+    },
+    "nighttime_22_30": {
+      "banner_text": "🌙 实时找房开放时间为每日 09:00–21:00（北京时间），当前处于夜间休眠时段；您仍可打开右上角「心愿单」查看已归档房源详情",
+      "sleep_card_has_window_hint": true,
+      "bubbles_cleared": true,
+      "zero_crm_calls_on_map_load": true,
+      "wishlist_detail_opened": true,
+      "wishlist_detail_source": "archive_hit",
+      "zero_crm_calls_on_wishlist_detail": true,
+      "expected_sleep_503_count": 2
+    },
+    "redlines": {
+      "zero_leaks": true,
+      "no_horizontal_overflow": true,
+      "zero_ak_in_tiles": true,
+      "zero_referer_in_tiles": true,
+      "zero_referer_in_photos": true,
+      "console_errors": [],
+      "page_errors": [],
+      "api_errors": []
+    },
+    "passed": true
+  },
+  "mobile_390x844": {
+    "viewport": "390x844 (has_touch=True)",
+    "daytime_rental_code": "CD-R-DRFCZDNX",
+    "daytime_first_detail_source": "live_archived",
+    "nighttime_bubbles_cleared": true,
+    "nighttime_wishlist_detail_source": "archive_hit",
+    "nighttime_zero_crm_calls": true,
+    "no_horizontal_overflow": true,
+    "zero_leaks": true,
+    "zero_ak_in_tiles": true,
+    "zero_referer_in_tiles": true,
+    "zero_referer_in_photos": true,
+    "console_errors": [],
+    "page_errors": [],
+    "api_errors": [],
+    "passed": true
+  },
+  "overall_passed": true
+}

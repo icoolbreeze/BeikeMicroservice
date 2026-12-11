@@ -5,12 +5,18 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, Field, model_validator
 
+from app.application.commercial_archive import (
+    CommercialArchiveStatus,
+    CommercialArchiveTick,
+)
 from app.application.rental_archive import ArchiveStatus, ArchiveTick
 from app.application.sale_archive import (
     ArchiveStatus as SaleArchiveStatus,
     ArchiveTick as SaleArchiveTick,
 )
 from app.application.rental_budget import price_range_for_budget
+from app.infrastructure.commercial_archive_plan import CommercialArchiveCursor
+from app.infrastructure.commercial_archive_store import CommercialStoredListing
 from app.infrastructure.rental_archive_plan import ArchiveCursor
 from app.infrastructure.rental_archive_store import (
     ArchiveRun,
@@ -24,6 +30,8 @@ from app.infrastructure.sale_archive_store import (
     StoredListing as SaleStoredListing,
 )
 from app.domain.models import (
+    CommercialFilterOption,
+    CommercialUserContext,
     ConnectionStatus,
     HqiScore,
     ListingDetailInfo,
@@ -1668,6 +1676,22 @@ class WorkbenchOpenResponse(BaseModel):
     opened: bool = True
 
 
+class EnterpriseWorkbenchStatusResponse(BaseModel):
+    available: bool
+    authenticated: bool
+    has_sso_ticket: bool
+    state: str
+    entry_count: int
+    login_path: str = "/login"
+
+
+class EnterpriseWorkbenchOpenResponse(BaseModel):
+    entry_id: str
+    name: str
+    url: str
+    opened: bool = True
+
+
 # --- rental listing localization (本地房源库) ------------------------------
 
 
@@ -2130,6 +2154,261 @@ class SaleArchiveListingPageResponse(BaseModel):
     ) -> "SaleArchiveListingPageResponse":
         return cls(
             items=[SaleArchiveListingResponse.from_domain(item) for item in listings],
+            page=page,
+            page_size=page_size,
+            total=total,
+        )
+
+
+# --- 商办 / 商铺写字楼 (listing-de.ke.com) -------------------------------
+
+
+class CommercialUserContextResponse(BaseModel):
+    city_id: str | None = None
+    city_name: str | None = None
+    env: str | None = None
+    has_token: bool = False
+    role_count: int = 0
+
+    @classmethod
+    def from_domain(cls, ctx: CommercialUserContext) -> "CommercialUserContextResponse":
+        return cls(
+            city_id=ctx.city_id,
+            city_name=ctx.city_name,
+            env=ctx.env,
+            has_token=ctx.has_token,
+            role_count=ctx.role_count,
+        )
+
+
+class CommercialFilterOptionResponse(BaseModel):
+    key: str | None = None
+    name: str
+    value: str | int | float | None = None
+    blocked: bool = False
+    note: str | None = None
+    children: list["CommercialFilterOptionResponse"] = Field(default_factory=list)
+
+    @classmethod
+    def from_domain(
+        cls, option: CommercialFilterOption
+    ) -> "CommercialFilterOptionResponse":
+        return cls(
+            key=option.key,
+            name=option.name,
+            value=option.value,
+            blocked=option.blocked,
+            note=option.note,
+            children=[cls.from_domain(c) for c in option.children],
+        )
+
+
+class CommercialArchiveCursorResponse(BaseModel):
+    trade_type: str
+    district_index: int
+    district_name: str
+    district_id: str
+    property_type: str | None = None
+    del_type: int | None = None
+    scan_scope: str = "citywide"
+    price_band: str | None = None
+    area_band: str | None = None
+    extra_filters: dict[str, str] = Field(default_factory=dict)
+    pending_units_count: int = 0
+    page: int
+    run_id: int | None = None
+    seen_count: int = 0
+    pending_detail_count: int = 0
+    unit_total: int | None = None
+    unit_total_changed: bool = False
+    unit_resumed: bool = False
+    paused_until: str | None = None
+    consecutive_errors: int = 0
+
+    @classmethod
+    def from_domain(
+        cls, cursor: CommercialArchiveCursor
+    ) -> "CommercialArchiveCursorResponse":
+        return cls(
+            trade_type=cursor.trade_type,
+            district_index=cursor.district_index,
+            district_name=cursor.district.name,
+            district_id=cursor.district_id,
+            property_type=cursor.resolved_property_type,
+            del_type=cursor.del_type,
+            scan_scope="citywide",
+            price_band=cursor.price_band,
+            area_band=cursor.area_band,
+            extra_filters=dict(cursor.extra_filters),
+            pending_units_count=len(cursor.pending_units),
+            page=cursor.page,
+            run_id=cursor.run_id,
+            seen_count=len(cursor.seen_ids),
+            pending_detail_count=len(cursor.pending_detail_ids),
+            unit_total=cursor.unit_total,
+            unit_total_changed=cursor.unit_total_changed,
+            unit_resumed=cursor.unit_resumed,
+            paused_until=cursor.paused_until,
+            consecutive_errors=cursor.consecutive_errors,
+        )
+
+
+class CommercialArchiveStatusResponse(BaseModel):
+    trade_type: str
+    source_system: str
+    source_alias: str
+    connection_state: str = "auth_required"
+    enabled: bool
+    running: bool
+    db_path: str
+    window_start: str
+    window_end: str
+    within_window: bool
+    daily_request_cap: int
+    daily_detail_cap: int
+    detail_ttl_days: int
+    cursor: CommercialArchiveCursorResponse
+    counters: ArchiveCountersResponse
+    listing_total: int
+    listing_active: int
+    listing_complete: int = 0
+    listing_pending: int = 0
+    listing_skipped: int = 0
+    listing_failed: int = 0
+    property_type_counts: dict[str, int] = Field(default_factory=dict)
+    districts: list[ArchiveDistrictStatusResponse] = Field(default_factory=list)
+    last_run: ArchiveRunResponse | None = None
+    last_run_coverage_status: str | None = None
+
+    @classmethod
+    def from_domain(
+        cls, status: CommercialArchiveStatus
+    ) -> "CommercialArchiveStatusResponse":
+        return cls(
+            trade_type=status.trade_type,
+            source_system=status.source_system,
+            source_alias=status.source_alias,
+            connection_state=status.connection_state,
+            enabled=status.enabled,
+            running=status.running,
+            db_path=status.db_path,
+            window_start=status.window_start,
+            window_end=status.window_end,
+            within_window=status.within_window,
+            daily_request_cap=status.daily_request_cap,
+            daily_detail_cap=status.daily_detail_cap,
+            detail_ttl_days=status.detail_ttl_days,
+            cursor=CommercialArchiveCursorResponse.from_domain(status.cursor),
+            counters=ArchiveCountersResponse.from_domain(status.counters),
+            listing_total=status.listing_total,
+            listing_active=status.listing_active,
+            listing_complete=status.listing_complete,
+            listing_pending=status.listing_pending,
+            listing_skipped=status.listing_skipped,
+            listing_failed=status.listing_failed,
+            property_type_counts=dict(status.property_type_counts),
+            districts=[
+                ArchiveDistrictStatusResponse(
+                    district_id=row.district_id,
+                    district_name=row.district_name,
+                    total=row.total,
+                    active=row.active,
+                    complete=row.complete,
+                    pending=row.pending,
+                    skipped=row.skipped,
+                    failed=row.failed,
+                )
+                for row in status.districts
+            ],
+            last_run=(
+                ArchiveRunResponse.from_domain(status.last_run)
+                if status.last_run is not None
+                else None
+            ),
+            last_run_coverage_status=status.last_run_coverage_status,
+        )
+
+
+class CommercialArchiveTickResponse(BaseModel):
+    did_work: bool
+    skipped_reason: str | None = None
+    detail_listing_id: str | None = None
+    cursor: CommercialArchiveCursorResponse
+    counters: ArchiveCountersResponse
+
+    @classmethod
+    def from_domain(
+        cls, tick: CommercialArchiveTick
+    ) -> "CommercialArchiveTickResponse":
+        return cls(
+            did_work=tick.did_work,
+            skipped_reason=tick.skipped_reason,
+            detail_listing_id=tick.detail_listing_id,
+            cursor=CommercialArchiveCursorResponse.from_domain(tick.cursor),
+            counters=ArchiveCountersResponse.from_domain(tick.counters),
+        )
+
+
+class CommercialArchiveListingResponse(BaseModel):
+    listing_id: str
+    raw_listing_id: str
+    trade_type: str
+    property_type: str | None = None
+    source_system: str
+    district_id: str | None = None
+    price_band: str | None = None
+    del_type: int | None = None
+    community: str | None = None
+    detail_status: str
+    detail_captured_at: datetime | None = None
+    first_seen_at: str
+    last_seen_at: str
+    is_active: bool
+    payload: dict[str, object] = Field(
+        default_factory=dict,
+        description="Sanitized commercial archive payload (no doorplate, phone, token, or employee PII).",
+    )
+
+    @classmethod
+    def from_domain(
+        cls, listing: CommercialStoredListing
+    ) -> "CommercialArchiveListingResponse":
+        return cls(
+            listing_id=listing.listing_id,
+            raw_listing_id=listing.raw_listing_id,
+            trade_type=listing.trade_type,
+            property_type=listing.property_type,
+            source_system=listing.source_system,
+            district_id=listing.district_id,
+            price_band=listing.price_band,
+            del_type=listing.del_type,
+            community=listing.community,
+            detail_status=listing.detail_status,
+            detail_captured_at=listing.detail_captured_at,
+            first_seen_at=listing.first_seen_at,
+            last_seen_at=listing.last_seen_at,
+            is_active=listing.is_active,
+            payload=listing.payload,
+        )
+
+
+class CommercialArchiveListingPageResponse(BaseModel):
+    items: list[CommercialArchiveListingResponse] = Field(default_factory=list)
+    page: int
+    page_size: int
+    total: int
+
+    @classmethod
+    def from_domain(
+        cls,
+        listings: tuple[CommercialStoredListing, ...],
+        *,
+        page: int,
+        page_size: int,
+        total: int,
+    ) -> "CommercialArchiveListingPageResponse":
+        return cls(
+            items=[CommercialArchiveListingResponse.from_domain(item) for item in listings],
             page=page,
             page_size=page_size,
             total=total,

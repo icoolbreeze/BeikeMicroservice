@@ -1,0 +1,30 @@
+{
+  "result": "passed",
+  "test_files": [
+    "services\\crm_connector\\tests\\unit\\test_archive_vision_scan_starvation.py",
+    "services\\crm_connector\\tests\\unit\\test_archive_vision.py",
+    "services\\crm_connector\\tests\\unit\\test_archive_vision_acceptance.py",
+    "services\\crm_connector\\tests\\unit\\test_archive_vision_boundaries.py",
+    "services\\crm_connector\\tests\\unit\\test_archive_vision_unreadable.py",
+    "services\\crm_connector\\tests\\unit\\test_archive_vision_moma.py",
+    "services\\crm_connector\\tests\\unit\\test_archive_vision_worker.py",
+    "services\\crm_connector\\tests\\unit\\test_archive_photo_vision.py",
+    "services\\crm_connector\\tests\\unit\\test_commercial_vision_channels.py",
+    "services\\crm_connector\\tests\\unit\\test_archive_dashboard.py",
+    "services\\crm_connector\\tests\\unit\\test_commercial_archive.py",
+    "services\\crm_connector\\tests\\unit\\test_commercial_adapter_and_sanitize.py",
+    "services\\crm_connector\\tests\\unit\\test_commercial_live_contract_acceptance.py",
+    "services\\crm_connector\\tests\\unit\\test_commercial_media_download.py",
+    "services\\crm_connector\\tests\\unit\\test_client_rebuild_acceptance.py",
+    "services\\crm_connector\\tests\\unit\\test_rental_archive.py",
+    "services\\crm_connector\\tests\\unit\\test_sale_archive.py",
+    "services/crm_connector/tests/integration/test_commercial_archive_api.py",
+    "services/crm_connector/tests/unit/test_archive_dashboard_cache.py",
+    "services/crm_connector/tests/unit/test_commercial_png_normalization.py",
+    "services/crm_connector/tests/integration/test_api.py",
+    "services/crm_connector/tests/integration/test_mcp.py",
+    "services/crm_connector/tests/integration/test_rental_archive_api.py",
+    "services/crm_connector/tests/integration/test_sale_archive_api.py"
+  ],
+  "summary": "276 passed, 115 warnings in 40.58s"
+}

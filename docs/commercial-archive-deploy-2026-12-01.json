@@ -1,0 +1,402 @@
+{
+  "tag": "commercial-20261201T141406Z-4cd62fdb62",
+  "action": "deploy",
+  "exit_code": 0,
+  "events": [
+    {
+      "event": "backup_started",
+      "database": "rental_archive.sqlite3"
+    },
+    {
+      "event": "backup_finished",
+      "database": "rental_archive.sqlite3",
+      "metadata": {
+        "bytes": 2497458176,
+        "total": 195535,
+        "active": 100958,
+        "complete": 194813,
+        "quick_check": "ok"
+      }
+    },
+    {
+      "event": "backup_started",
+      "database": "sale_archive.sqlite3"
+    },
+    {
+      "event": "backup_finished",
+      "database": "sale_archive.sqlite3",
+      "metadata": {
+        "bytes": 3281035264,
+        "total": 226643,
+        "active": 226643,
+        "complete": 226628,
+        "quick_check": "ok"
+      }
+    },
+    {
+      "event": "backup_started",
+      "database": "archive_vision.sqlite3"
+    },
+    {
+      "event": "backup_finished",
+      "database": "archive_vision.sqlite3",
+      "metadata": {
+        "bytes": 733061120,
+        "quick_check": "ok"
+      }
+    },
+    {
+      "event": "cutover_started",
+      "tag": "commercial-20261201T141406Z-4cd62fdb62"
+    },
+    {
+      "event": "models_smoke",
+      "report": {
+        "mode": "models",
+        "checks": {
+          "configured_real_moma_provider": true,
+          "rental_floor_no_errors": true,
+          "rental_photo_no_errors": true,
+          "rental_floor_ready": true,
+          "rental_photo_ready": true,
+          "sale_floor_no_errors": true,
+          "sale_photo_no_errors": true,
+          "sale_floor_ready": true,
+          "sale_photo_ready": true,
+          "credentials_unchanged": true
+        },
+        "archives": {
+          "rental": {
+            "total": 100
+          },
+          "sale": {
+            "total": 100
+          }
+        },
+        "models": {
+          "rental": {
+            "real_calls": {
+              "floor": 1,
+              "photo": 1,
+              "floor_valid": 1,
+              "photo_valid": 1
+            },
+            "floor_metrics": {
+              "success": 0,
+              "miss": 1,
+              "error": 0,
+              "cache_hit": 0,
+              "url_cache_hit": 0,
+              "sha_cache_hit": 0,
+              "pending": 1,
+              "cooldown": 0,
+              "attempted": 1,
+              "scanned": 91,
+              "has_failure": false,
+              "pass_complete": false
+            },
+            "photo_metrics": {
+              "success": 1,
+              "miss": 0,
+              "error": 0,
+              "cache_hit": 0,
+              "url_cache_hit": 0,
+              "sha_cache_hit": 0,
+              "pending": 1,
+              "cooldown": 0,
+              "attempted": 1,
+              "scanned": 1,
+              "has_failure": false,
+              "pass_complete": false
+            }
+          },
+          "sale": {
+            "real_calls": {
+              "floor": 1,
+              "photo": 1,
+              "floor_valid": 1,
+              "photo_valid": 1
+            },
+            "floor_metrics": {
+              "success": 0,
+              "miss": 1,
+              "error": 0,
+              "cache_hit": 0,
+              "url_cache_hit": 0,
+              "sha_cache_hit": 0,
+              "pending": 1,
+              "cooldown": 0,
+              "attempted": 1,
+              "scanned": 86,
+              "has_failure": false,
+              "pass_complete": false
+            },
+            "photo_metrics": {
+              "success": 1,
+              "miss": 0,
+              "error": 0,
+              "cache_hit": 0,
+              "url_cache_hit": 0,
+              "sha_cache_hit": 0,
+              "pending": 1,
+              "cooldown": 0,
+              "attempted": 1,
+              "scanned": 1,
+              "has_failure": false,
+              "pass_complete": false
+            }
+          }
+        },
+        "recorded_model_ids": {
+          "image_observation": [
+            {
+              "model": "doubao-seed-1.6-251015",
+              "status": "error",
+              "count": 243
+            },
+            {
+              "model": "doubao-seed-1.6-251015",
+              "status": "miss",
+              "count": 688
+            },
+            {
+              "model": "doubao-seed-1.6-251015",
+              "status": "ok",
+              "count": 14939
+            },
+            {
+              "model": "doubao-seed-2-0-lite-260428",
+              "status": "miss",
+              "count": 233
+            },
+            {
+              "model": "doubao-seed-2-0-lite-260428",
+              "status": "ok",
+              "count": 3637
+            },
+            {
+              "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+              "status": "error",
+              "count": 964
+            },
+            {
+              "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+              "status": "miss",
+              "count": 10400
+            },
+            {
+              "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+              "status": "ok",
+              "count": 194824
+            }
+          ],
+          "photo_observation": [
+            {
+              "model": "doubao-seed-1.6-251015",
+              "status": "error",
+              "count": 37
+            },
+            {
+              "model": "doubao-seed-1.6-251015",
+              "status": "miss",
+              "count": 3
+            },
+            {
+              "model": "doubao-seed-1.6-251015",
+              "status": "ok",
+              "count": 17126
+            },
+            {
+              "model": "doubao-seed-2-0-lite-260428",
+              "status": "miss",
+              "count": 4
+            },
+            {
+              "model": "doubao-seed-2-0-lite-260428",
+              "status": "ok",
+              "count": 3033
+            }
+          ]
+        },
+        "result": "passed"
+      }
+    },
+    {
+      "event": "health_initial",
+      "report": {
+        "services": {
+          "crm-connector.service": {
+            "MainPID": "299457",
+            "NRestarts": "0",
+            "WorkingDirectory": "/opt/crm-connector/current",
+            "ActiveState": "active",
+            "SubState": "running"
+          },
+          "archive-vision.service": {
+            "MainPID": "299910",
+            "NRestarts": "0",
+            "WorkingDirectory": "/opt/crm-connector/vision-current",
+            "ActiveState": "active",
+            "SubState": "running",
+            "source_count": 4
+          },
+          "archive-photo-vision.service": {
+            "MainPID": "299912",
+            "NRestarts": "0",
+            "WorkingDirectory": "/opt/crm-connector/vision-current",
+            "ActiveState": "active",
+            "SubState": "running",
+            "source_count": 4
+          }
+        },
+        "archives": {
+          "rental": {
+            "enabled": true,
+            "running": true,
+            "within_window": false,
+            "listing_total": 195535,
+            "listing_complete": 194813,
+            "last_error": null,
+            "window_start": "09:00",
+            "window_end": "21:00"
+          },
+          "sale": {
+            "enabled": true,
+            "running": true,
+            "within_window": false,
+            "listing_total": 226643,
+            "listing_complete": 226628,
+            "last_error": null,
+            "window_start": "09:00",
+            "window_end": "21:00"
+          },
+          "commercial_rental": {
+            "enabled": true,
+            "running": true,
+            "within_window": false,
+            "listing_total": 100,
+            "listing_complete": 4,
+            "last_error": null,
+            "window_start": "09:00",
+            "window_end": "21:00"
+          },
+          "commercial_sale": {
+            "enabled": true,
+            "running": true,
+            "within_window": false,
+            "listing_total": 100,
+            "listing_complete": 4,
+            "last_error": null,
+            "window_start": "09:00",
+            "window_end": "21:00"
+          }
+        },
+        "code_targets": {
+          "current": "/opt/crm-connector/releases/commercial-20261201T141406Z-4cd62fdb62",
+          "vision-current": "/opt/crm-connector/releases/commercial-20261201T141406Z-4cd62fdb62"
+        },
+        "commercial_vision": {
+          "listing_vision": {
+            "commercial_rental": 91,
+            "commercial_sale": 86
+          },
+          "listing_photo_vision": {
+            "commercial_rental": 1,
+            "commercial_sale": 1
+          }
+        },
+        "free_gib": 6.14
+      }
+    },
+    {
+      "event": "deployed",
+      "tag": "commercial-20261201T141406Z-4cd62fdb62",
+      "release": "/opt/crm-connector/releases/commercial-20261201T141406Z-4cd62fdb62",
+      "backup": "/var/backups/crm-connector/commercial-20261201T141406Z-4cd62fdb62",
+      "report": {
+        "services": {
+          "crm-connector.service": {
+            "MainPID": "299457",
+            "NRestarts": "0",
+            "WorkingDirectory": "/opt/crm-connector/current",
+            "ActiveState": "active",
+            "SubState": "running"
+          },
+          "archive-vision.service": {
+            "MainPID": "299910",
+            "NRestarts": "0",
+            "WorkingDirectory": "/opt/crm-connector/vision-current",
+            "ActiveState": "active",
+            "SubState": "running",
+            "source_count": 4
+          },
+          "archive-photo-vision.service": {
+            "MainPID": "299912",
+            "NRestarts": "0",
+            "WorkingDirectory": "/opt/crm-connector/vision-current",
+            "ActiveState": "active",
+            "SubState": "running",
+            "source_count": 4
+          }
+        },
+        "archives": {
+          "rental": {
+            "enabled": true,
+            "running": true,
+            "within_window": false,
+            "listing_total": 195535,
+            "listing_complete": 194813,
+            "last_error": null,
+            "window_start": "09:00",
+            "window_end": "21:00"
+          },
+          "sale": {
+            "enabled": true,
+            "running": true,
+            "within_window": false,
+            "listing_total": 226643,
+            "listing_complete": 226628,
+            "last_error": null,
+            "window_start": "09:00",
+            "window_end": "21:00"
+          },
+          "commercial_rental": {
+            "enabled": true,
+            "running": true,
+            "within_window": false,
+            "listing_total": 100,
+            "listing_complete": 4,
+            "last_error": null,
+            "window_start": "09:00",
+            "window_end": "21:00"
+          },
+          "commercial_sale": {
+            "enabled": true,
+            "running": true,
+            "within_window": false,
+            "listing_total": 100,
+            "listing_complete": 4,
+            "last_error": null,
+            "window_start": "09:00",
+            "window_end": "21:00"
+          }
+        },
+        "code_targets": {
+          "current": "/opt/crm-connector/releases/commercial-20261201T141406Z-4cd62fdb62",
+          "vision-current": "/opt/crm-connector/releases/commercial-20261201T141406Z-4cd62fdb62"
+        },
+        "commercial_vision": {
+          "listing_vision": {
+            "commercial_rental": 91,
+            "commercial_sale": 86
+          },
+          "listing_photo_vision": {
+            "commercial_rental": 1,
+            "commercial_sale": 1
+          }
+        },
+        "free_gib": 6.14
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+# Local runtime databases & debug artifacts (never commit binary DBs)
+run/
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.tmp
+.env
+__pycache__/
+*.py[cod]
+.pytest_cache/

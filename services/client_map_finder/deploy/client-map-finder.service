@@ -1,0 +1,32 @@
+[Unit]
+Description=Beike customer property map
+After=network-online.target crm-connector.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=client-map-finder
+Group=client-map-finder
+SupplementaryGroups=client-map-share
+UMask=0007
+WorkingDirectory=/opt/client-map-finder/current
+Environment=APP_ENV=production
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=NO_PROXY=127.0.0.1,localhost
+EnvironmentFile=/etc/client-map-finder/client-map-finder.env
+ExecStartPre=/opt/client-map-finder/venv/bin/python /opt/client-map-finder/current/deploy/check_runtime.py
+ExecStart=/opt/client-map-finder/venv/bin/uvicorn app.main:create_app --factory --host 127.0.0.1 --port 8030 --proxy-headers --forwarded-allow-ips 127.0.0.1
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadOnlyPaths=/var/lib/client-map-finder/geo
+ReadOnlyPaths=-/var/lib/client-map-finder/index
+ReadWritePaths=/var/lib/client-map-finder/share
+InaccessiblePaths=-/var/lib/crm-connector -/etc/crm-connector
+
+[Install]
+WantedBy=multi-user.target

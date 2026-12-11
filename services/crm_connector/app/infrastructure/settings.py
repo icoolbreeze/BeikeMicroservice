@@ -18,6 +18,20 @@ DEFAULT_HTTP_USER_AGENT = (
     "(KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36"
 )
 DEFAULT_HTTP_ACCEPT_LANGUAGE = "zh-CN,zh;q=0.9"
+_DEFAULT_CLIENT_MAP_RUN_DIR = (
+    Path(__file__).resolve().parents[3] / "client_map_finder" / "run"
+)
+_SERVICE_ROOT = Path(__file__).resolve().parents[2]
+
+
+def _resolve_optional_path(raw: str | None) -> str:
+    val = (raw or "").strip()
+    if not val:
+        return ""
+    p = Path(val)
+    if not p.is_absolute():
+        p = _SERVICE_ROOT / p
+    return str(p)
 
 
 @dataclass(frozen=True)
@@ -36,6 +50,7 @@ class Settings:
     crm_house_origin: str = "https://house.link.lianjia.com"
     crm_trusteeship_origin: str = "https://trusteeship.link.lianjia.com"
     crm_haofang_origin: str = "https://haofang.lianjia.com"
+    crm_commercial_origin: str = "https://listing-de.ke.com"
     crm_default_city_code: str = "510100"
     http_user_agent: str = DEFAULT_HTTP_USER_AGENT
     http_accept_language: str = DEFAULT_HTTP_ACCEPT_LANGUAGE
@@ -109,12 +124,84 @@ class Settings:
     sale_archive_window_start: str = "09:00"
     sale_archive_window_end: str = "21:00"
 
+    # --- 商办 / 商铺写字楼 localization (listing-de.ke.com, default off) ---
+    # Separate DBs for rental and sale sharing the commercial archive runner/store/plan.
+    # Default disabled so publishing never amplifies upstream requests without explicit verification.
+    commercial_rental_archive_enabled: bool = False
+    commercial_rental_archive_db_path: str = "./run/commercial_rental_archive.sqlite3"
+    commercial_rental_archive_daily_request_cap: int = 0
+    commercial_rental_archive_detail_daily_cap: int = 0
+    commercial_rental_archive_detail_ttl_days: int = 14
+    commercial_rental_archive_list_delay_min_seconds: float = 8.0
+    commercial_rental_archive_list_delay_max_seconds: float = 25.0
+    commercial_rental_archive_detail_delay_min_seconds: float = 2.0
+    commercial_rental_archive_detail_delay_max_seconds: float = 2.0
+    commercial_rental_archive_pause_every_min: int = 8
+    commercial_rental_archive_pause_every_max: int = 15
+    commercial_rental_archive_pause_seconds_min: float = 120.0
+    commercial_rental_archive_pause_seconds_max: float = 360.0
+    commercial_rental_archive_window_start: str = "09:00"
+    commercial_rental_archive_window_end: str = "21:00"
+    commercial_rental_archive_page_size: int = 50
+    commercial_rental_archive_max_pages_per_unit: int = 0
+
+    commercial_sale_archive_enabled: bool = False
+    commercial_sale_archive_db_path: str = "./run/commercial_sale_archive.sqlite3"
+    commercial_sale_archive_daily_request_cap: int = 0
+    commercial_sale_archive_detail_daily_cap: int = 0
+    commercial_sale_archive_detail_ttl_days: int = 14
+    commercial_sale_archive_list_delay_min_seconds: float = 8.0
+    commercial_sale_archive_list_delay_max_seconds: float = 25.0
+    commercial_sale_archive_detail_delay_min_seconds: float = 2.0
+    commercial_sale_archive_detail_delay_max_seconds: float = 2.0
+    commercial_sale_archive_pause_every_min: int = 8
+    commercial_sale_archive_pause_every_max: int = 15
+    commercial_sale_archive_pause_seconds_min: float = 120.0
+    commercial_sale_archive_pause_seconds_max: float = 360.0
+    commercial_sale_archive_window_start: str = "09:00"
+    commercial_sale_archive_window_end: str = "21:00"
+    commercial_sale_archive_page_size: int = 50
+    commercial_sale_archive_max_pages_per_unit: int = 0
+
+    commercial_rate_limit_backoff_seconds: float = 300.0
+    commercial_rate_limit_max_backoff_seconds: float = 1800.0
+
+    # --- client_map_finder local admin bridge (8020 only) -----------------
+    client_map_geo_master_db_path: str = str(
+        _DEFAULT_CLIENT_MAP_RUN_DIR / "geo_master.sqlite3"
+    )
+    client_map_public_index_db_path: str = str(
+        _DEFAULT_CLIENT_MAP_RUN_DIR / "public_map_index.sqlite3"
+    )
+    client_map_internal_code_map_db_path: str = str(
+        _DEFAULT_CLIENT_MAP_RUN_DIR / "internal_code_map.sqlite3"
+    )
+    client_map_share_db_path: str = str(
+        _DEFAULT_CLIENT_MAP_RUN_DIR / "share_collections.sqlite3"
+    )
+    client_map_public_base_url: str = "http://127.0.0.1:8030"
+    client_map_admin_token: str = ""
+    client_map_rebuild_script: str = ""
+    client_map_publication_file: str = ""
+    live_map_enabled: bool = True
+    live_map_internal_token: str = ""
+    live_map_window_start: str = ""
+    live_map_window_end: str = ""
+    live_map_upstream_map_rpm: int = 30
+    live_map_upstream_detail_rpm: int = 15
+    live_map_district_cache_seconds: int = 180
+    live_map_bizcircle_cache_seconds: int = 120
+    live_map_community_cache_seconds: int = 60
+    live_map_listings_cache_seconds: int = 60
+
 
 def load_settings() -> Settings:
     cors_raw = os.getenv("CC_CORS_ORIGINS", "")
     store_path = os.getenv("CC_CREDENTIAL_STORE_PATH", "").strip()
     archive_db_path = os.getenv("CC_RENTAL_ARCHIVE_DB_PATH", "").strip()
     sale_archive_db_path = os.getenv("CC_SALE_ARCHIVE_DB_PATH", "").strip()
+    commercial_rental_db_path = os.getenv("CC_COMMERCIAL_RENTAL_ARCHIVE_DB_PATH", "").strip()
+    commercial_sale_db_path = os.getenv("CC_COMMERCIAL_SALE_ARCHIVE_DB_PATH", "").strip()
     return Settings(
         bound_employee_principal=os.getenv("CC_BOUND_EMPLOYEE_PRINCIPAL", "").strip(),
         mcp_transport=os.getenv("CC_MCP_TRANSPORT", "stdio").strip() or "stdio",
@@ -140,6 +227,8 @@ def load_settings() -> Settings:
         or "https://trusteeship.link.lianjia.com",
         crm_haofang_origin=os.getenv("CC_CRM_HAOFANG_ORIGIN", "").strip()
         or "https://haofang.lianjia.com",
+        crm_commercial_origin=os.getenv("CC_CRM_COMMERCIAL_ORIGIN", "").strip()
+        or "https://listing-de.ke.com",
         crm_default_city_code=os.getenv("CC_CRM_DEFAULT_CITY_CODE", "510100").strip()
         or "510100",
         http_user_agent=(
@@ -277,4 +366,160 @@ def load_settings() -> Settings:
         sale_archive_window_end=os.getenv(
             "CC_SALE_ARCHIVE_WINDOW_END", "21:00"
         ).strip() or "21:00",
+        commercial_rental_archive_enabled=os.getenv(
+            "CC_COMMERCIAL_RENTAL_ARCHIVE_ENABLED", "0"
+        ).strip().lower() in ("1", "true", "yes", "on"),
+        commercial_rental_archive_db_path=commercial_rental_db_path
+        or str(Path("./run/commercial_rental_archive.sqlite3").resolve()),
+        commercial_rental_archive_daily_request_cap=int(
+            os.getenv("CC_COMMERCIAL_RENTAL_ARCHIVE_DAILY_REQUEST_CAP", "0")
+        ),
+        commercial_rental_archive_detail_daily_cap=int(
+            os.getenv("CC_COMMERCIAL_RENTAL_ARCHIVE_DETAIL_DAILY_CAP", "0")
+        ),
+        commercial_rental_archive_detail_ttl_days=int(
+            os.getenv("CC_COMMERCIAL_RENTAL_ARCHIVE_DETAIL_TTL_DAYS", "14")
+        ),
+        commercial_rental_archive_list_delay_min_seconds=float(
+            os.getenv("CC_COMMERCIAL_RENTAL_ARCHIVE_LIST_DELAY_MIN_SECONDS", "8")
+        ),
+        commercial_rental_archive_list_delay_max_seconds=float(
+            os.getenv("CC_COMMERCIAL_RENTAL_ARCHIVE_LIST_DELAY_MAX_SECONDS", "25")
+        ),
+        commercial_rental_archive_detail_delay_min_seconds=float(
+            os.getenv("CC_COMMERCIAL_RENTAL_ARCHIVE_DETAIL_DELAY_MIN_SECONDS", "2")
+        ),
+        commercial_rental_archive_detail_delay_max_seconds=float(
+            os.getenv("CC_COMMERCIAL_RENTAL_ARCHIVE_DETAIL_DELAY_MAX_SECONDS", "2")
+        ),
+        commercial_rental_archive_pause_every_min=int(
+            os.getenv("CC_COMMERCIAL_RENTAL_ARCHIVE_PAUSE_EVERY_MIN", "8")
+        ),
+        commercial_rental_archive_pause_every_max=int(
+            os.getenv("CC_COMMERCIAL_RENTAL_ARCHIVE_PAUSE_EVERY_MAX", "15")
+        ),
+        commercial_rental_archive_pause_seconds_min=float(
+            os.getenv("CC_COMMERCIAL_RENTAL_ARCHIVE_PAUSE_SECONDS_MIN", "120")
+        ),
+        commercial_rental_archive_pause_seconds_max=float(
+            os.getenv("CC_COMMERCIAL_RENTAL_ARCHIVE_PAUSE_SECONDS_MAX", "360")
+        ),
+        commercial_rental_archive_window_start=os.getenv(
+            "CC_COMMERCIAL_RENTAL_ARCHIVE_WINDOW_START", "09:00"
+        ).strip() or "09:00",
+        commercial_rental_archive_window_end=os.getenv(
+            "CC_COMMERCIAL_RENTAL_ARCHIVE_WINDOW_END", "21:00"
+        ).strip() or "21:00",
+        commercial_rental_archive_page_size=min(
+            max(int(os.getenv("CC_COMMERCIAL_RENTAL_ARCHIVE_PAGE_SIZE", "50")), 1), 50
+        ),
+        commercial_rental_archive_max_pages_per_unit=max(
+            int(os.getenv("CC_COMMERCIAL_RENTAL_ARCHIVE_MAX_PAGES_PER_UNIT", "0")), 0
+        ),
+        commercial_sale_archive_enabled=os.getenv(
+            "CC_COMMERCIAL_SALE_ARCHIVE_ENABLED", "0"
+        ).strip().lower() in ("1", "true", "yes", "on"),
+        commercial_sale_archive_db_path=commercial_sale_db_path
+        or str(Path("./run/commercial_sale_archive.sqlite3").resolve()),
+        commercial_sale_archive_daily_request_cap=int(
+            os.getenv("CC_COMMERCIAL_SALE_ARCHIVE_DAILY_REQUEST_CAP", "0")
+        ),
+        commercial_sale_archive_detail_daily_cap=int(
+            os.getenv("CC_COMMERCIAL_SALE_ARCHIVE_DETAIL_DAILY_CAP", "0")
+        ),
+        commercial_sale_archive_detail_ttl_days=int(
+            os.getenv("CC_COMMERCIAL_SALE_ARCHIVE_DETAIL_TTL_DAYS", "14")
+        ),
+        commercial_sale_archive_list_delay_min_seconds=float(
+            os.getenv("CC_COMMERCIAL_SALE_ARCHIVE_LIST_DELAY_MIN_SECONDS", "8")
+        ),
+        commercial_sale_archive_list_delay_max_seconds=float(
+            os.getenv("CC_COMMERCIAL_SALE_ARCHIVE_LIST_DELAY_MAX_SECONDS", "25")
+        ),
+        commercial_sale_archive_detail_delay_min_seconds=float(
+            os.getenv("CC_COMMERCIAL_SALE_ARCHIVE_DETAIL_DELAY_MIN_SECONDS", "2")
+        ),
+        commercial_sale_archive_detail_delay_max_seconds=float(
+            os.getenv("CC_COMMERCIAL_SALE_ARCHIVE_DETAIL_DELAY_MAX_SECONDS", "2")
+        ),
+        commercial_sale_archive_pause_every_min=int(
+            os.getenv("CC_COMMERCIAL_SALE_ARCHIVE_PAUSE_EVERY_MIN", "8")
+        ),
+        commercial_sale_archive_pause_every_max=int(
+            os.getenv("CC_COMMERCIAL_SALE_ARCHIVE_PAUSE_EVERY_MAX", "15")
+        ),
+        commercial_sale_archive_pause_seconds_min=float(
+            os.getenv("CC_COMMERCIAL_SALE_ARCHIVE_PAUSE_SECONDS_MIN", "120")
+        ),
+        commercial_sale_archive_pause_seconds_max=float(
+            os.getenv("CC_COMMERCIAL_SALE_ARCHIVE_PAUSE_SECONDS_MAX", "360")
+        ),
+        commercial_sale_archive_window_start=os.getenv(
+            "CC_COMMERCIAL_SALE_ARCHIVE_WINDOW_START", "09:00"
+        ).strip() or "09:00",
+        commercial_sale_archive_window_end=os.getenv(
+            "CC_COMMERCIAL_SALE_ARCHIVE_WINDOW_END", "21:00"
+        ).strip() or "21:00",
+        commercial_sale_archive_page_size=min(
+            max(int(os.getenv("CC_COMMERCIAL_SALE_ARCHIVE_PAGE_SIZE", "50")), 1), 50
+        ),
+        commercial_sale_archive_max_pages_per_unit=max(
+            int(os.getenv("CC_COMMERCIAL_SALE_ARCHIVE_MAX_PAGES_PER_UNIT", "0")), 0
+        ),
+        commercial_rate_limit_backoff_seconds=max(
+            1.0, float(os.getenv("CC_COMMERCIAL_RATE_LIMIT_BACKOFF_SECONDS", "300"))
+        ),
+        commercial_rate_limit_max_backoff_seconds=max(
+            60.0, float(os.getenv("CC_COMMERCIAL_RATE_LIMIT_MAX_BACKOFF_SECONDS", "1800"))
+        ),
+        client_map_geo_master_db_path=(
+            os.getenv("CC_CLIENT_MAP_GEO_MASTER_DB_PATH", "").strip()
+            or str(_DEFAULT_CLIENT_MAP_RUN_DIR / "geo_master.sqlite3")
+        ),
+        client_map_public_index_db_path=(
+            os.getenv("CC_CLIENT_MAP_PUBLIC_INDEX_DB_PATH", "").strip()
+            or str(_DEFAULT_CLIENT_MAP_RUN_DIR / "public_map_index.sqlite3")
+        ),
+        client_map_internal_code_map_db_path=(
+            os.getenv("CC_CLIENT_MAP_INTERNAL_CODE_MAP_DB_PATH", "").strip()
+            or str(_DEFAULT_CLIENT_MAP_RUN_DIR / "internal_code_map.sqlite3")
+        ),
+        client_map_share_db_path=(
+            os.getenv("CC_CLIENT_MAP_SHARE_DB_PATH", "").strip()
+            or str(_DEFAULT_CLIENT_MAP_RUN_DIR / "share_collections.sqlite3")
+        ),
+        client_map_public_base_url=(
+            os.getenv("CC_CLIENT_MAP_PUBLIC_BASE_URL", "").strip()
+            or "http://127.0.0.1:8030"
+        ).rstrip("/"),
+        client_map_admin_token=os.getenv("CC_CLIENT_MAP_ADMIN_TOKEN", "").strip(),
+        client_map_rebuild_script=os.getenv("CC_CLIENT_MAP_REBUILD_SCRIPT", "").strip(),
+        client_map_publication_file=_resolve_optional_path(
+            os.getenv("CC_CLIENT_MAP_PUBLICATION_FILE")
+        ),
+        live_map_enabled=os.getenv("CC_LIVE_MAP_ENABLED", "true")
+        .strip()
+        .lower()
+        in ("1", "true", "yes", "on"),
+        live_map_internal_token=os.getenv("CC_LIVE_MAP_INTERNAL_TOKEN", "").strip(),
+        live_map_window_start=os.getenv("CC_LIVE_MAP_WINDOW_START", "").strip(),
+        live_map_window_end=os.getenv("CC_LIVE_MAP_WINDOW_END", "").strip(),
+        live_map_upstream_map_rpm=max(
+            1, int(os.getenv("CC_LIVE_MAP_UPSTREAM_MAP_RPM", "30"))
+        ),
+        live_map_upstream_detail_rpm=max(
+            1, int(os.getenv("CC_LIVE_MAP_UPSTREAM_DETAIL_RPM", "15"))
+        ),
+        live_map_district_cache_seconds=max(
+            0, int(os.getenv("CC_LIVE_MAP_DISTRICT_CACHE_SECONDS", "180"))
+        ),
+        live_map_bizcircle_cache_seconds=max(
+            0, int(os.getenv("CC_LIVE_MAP_BIZCIRCLE_CACHE_SECONDS", "120"))
+        ),
+        live_map_community_cache_seconds=max(
+            0, int(os.getenv("CC_LIVE_MAP_COMMUNITY_CACHE_SECONDS", "60"))
+        ),
+        live_map_listings_cache_seconds=max(
+            0, int(os.getenv("CC_LIVE_MAP_LISTINGS_CACHE_SECONDS", "60"))
+        ),
     )

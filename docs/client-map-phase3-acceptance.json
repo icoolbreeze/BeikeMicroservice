@@ -1,0 +1,97 @@
+{
+  "phase": "client-map-phase3-e2e",
+  "crm_requests_made": 0,
+  "cleaned_temp_collections": 4,
+  "screenshots_dir": "C:\\Users\\shipi\\AI-work\\crm-map-research-20261205\\phase3_screenshots",
+  "pc_viewport": "1440x900",
+  "mobile_viewport": "390x844 (has_touch=True)",
+  "client_pc_checks": {
+    "pc_compare": {
+      "tray_button": "开始对比 (3/4)",
+      "columns": 3,
+      "lowest_price_badge": true,
+      "vision_section_present": true,
+      "rows_all": 25,
+      "rows_diff_only": 13,
+      "rows_restored": 25,
+      "compare_short_id": "GSP5PRX9",
+      "photos_no_referrer": true,
+      "passed": true
+    },
+    "pc_wishlist": {
+      "sale_filter_empty": true,
+      "rental_count": 3,
+      "wl_short_id": "ZK7TGD2P",
+      "wechat_text_preview": "【周末优先看这3套】共 3 套意向房源\n1. 万科城市花园 | 1室0厅0卫/38.51㎡ | ¥300/月 | 编号 CD-R-N6QPRLME\n2. 澳龙名城 | 1室0厅0卫/19.99㎡ | ¥320/月 | 编号 CD-R-LH9SFPXN\n3. 华润自在域 | 1室0厅0卫/33.72㎡ | ¥300/月 | 编号 CD-R-N9GJHFRJ\n看房地图链接：http://127.0.0.1:53320/s/ZK7TGD2P",
+      "passed": true
+    },
+    "pc_stability_and_redlines": {
+      "zero_leaks": true,
+      "leaks": [],
+      "zero_ak_in_tiles": true,
+      "zero_referer_in_tiles": true,
+      "zero_referer_in_photos": true,
+      "console_errors": [],
+      "page_errors": [],
+      "api_errors": [],
+      "passed": true
+    }
+  },
+  "client_mobile_checks": {
+    "mobile_compare_and_wishlist": {
+      "tray_zero_overflow": true,
+      "modal_zero_overflow": true,
+      "wishlist_zero_overflow": true,
+      "scroll_width": 390,
+      "client_width": 390,
+      "lowest_price_badge": true,
+      "zero_leaks": true,
+      "zero_ak_in_tiles": true,
+      "zero_referer_in_tiles": true,
+      "console_errors": [],
+      "page_errors": [],
+      "api_errors": [],
+      "passed": true
+    }
+  },
+  "dashboard_and_roundtrip_checks": {
+    "dash_01_status_and_regression": {
+      "status_has_24_225": true,
+      "status_has_17_465": true,
+      "status_has_1941": true,
+      "status_has_89_fake_filtered": true,
+      "overview_tab_intact": true,
+      "passed": true
+    },
+    "dash_02_custom_generator_qr_and_toggle": {
+      "inputs_preserved_on_refresh": true,
+      "custom_short_id": "A7KWZHJ7",
+      "qr_svg_rendered": true,
+      "zero_external_qr_api": true,
+      "disabled_ok": true,
+      "reenabled_ok": true,
+      "passed": true
+    },
+    "dash_03_client_custom_restore": {
+      "banner_title_ok": true,
+      "exit_btn_ok": true,
+      "pinned_count": 2,
+      "pinned_badge_ok": true,
+      "district_scope_restored": true,
+      "filters_restored": true,
+      "zero_leaks": true,
+      "passed": true
+    },
+    "dash_04_resolve_wechat_codes": {
+      "resolved_rows_count": 3,
+      "recognized_wishlist_short_id": true,
+      "recovered_raw_crm_ids": true,
+      "has_copy_and_workbench_buttons": true,
+      "console_errors": [],
+      "page_errors": [],
+      "api_errors": [],
+      "passed": true
+    }
+  },
+  "overall_passed": true
+}

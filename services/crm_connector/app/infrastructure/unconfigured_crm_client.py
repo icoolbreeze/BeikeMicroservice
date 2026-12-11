@@ -2,6 +2,11 @@ from __future__ import annotations
 
 from app.domain.errors import UpstreamNotConfiguredError
 from app.domain.models import (
+    CommercialFilterOption,
+    CommercialListingDetail,
+    CommercialListingFilters,
+    CommercialListingPage,
+    CommercialUserContext,
     ListingDetailInfo,
     ListingProspect,
     Principal,
@@ -121,4 +126,25 @@ class UnconfiguredCrmClient:
     def search_trusteeship_listings(
         self, *, page: int, page_size: int, cell_code: str | None = None
     ) -> TrusteeshipListingPage:
+        raise UpstreamNotConfiguredError("CRM upstream routes have not been configured")
+
+    def get_commercial_user_context(self) -> CommercialUserContext:
+        raise UpstreamNotConfiguredError("CRM upstream routes have not been configured")
+
+    def commercial_filter_options(self) -> tuple[CommercialFilterOption, ...]:
+        raise UpstreamNotConfiguredError("CRM upstream routes have not been configured")
+
+    def search_commercial_listings(
+        self, filters: CommercialListingFilters
+    ) -> CommercialListingPage:
+        raise UpstreamNotConfiguredError("CRM upstream routes have not been configured")
+
+    def get_commercial_listing_detail(
+        self,
+        listing_id: str,
+        *,
+        trade_type: str,
+        property_type: str | None = None,
+        del_type: int | None = None,
+    ) -> CommercialListingDetail:
         raise UpstreamNotConfiguredError("CRM upstream routes have not been configured")

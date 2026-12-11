@@ -1,0 +1,176 @@
+{
+  "tag": "commercial-20261201T141406Z-4cd62fdb62",
+  "action": "stage",
+  "exit_code": 0,
+  "events": [
+    {
+      "event": "prepared",
+      "release": "/opt/crm-connector/releases/commercial-20261201T141406Z-4cd62fdb62",
+      "provider": "moma",
+      "free_gib": 12.21
+    },
+    {
+      "event": "stage_smoke",
+      "report": {
+        "mode": "stage",
+        "checks": {
+          "fresh_stage_archives": true,
+          "rental_office_list": true,
+          "rental_office_detail_0": true,
+          "rental_office_detail_1": true,
+          "rental_shop_list": true,
+          "rental_shop_detail_0": true,
+          "rental_shop_detail_1": true,
+          "rental_seed_has_both_types": true,
+          "rental_seed_details": true,
+          "sale_office_list": true,
+          "sale_office_detail_0": true,
+          "sale_office_detail_1": true,
+          "sale_shop_list": true,
+          "sale_shop_detail_0": true,
+          "sale_shop_detail_1": true,
+          "sale_seed_has_both_types": true,
+          "sale_seed_details": true,
+          "configured_real_moma_provider": true,
+          "rental_floor_no_errors": true,
+          "rental_photo_no_errors": true,
+          "rental_real_floor_model": true,
+          "rental_real_photo_model": true,
+          "sale_floor_no_errors": true,
+          "sale_photo_no_errors": true,
+          "sale_real_floor_model": true,
+          "sale_real_photo_model": true,
+          "credentials_unchanged": true
+        },
+        "archives": {
+          "rental": {
+            "total": 100,
+            "active": 100,
+            "detail_statuses": {
+              "none": 96,
+              "complete": 4,
+              "skipped_unsupported": 0,
+              "failed": 0
+            },
+            "property_types": {
+              "office": 50,
+              "shop": 50
+            },
+            "cursor_reset_for_full_sweep": true
+          },
+          "sale": {
+            "total": 100,
+            "active": 100,
+            "detail_statuses": {
+              "none": 96,
+              "complete": 4,
+              "skipped_unsupported": 0,
+              "failed": 0
+            },
+            "property_types": {
+              "office": 50,
+              "shop": 50
+            },
+            "cursor_reset_for_full_sweep": true
+          }
+        },
+        "models": {
+          "rental": {
+            "real_calls": {
+              "floor": 1,
+              "photo": 1,
+              "floor_valid": 1,
+              "photo_valid": 1
+            },
+            "floor_metrics": {
+              "success": 0,
+              "miss": 1,
+              "error": 0,
+              "cache_hit": 0,
+              "url_cache_hit": 0,
+              "sha_cache_hit": 0,
+              "pending": 1,
+              "cooldown": 0,
+              "attempted": 1,
+              "scanned": 91,
+              "has_failure": false,
+              "pass_complete": false
+            },
+            "photo_metrics": {
+              "success": 1,
+              "miss": 0,
+              "error": 0,
+              "cache_hit": 0,
+              "url_cache_hit": 0,
+              "sha_cache_hit": 0,
+              "pending": 1,
+              "cooldown": 0,
+              "attempted": 1,
+              "scanned": 1,
+              "has_failure": false,
+              "pass_complete": false
+            }
+          },
+          "sale": {
+            "real_calls": {
+              "floor": 1,
+              "photo": 1,
+              "floor_valid": 1,
+              "photo_valid": 1
+            },
+            "floor_metrics": {
+              "success": 0,
+              "miss": 1,
+              "error": 0,
+              "cache_hit": 0,
+              "url_cache_hit": 0,
+              "sha_cache_hit": 0,
+              "pending": 1,
+              "cooldown": 0,
+              "attempted": 1,
+              "scanned": 86,
+              "has_failure": false,
+              "pass_complete": false
+            },
+            "photo_metrics": {
+              "success": 1,
+              "miss": 0,
+              "error": 0,
+              "cache_hit": 0,
+              "url_cache_hit": 0,
+              "sha_cache_hit": 0,
+              "pending": 1,
+              "cooldown": 0,
+              "attempted": 1,
+              "scanned": 1,
+              "has_failure": false,
+              "pass_complete": false
+            }
+          }
+        },
+        "recorded_model_ids": {
+          "image_observation": [
+            {
+              "model": "doubao-seed-1.6-251015",
+              "status": "miss",
+              "count": 2
+            }
+          ],
+          "photo_observation": [
+            {
+              "model": "doubao-seed-1.6-251015",
+              "status": "ok",
+              "count": 2
+            }
+          ]
+        },
+        "result": "passed"
+      }
+    },
+    {
+      "event": "stage_passed",
+      "tag": "commercial-20261201T141406Z-4cd62fdb62",
+      "release": "/opt/crm-connector/releases/commercial-20261201T141406Z-4cd62fdb62"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "action": "prepare",
+  "tag": "commercial-live-20261202T072548Z-53506046ef",
+  "exit_code": 0,
+  "events": [
+    {
+      "event": "prepared",
+      "tag": "commercial-live-20261202T072548Z-53506046ef",
+      "release": "/opt/crm-connector/releases/commercial-live-20261202T072548Z-53506046ef",
+      "stage": "prepared"
+    }
+  ]
+}

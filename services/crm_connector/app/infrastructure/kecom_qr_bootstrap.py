@@ -68,6 +68,24 @@ _BUSINESS_COOKIE_NAMES = (
     "lianjia_trusteeship_token_secure",
 )
 
+_COMMERCIAL_EXCHANGE_COOKIE_NAMES = (
+    "crep-listing-token",
+    "de_city_id",
+    "de_role_id",
+    "de_role_id_list",
+    "de_uc_id",
+    "lianjia_ssid",
+    "lianjia_uuid",
+)
+
+_COMMERCIAL_ONLY_COOKIE_NAMES = (
+    "crep-listing-token",
+    "de_city_id",
+    "de_role_id",
+    "de_role_id_list",
+    "de_uc_id",
+)
+
 _REFRESH_COOKIE_NAMES = (
     "TGC",
     "TGC_Secure",
@@ -221,6 +239,49 @@ class KeComQrBootstrapProvider:
         # plants puzu_lease_token / UCID / csrfSecret.
         business_cookies, refreshed_refresh_cookies = self._establish_business_session()
         return self._build_result(business_cookies, refreshed_refresh_cookies)
+
+    def exchange_commercial_cookies(self, current: ActiveCredential) -> dict[str, str]:
+        """Perform an in-memory CAS ticket exchange for listing-de.ke.com via TGC."""
+        refresh_cookies = self._deserialize_refresh_material(current.refresh_material)
+        if not refresh_cookies or "TGC" not in refresh_cookies:
+            return {}
+        for name in _COMMERCIAL_ONLY_COOKIE_NAMES:
+            self._client.cookies.delete(name)
+        self._seed_cookies(self._settings.crm_login_base, refresh_cookies)
+        if not self._run_commercial_cas_hop():
+            return {}
+        out: dict[str, str] = {}
+        for cookie in self._client.cookies.jar:
+            if cookie.name in _COMMERCIAL_EXCHANGE_COOKIE_NAMES and cookie.value is not None:
+                out[cookie.name] = cookie.value
+        if "crep-listing-token" not in out:
+            return {}
+        return out
+
+    def _run_commercial_cas_hop(self) -> bool:
+        commercial_service = (
+            f"{self._settings.crm_commercial_origin}/login?gotoURL=%252Fpc%252Fde%252Flist"
+        )
+        try:
+            commercial_response = self._client.get(
+                f"{self._settings.crm_login_base}/login",
+                params={"service": commercial_service},
+                follow_redirects=True,
+            )
+            self._log_exchange_hop("commercial_cas_chain", commercial_response)
+            if commercial_response.status_code >= 400:
+                logger.warning(
+                    "auth.bootstrap.commercial_hop_failed status=%s",
+                    commercial_response.status_code,
+                )
+                return False
+            return True
+        except httpx.HTTPError as exc:
+            logger.warning(
+                "auth.bootstrap.commercial_hop_error class=%s",
+                exc.__class__.__name__,
+            )
+            return False
 
     def validate(self, credential_material: bytes) -> Principal:
         cookies = self._deserialize_business_material(credential_material)

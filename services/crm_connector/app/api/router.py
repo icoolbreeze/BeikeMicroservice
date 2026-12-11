@@ -10,6 +10,12 @@ from app.api.schemas import (
     ArchiveListingResponse,
     ArchiveStatusResponse,
     ArchiveTickResponse,
+    CommercialArchiveListingPageResponse,
+    CommercialArchiveListingResponse,
+    CommercialArchiveStatusResponse,
+    CommercialArchiveTickResponse,
+    CommercialFilterOptionResponse,
+    CommercialUserContextResponse,
     SaleArchiveListingPageResponse,
     SaleArchiveListingResponse,
     SaleArchiveStatusResponse,
@@ -46,8 +52,11 @@ from app.api.schemas import (
     TrusteeshipDetailResponse,
     TrusteeshipListingPageResponse,
     TrusteeshipListingSearchRequest,
+    EnterpriseWorkbenchOpenResponse,
+    EnterpriseWorkbenchStatusResponse,
     WorkbenchOpenResponse,
 )
+from app.application.commercial_archive import CommercialArchiveRunner
 from app.application.qr_login import QrLoginManager
 from app.application.rental_archive import RentalArchiveRunner
 from app.application.sale_archive import SaleArchiveRunner
@@ -290,6 +299,39 @@ def open_rental_workbench(
     """
     url = invoke(lambda: opener.open_rental_listing(listing_id))
     return WorkbenchOpenResponse(listing_id=listing_id.strip(), url=url, opened=True)
+
+
+@router.get(
+    "/workbench/enterprise/status",
+    response_model=EnterpriseWorkbenchStatusResponse,
+)
+def get_enterprise_workbench_status(
+    opener: Annotated[WorkbenchBrowser, Depends(workbench_opener)],
+) -> EnterpriseWorkbenchStatusResponse:
+    """Report local workbench readiness for enterprise SSO direct launch."""
+    return EnterpriseWorkbenchStatusResponse(**opener.enterprise_status())
+
+
+@router.post(
+    "/workbench/enterprise/{entry_id}/open",
+    response_model=EnterpriseWorkbenchOpenResponse,
+)
+def open_enterprise_workbench(
+    entry_id: str,
+    opener: Annotated[WorkbenchBrowser, Depends(workbench_opener)],
+) -> EnterpriseWorkbenchOpenResponse:
+    """Open an allowlisted enterprise SSO entry in the headed workbench browser.
+
+    Only static allowlisted ``entry_id`` keys are accepted; arbitrary caller URLs
+    are never navigated.
+    """
+    entry, url = invoke(lambda: opener.open_enterprise_entry(entry_id))
+    return EnterpriseWorkbenchOpenResponse(
+        entry_id=entry.entry_id,
+        name=entry.name,
+        url=url,
+        opened=True,
+    )
 
 
 @router.get("/listings/rental/{listing_id}/redirect", response_model=RentalListingRedirectResponse)
@@ -632,3 +674,202 @@ def sale_archive_listing(
             },
         )
     return SaleArchiveListingResponse.from_domain(listing)
+
+
+# --- 商办 / 商铺写字楼 (listing-de.ke.com) -------------------------------
+
+
+@router.get(
+    "/listings/commercial/context",
+    response_model=CommercialUserContextResponse,
+)
+def commercial_user_context(
+    svc: Annotated[ConnectorService, Depends(service)],
+) -> CommercialUserContextResponse:
+    return CommercialUserContextResponse.from_domain(
+        invoke(svc.get_commercial_user_context)
+    )
+
+
+@router.get(
+    "/listings/commercial/filter-options",
+    response_model=list[CommercialFilterOptionResponse],
+)
+def commercial_filter_options(
+    svc: Annotated[ConnectorService, Depends(service)],
+) -> list[CommercialFilterOptionResponse]:
+    options = invoke(svc.commercial_filter_options)
+    return [CommercialFilterOptionResponse.from_domain(option) for option in options]
+
+
+def _commercial_archive(request: Request, trade_type: str) -> CommercialArchiveRunner:
+    attr = (
+        "crm_commercial_rental_archive_runner"
+        if trade_type == "rental"
+        else "crm_commercial_sale_archive_runner"
+    )
+    runner: CommercialArchiveRunner | None = getattr(request.app.state, attr, None)
+    if runner is None:
+        raise HTTPException(
+            status_code=UpstreamNotConfiguredError.status_code,
+            detail={
+                "code": UpstreamNotConfiguredError.code,
+                "message": f"commercial {trade_type} archive is not wired on this process",
+            },
+        )
+    return runner
+
+
+def commercial_rental_archive(request: Request) -> CommercialArchiveRunner:
+    return _commercial_archive(request, "rental")
+
+
+def commercial_sale_archive(request: Request) -> CommercialArchiveRunner:
+    return _commercial_archive(request, "sale")
+
+
+def _commercial_listings_page(
+    runner: CommercialArchiveRunner,
+    *,
+    district_id: str | None,
+    property_type: str | None,
+    active: bool,
+    page: int,
+    page_size: int,
+) -> CommercialArchiveListingPageResponse:
+    items, total = runner.store.list_listings(
+        district_id=district_id,
+        property_type=property_type,
+        active=active,
+        page=page,
+        page_size=page_size,
+    )
+    return CommercialArchiveListingPageResponse.from_domain(
+        items, page=page, page_size=page_size, total=total
+    )
+
+
+def _commercial_listing_detail(
+    runner: CommercialArchiveRunner,
+    listing_id: str,
+    *,
+    property_type: str | None = None,
+) -> CommercialArchiveListingResponse:
+    listing = runner.store.get_listing(listing_id, property_type=property_type)
+    if listing is None:
+        raise HTTPException(
+            status_code=404,
+            detail={
+                "code": "CRM_ARCHIVE_LISTING_NOT_FOUND",
+                "message": f"listing {listing_id} is not localized yet",
+            },
+        )
+    return CommercialArchiveListingResponse.from_domain(listing)
+
+
+@router.get(
+    "/archive/commercial_rental/status",
+    response_model=CommercialArchiveStatusResponse,
+)
+def commercial_rental_archive_status(
+    runner: Annotated[CommercialArchiveRunner, Depends(commercial_rental_archive)],
+) -> CommercialArchiveStatusResponse:
+    return CommercialArchiveStatusResponse.from_domain(runner.status())
+
+
+@router.post(
+    "/archive/commercial_rental/tick",
+    response_model=CommercialArchiveTickResponse,
+)
+def commercial_rental_archive_tick(
+    runner: Annotated[CommercialArchiveRunner, Depends(commercial_rental_archive)],
+) -> CommercialArchiveTickResponse:
+    return CommercialArchiveTickResponse.from_domain(invoke(runner.run_tick))
+
+
+@router.get(
+    "/archive/commercial_rental/listings",
+    response_model=CommercialArchiveListingPageResponse,
+)
+def commercial_rental_archive_listings(
+    runner: Annotated[CommercialArchiveRunner, Depends(commercial_rental_archive)],
+    district_id: str | None = Query(default=None),
+    property_type: str | None = Query(default=None),
+    active: bool = Query(default=True),
+    page: int = Query(default=1, ge=1),
+    page_size: int = Query(default=20, ge=1, le=50),
+) -> CommercialArchiveListingPageResponse:
+    return _commercial_listings_page(
+        runner,
+        district_id=district_id,
+        property_type=property_type,
+        active=active,
+        page=page,
+        page_size=page_size,
+    )
+
+
+@router.get(
+    "/archive/commercial_rental/listings/{listing_id}",
+    response_model=CommercialArchiveListingResponse,
+)
+def commercial_rental_archive_listing(
+    listing_id: str,
+    runner: Annotated[CommercialArchiveRunner, Depends(commercial_rental_archive)],
+    property_type: str | None = Query(default=None),
+) -> CommercialArchiveListingResponse:
+    return _commercial_listing_detail(runner, listing_id, property_type=property_type)
+
+
+@router.get(
+    "/archive/commercial_sale/status",
+    response_model=CommercialArchiveStatusResponse,
+)
+def commercial_sale_archive_status(
+    runner: Annotated[CommercialArchiveRunner, Depends(commercial_sale_archive)],
+) -> CommercialArchiveStatusResponse:
+    return CommercialArchiveStatusResponse.from_domain(runner.status())
+
+
+@router.post(
+    "/archive/commercial_sale/tick",
+    response_model=CommercialArchiveTickResponse,
+)
+def commercial_sale_archive_tick(
+    runner: Annotated[CommercialArchiveRunner, Depends(commercial_sale_archive)],
+) -> CommercialArchiveTickResponse:
+    return CommercialArchiveTickResponse.from_domain(invoke(runner.run_tick))
+
+
+@router.get(
+    "/archive/commercial_sale/listings",
+    response_model=CommercialArchiveListingPageResponse,
+)
+def commercial_sale_archive_listings(
+    runner: Annotated[CommercialArchiveRunner, Depends(commercial_sale_archive)],
+    district_id: str | None = Query(default=None),
+    property_type: str | None = Query(default=None),
+    active: bool = Query(default=True),
+    page: int = Query(default=1, ge=1),
+    page_size: int = Query(default=20, ge=1, le=50),
+) -> CommercialArchiveListingPageResponse:
+    return _commercial_listings_page(
+        runner,
+        district_id=district_id,
+        property_type=property_type,
+        active=active,
+        page=page,
+        page_size=page_size,
+    )
+
+
+@router.get(
+    "/archive/commercial_sale/listings/{listing_id}",
+    response_model=CommercialArchiveListingResponse,
+)
+def commercial_sale_archive_listing(
+    listing_id: str,
+    runner: Annotated[CommercialArchiveRunner, Depends(commercial_sale_archive)],
+    property_type: str | None = Query(default=None),
+) -> CommercialArchiveListingResponse:
+    return _commercial_listing_detail(runner, listing_id, property_type=property_type)

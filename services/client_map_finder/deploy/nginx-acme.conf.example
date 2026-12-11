@@ -1,0 +1,6 @@
+# Include inside the port 80 server that serves the public IP.
+location ^~ /.well-known/acme-challenge/ {
+    root /var/www/client-map-acme;
+    default_type text/plain;
+    try_files $uri =404;
+}

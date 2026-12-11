@@ -33,6 +33,19 @@ class UpstreamInvalidInputError(ConnectorError):
     status_code = 400
 
 
+class UpstreamRateLimitedError(ConnectorError):
+    """Upstream throttled requests (HTTP 429 or business rate-limit)."""
+
+    code = "CRM_UPSTREAM_RATE_LIMITED"
+    status_code = 429
+
+    def __init__(
+        self, message: str = "CRM upstream rate limited", *, retry_after_seconds: float | None = None
+    ) -> None:
+        super().__init__(message)
+        self.retry_after_seconds = retry_after_seconds
+
+
 class UpstreamChangedError(ConnectorError):
     """Upstream returned a status/shape we do not recognise (contract drift)."""
 

@@ -472,12 +472,62 @@ class RentalArchiveRunner:
         try:
             if del_type == DEL_TYPE_PLAIN:
                 detail = self._fetch_plain_detail(listing_id, run_id, local_date)
-                status = DETAIL_STATUS_COMPLETE
-                counted_detail = 1
+                head = detail.get("head") if isinstance(detail, dict) else None
+                prospect = detail.get("prospect") if isinstance(detail, dict) else None
+                has_head = isinstance(head, dict) and any(
+                    head.get(k) not in (None, "", [], {})
+                    for k in (
+                        "resblock_name",
+                        "resblock_id",
+                        "community",
+                        "monthly_rent_yuan",
+                        "area_sqm",
+                        "layout",
+                        "bedroom_amount",
+                        "title_image_url",
+                    )
+                )
+                has_photos = isinstance(prospect, dict) and bool(prospect.get("photos"))
+                if has_head or has_photos:
+                    status = DETAIL_STATUS_COMPLETE
+                    counted_detail = 1
+                else:
+                    detail = None
+                    status = DETAIL_STATUS_FAILED
+                    counted_detail = 0
+                    self._store.log_call(
+                        run_id=run_id, kind="detail", listing_id=listing_id,
+                        status="error", note="empty_detail", requested_at=moment,
+                    )
             elif del_type == DEL_TYPE_TRUSTEESHIP:
                 detail = self._fetch_trusteeship_detail(listing_id, run_id, local_date)
-                status = DETAIL_STATUS_COMPLETE
-                counted_detail = 1
+                cell_code = detail.get("cell_code") if isinstance(detail, dict) else None
+                head = detail.get("head") if isinstance(detail, dict) else None
+                has_head = bool(cell_code) and isinstance(head, dict) and any(
+                    head.get(k) not in (None, "", [], {})
+                    for k in (
+                        "resblock_name",
+                        "resblock_id",
+                        "monthly_rent_yuan",
+                        "guide_price_yuan",
+                        "house_type_desc",
+                        "layout",
+                        "area_number",
+                        "prospects",
+                        "house_type_images",
+                    )
+                )
+                if has_head:
+                    status = DETAIL_STATUS_COMPLETE
+                    counted_detail = 1
+                else:
+                    detail = None
+                    status = DETAIL_STATUS_FAILED
+                    counted_detail = 0
+                    self._store.log_call(
+                        run_id=run_id, kind="detail", listing_id=listing_id,
+                        status="error", note="empty_detail", requested_at=moment,
+                    )
             else:
                 # Unknown del_type: the allowlist has no safe route, so mark it
                 # localized-as-skipped and spend nothing.

@@ -21,6 +21,7 @@ class AuthorizedRequest:
 class UpstreamResponse:
     status_code: int
     body: object
+    retry_after_seconds: float | None = None
 
 
 class SessionProvider(Protocol):

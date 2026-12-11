@@ -10,6 +10,11 @@ from app.domain.errors import (
     UpstreamInvalidInputError,
 )
 from app.domain.models import (
+    CommercialFilterOption,
+    CommercialListingDetail,
+    CommercialListingFilters,
+    CommercialListingPage,
+    CommercialUserContext,
     ConnectionState,
     ConnectionStatus,
     ListingDetailInfo,
@@ -39,6 +44,7 @@ from app.domain.models import (
     SaleListingScore,
     SaleMaintainInfo,
     SaleOwnerRecommend,
+    SaleMapBubble,
     SaleMapBubbleFilters,
     SaleMapNearbySearchFilters,
     SaleMapNearbySearchResult,
@@ -188,6 +194,44 @@ class ConnectorService:
     def sale_map_suggest(self, query: str) -> tuple[SaleMapSuggestion, ...]:
         self._require_ready()
         return self._crm_client.sale_map_suggest(query, self.default_city_id)
+
+    def sale_map_bubbles(
+        self, filters: SaleMapBubbleFilters
+    ) -> tuple[SaleMapBubble, ...]:
+        self._require_ready()
+        return self._crm_client.sale_map_bubbles(filters)
+
+    # -- 商办 / 商铺写字楼 (listing-de.ke.com) -------------------------------
+
+    def get_commercial_user_context(self) -> CommercialUserContext:
+        self._require_ready()
+        return self._crm_client.get_commercial_user_context()
+
+    def commercial_filter_options(self) -> tuple[CommercialFilterOption, ...]:
+        self._require_ready()
+        return self._crm_client.commercial_filter_options()
+
+    def search_commercial_listings(
+        self, filters: CommercialListingFilters
+    ) -> CommercialListingPage:
+        self._require_ready()
+        return self._crm_client.search_commercial_listings(filters)
+
+    def get_commercial_listing_detail(
+        self,
+        listing_id: str,
+        *,
+        trade_type: str,
+        property_type: str | None = None,
+        del_type: int | None = None,
+    ) -> CommercialListingDetail:
+        self._require_ready()
+        return self._crm_client.get_commercial_listing_detail(
+            listing_id,
+            trade_type=trade_type,
+            property_type=property_type,
+            del_type=del_type,
+        )
 
     def search_sale_map_nearby(
         self, filters: SaleMapNearbySearchFilters

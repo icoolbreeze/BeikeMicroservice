@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="referrer" content="no-referrer" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%232563eb'/%3E%3C/svg%3E" />
+  <title>成都地图找房 · AI 实勘直选</title>
+  <link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="/static/css/map.css" />
+</head>
+<body>
+  <div id="app-shell">
+    <!-- Top Control Bar (PC 60px single row / Mobile 2-row floating overlay) -->
+    <header id="top-bar">
+      <div class="top-row-primary">
+        <div class="brand-and-biz">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 21s-7-6.2-7-11.5a7 7 0 1 1 14 0C19 14.8 12 21 12 21z"></path>
+              <path d="M9.5 10.5L12 8.2l2.5 2.3V13h-5v-2.5z"></path>
+            </svg>
+            <span class="brand-text">蓉城地图找房</span>
+          </div>
+
+          <div class="biz-toggle" role="tablist" aria-label="业务类型切换">
+            <button type="button" class="biz-btn is-active" data-biz="rental" role="tab" aria-selected="true">租房</button>
+            <button type="button" class="biz-btn" data-biz="sale" role="tab" aria-selected="false">二手</button>
+          </div>
+        </div>
+
+        <div id="search-wrap" class="search-wrap">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M21 21l-4.35-4.35"></path>
+          </svg>
+          <input
+            id="search-input"
+            type="search"
+            enterkeyhint="search"
+            autocomplete="off"
+            placeholder="搜小区、地铁、商圈或地标"
+            aria-label="搜索小区、商圈、地铁站或地标"
+          />
+          <button type="button" id="search-clear" class="icon-clear-btn is-hidden" aria-label="清空搜索">✕</button>
+          <div id="search-dropdown" class="search-dropdown is-hidden" role="listbox"></div>
+        </div>
+
+        <div id="pc-filter-triggers" class="filter-triggers pc-only">
+          <button type="button" class="filter-trigger" data-panel="price" id="trigger-price">
+            <span class="trigger-label">价格</span>
+            <span class="trigger-caret">▾</span>
+          </button>
+          <button type="button" class="filter-trigger" data-panel="bedrooms" id="trigger-bedrooms">
+            <span class="trigger-label">房型</span>
+            <span class="trigger-caret">▾</span>
+          </button>
+          <button type="button" class="filter-trigger" data-panel="area" id="trigger-area">
+            <span class="trigger-label">面积</span>
+            <span class="trigger-caret">▾</span>
+          </button>
+          <button type="button" class="filter-trigger" data-panel="vision" id="trigger-vision">
+            <span class="trigger-label">AI 特色</span>
+            <span class="trigger-badge is-hidden" id="vision-count-badge">0</span>
+            <span class="trigger-caret">▾</span>
+          </button>
+          <button type="button" class="filter-trigger" data-panel="more" id="trigger-more">
+            <span class="trigger-label">更多</span>
+            <span class="trigger-badge is-hidden" id="more-count-badge">0</span>
+            <span class="trigger-caret">▾</span>
+          </button>
+          <button type="button" id="reset-filters-btn" class="reset-btn is-hidden">
+            重置 <span id="total-filter-badge" class="total-filter-badge">0</span>
+          </button>
+        </div>
+
+        <div class="top-tools">
+          <button type="button" id="subway-tool-btn" class="tool-btn pc-only">
+            <span class="tool-dot">🚇</span> 地铁找房
+          </button>
+          <button type="button" id="draw-tool-btn" class="tool-btn pc-only">
+            <span>✏️</span> 画圈找房
+          </button>
+          <button type="button" id="wishlist-btn" class="tool-btn wishlist-trigger" aria-label="心愿单">
+            <span>♡</span>
+            <span class="pc-only">心愿单</span>
+            <span id="wishlist-count-badge" class="wishlist-badge is-hidden">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Row 2: Horizontally scrollable compact filter & tool pills -->
+      <div id="mobile-filter-strip" class="mobile-filter-strip mobile-only">
+        <button type="button" class="m-pill" data-panel="price" id="m-trigger-price">价格 ▾</button>
+        <button type="button" class="m-pill" data-panel="bedrooms" id="m-trigger-bedrooms">房型 ▾</button>
+        <button type="button" class="m-pill" data-panel="area" id="m-trigger-area">面积 ▾</button>
+        <button type="button" class="m-pill" data-panel="more" id="m-trigger-more">筛选 ▾</button>
+        <button type="button" class="m-pill" id="m-subway-btn">地铁</button>
+        <button type="button" class="m-pill" id="m-draw-btn">画圈</button>
+        <button type="button" class="m-pill m-reset is-hidden" id="m-reset-btn">重置</button>
+        <div id="mobile-quick-vision-pills" class="m-vision-inline"></div>
+      </div>
+
+      <!-- Shared Filter Popover Container -->
+      <div id="filter-backdrop" class="filter-backdrop mobile-only is-hidden" aria-hidden="true"></div>
+      <div id="filter-popover" class="filter-popover is-hidden" role="dialog" tabindex="-1" aria-label="筛选条件"></div>
+    </header>
+
+    <!-- Main Split Workspace -->
+    <main id="workspace" data-mobile-snap="collapsed" data-list-open="false">
+      <aside id="list-drawer" class="is-hidden" data-snap="collapsed" data-open="false" aria-label="房源列表">
+        <div class="mobile-list-controls mobile-only">
+          <button type="button" id="drawer-handle" class="drawer-handle" aria-label="展开或收起房源列表" aria-controls="listings-scroll" aria-expanded="false">
+            <span class="drawer-grip" aria-hidden="true"></span>
+            <span id="drawer-peek-hint" class="drawer-peek-hint" aria-live="polite">点击地图气泡查看房源</span>
+          </button>
+          <button type="button" id="mobile-list-close-btn" class="mobile-list-close-btn" aria-label="关闭房源列表" title="关闭列表">✕</button>
+        </div>
+
+        <div class="list-header">
+          <div class="list-header-top">
+            <div id="results-summary" class="results-summary">点击地图小区气泡查看在架房源</div>
+            <button type="button" id="pc-list-close-btn" class="drawer-close-btn list-close-btn pc-only" aria-label="关闭房源列表" title="关闭列表">✕</button>
+          </div>
+          <div class="list-header-sub">
+            <div id="scope-crumbs" class="scope-crumbs"></div>
+            <div class="sort-wrap">
+              <select id="sort-select" aria-label="房源排序">
+                <option value="value_asc">性价比优先</option>
+                <option value="price_asc">价格从低到高</option>
+                <option value="price_desc">价格从高到低</option>
+                <option value="area_desc">面积从大到小</option>
+                <option value="latest">最新上架</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div id="collection-banner" class="collection-banner is-hidden"></div>
+        <div id="community-profile-card" class="community-profile-card is-hidden"></div>
+
+        <div id="listings-scroll" class="listings-scroll">
+          <div id="listings-container" class="listings-container"></div>
+          <div id="load-more-wrap" class="load-more-wrap is-hidden">
+            <button type="button" id="load-more-btn" class="load-more-btn">加载更多房源</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Map Stage -->
+      <section id="map-stage" aria-label="交互地图">
+        <div id="map"></div>
+        <div id="tile-degraded-banner" class="tile-degraded-banner is-hidden" role="status" aria-live="polite">底图暂未加载，可继续查看房源和使用筛选</div>
+
+        <!-- Overlay Toolbars inside map stage -->
+        <div id="map-top-overlays" class="map-top-overlays">
+          <div id="quick-chips-bar" class="quick-chips-bar pc-only" aria-label="AI 视觉快捷筛选"></div>
+          <div id="map-coverage-note" class="overlay-bar is-hidden" role="status">地图仅显示部分房源，可缩小范围继续查看</div>
+          <button id="community-overflow-btn" type="button" class="overlay-bar community-overflow-btn is-hidden"></button>
+
+          <div id="landmark-bar" class="overlay-bar landmark-bar is-hidden">
+            <span class="overlay-badge">📍 <strong id="landmark-name"></strong></span>
+            <div class="radius-group" id="landmark-radius-group">
+              <button type="button" class="radius-pill" data-radius="500">500m</button>
+              <button type="button" class="radius-pill is-active" data-radius="1000">1km</button>
+              <button type="button" class="radius-pill" data-radius="2000">2km</button>
+              <button type="button" class="radius-pill" data-radius="3000">3km</button>
+            </div>
+            <button type="button" id="landmark-clear-btn" class="overlay-close-btn">退出范围</button>
+          </div>
+
+          <div id="subway-panel" class="overlay-bar subway-panel is-hidden">
+            <div class="subway-panel-head">
+              <div class="subway-title-group">
+                <span class="overlay-badge">🚇 成都地铁 17 线</span>
+                <div class="subway-radius-group" id="subway-radius-group">
+                  <button type="button" class="radius-pill" data-radius="500">步行 500m</button>
+                  <button type="button" class="radius-pill" data-radius="1000">1km</button>
+                  <button type="button" class="radius-pill is-active" data-radius="1500">1.5km</button>
+                </div>
+              </div>
+              <button type="button" id="subway-exit-btn" class="overlay-close-btn">退出地铁找房</button>
+            </div>
+            <div id="subway-lines-list" class="subway-lines-list"></div>
+            <div id="subway-station-hint" class="subway-station-hint is-hidden"></div>
+          </div>
+
+          <div id="draw-bar" class="overlay-bar draw-bar is-hidden">
+            <span id="draw-bar-text" class="draw-bar-text">按住拖动画出想找的区域</span>
+            <div class="draw-bar-actions">
+              <button type="button" id="draw-redraw-btn" class="overlay-action-btn is-hidden">重画</button>
+              <button type="button" id="draw-exit-btn" class="overlay-close-btn">退出画圈</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Freehand drawing capture canvas -->
+        <canvas id="draw-canvas" class="draw-canvas is-hidden"></canvas>
+
+        <!-- Clean right-bottom map controls -->
+        <div class="map-controls" aria-label="地图缩放控制">
+          <button type="button" id="zoom-in-btn" class="map-ctrl-btn" title="放大" aria-label="放大地图">+</button>
+          <button type="button" id="zoom-out-btn" class="map-ctrl-btn" title="缩小" aria-label="缩小地图">−</button>
+          <button type="button" id="reset-center-btn" class="map-ctrl-btn map-ctrl-home" title="回到成都中心" aria-label="回到成都中心">⌖</button>
+        </div>
+
+        <!-- Floating 2-4 Listing Compare Tray -->
+        <div id="compare-tray" class="compare-tray is-hidden" data-drawer-snap="half" role="region" aria-label="房源对比栏"></div>
+      </section>
+    </main>
+
+    <!-- No-Page-Jump Detail Drawer -->
+    <div id="detail-backdrop" class="drawer-backdrop is-hidden"></div>
+    <aside id="detail-drawer" class="detail-drawer is-hidden" role="dialog" aria-modal="true" aria-label="房源详情"></aside>
+
+    <!-- Wishlist Modal -->
+    <div id="wishlist-backdrop" class="drawer-backdrop is-hidden"></div>
+    <aside id="wishlist-drawer" class="wishlist-drawer is-hidden" role="dialog" aria-modal="true" aria-label="我的心愿单"></aside>
+
+    <!-- Side-by-Side Compare Modal -->
+    <div id="compare-backdrop" class="drawer-backdrop compare-backdrop is-hidden"></div>
+    <section id="compare-modal" class="compare-modal is-hidden" role="dialog" aria-modal="true" aria-label="房源同屏对比"></section>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+  </div>
+
+  <script src="/static/vendor/leaflet/leaflet.js"></script>
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>

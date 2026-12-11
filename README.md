@@ -13,6 +13,21 @@
 `store_media` 的管理页面位于 `/`，门店展示页面位于 `/display.html?store_id=<门店标识>`。详见 [服务说明](services/store_media/README.md)。
 `crm_connector` 的认证链路、`crm-authd` CLI 与端点契约详见 [服务说明](services/crm_connector/README.md)。
 
+## BeikeMicroservice 管理工作台（本机单一入口）
+
+日常使用通过以下任一方式打开本机管理工作台（仅限本机回环使用）：
+
+```powershell
+# 1. 刷新工作台并打开（复用或按需建立 :8020/:18020 与 :18080 隧道；:18025 冲突自动使用 :18026）
+powershell -ExecutionPolicy Bypass -File scripts\open_architecture_dashboard.ps1
+# 或双击桌面「BeikeMicroservice 管理工作台」快捷方式（指向 scripts\open_architecture_dashboard.vbs）
+
+# 2. 房源归档入口（确保 :8020/:18020 隧道，默认打开同一工作台 #archive；-NoBrowser 仅输出 /archive URL）
+powershell -ExecutionPolicy Bypass -File scripts\open_archive_dashboard.ps1
+```
+
+工作台整合房源归档监控（`/archive`）、客户地图管理（`/archive#client-map`，严格仅限 `:8020/:18020` 隧道与管理员令牌，不经 `:8080/:18080` 代理）、CRM 扫码登录（`/login`）、门店管理（`/`）与项目架构/企业直达（支持 `-NoBrowser`、`-NoLauncher`、`-NoTunnels`）；访客预览链接与原模块历史页面保持隔离。
+
 ## 仓库结构
 
 | 目录 | 说明 |

@@ -1,0 +1,323 @@
+{
+  "time_utc": "2026-12-02T07:00:16.361624+00:00",
+  "time_shanghai": "2026-12-02T15:00:16.361731+08:00",
+  "sources": {
+    "rental": {
+      "enabled": true,
+      "running": true,
+      "within_window": true,
+      "listing_total": 196428,
+      "listing_complete": 195706,
+      "listing_failed": 230,
+      "property_type_counts": null,
+      "counters": {
+        "local_date": "2026-12-02",
+        "request_count": 8105,
+        "detail_count": 2786
+      }
+    },
+    "sale": {
+      "enabled": true,
+      "running": true,
+      "within_window": true,
+      "listing_total": 228632,
+      "listing_complete": 228616,
+      "listing_failed": 0,
+      "property_type_counts": null,
+      "counters": {
+        "local_date": "2026-12-02",
+        "request_count": 16057,
+        "detail_count": 2281
+      }
+    },
+    "commercial_rental": {
+      "enabled": true,
+      "running": true,
+      "within_window": true,
+      "listing_total": 2154,
+      "listing_complete": 2154,
+      "listing_failed": 0,
+      "property_type_counts": {
+        "office": 1145,
+        "shop": 1009
+      },
+      "counters": {
+        "local_date": "2026-12-02",
+        "request_count": 2413,
+        "detail_count": 2199
+      }
+    },
+    "commercial_sale": {
+      "enabled": true,
+      "running": true,
+      "within_window": true,
+      "listing_total": 2036,
+      "listing_complete": 2035,
+      "listing_failed": 0,
+      "property_type_counts": {
+        "office": 1003,
+        "shop": 1033
+      },
+      "counters": {
+        "local_date": "2026-12-02",
+        "request_count": 2275,
+        "detail_count": 2043
+      }
+    }
+  },
+  "vision_status_error": "TimeoutError",
+  "commercial_runs": {
+    "commercial_rental": {
+      "runs": [
+        {
+          "status": "ABORTED",
+          "coverage_status": "partial",
+          "abort_reason": "bounded_deployment_seed",
+          "n": 2,
+          "max_pages": 1,
+          "max_items": 50
+        },
+        {
+          "status": "COMPLETE",
+          "coverage_status": "partial",
+          "abort_reason": "duplicate_page_no_deactivate",
+          "n": 10,
+          "max_pages": 21,
+          "max_items": 1050
+        },
+        {
+          "status": "RUNNING",
+          "coverage_status": null,
+          "abort_reason": null,
+          "n": 1,
+          "max_pages": 5,
+          "max_items": 250
+        }
+      ],
+      "recent_runs": [
+        {
+          "id": 13,
+          "status": "RUNNING",
+          "price_band": "del_type=13|ptype=office",
+          "started_at": "2026-12-02T06:55:23.674400+00:00",
+          "finished_at": null,
+          "pages_done": 5,
+          "items_seen": 250,
+          "coverage_status": null,
+          "abort_reason": null
+        },
+        {
+          "id": 12,
+          "status": "COMPLETE",
+          "price_band": "del_type=15|ptype=shop",
+          "started_at": "2026-12-02T06:42:04.999032+00:00",
+          "finished_at": "2026-12-02T06:55:10.212575+00:00",
+          "pages_done": 21,
+          "items_seen": 1050,
+          "coverage_status": "partial",
+          "abort_reason": "duplicate_page_no_deactivate"
+        },
+        {
+          "id": 11,
+          "status": "COMPLETE",
+          "price_band": "del_type=13|ptype=office",
+          "started_at": "2026-12-02T06:25:42.500209+00:00",
+          "finished_at": "2026-12-02T06:37:31.453488+00:00",
+          "pages_done": 21,
+          "items_seen": 1050,
+          "coverage_status": "partial",
+          "abort_reason": "duplicate_page_no_deactivate"
+        },
+        {
+          "id": 10,
+          "status": "COMPLETE",
+          "price_band": "del_type=15|ptype=shop",
+          "started_at": "2026-12-02T06:08:41.915024+00:00",
+          "finished_at": "2026-12-02T06:25:23.530830+00:00",
+          "pages_done": 21,
+          "items_seen": 1050,
+          "coverage_status": "partial",
+          "abort_reason": "duplicate_page_no_deactivate"
+        },
+        {
+          "id": 9,
+          "status": "COMPLETE",
+          "price_band": "del_type=13|ptype=office",
+          "started_at": "2026-12-02T05:53:15.148819+00:00",
+          "finished_at": "2026-12-02T06:08:21.290885+00:00",
+          "pages_done": 21,
+          "items_seen": 1050,
+          "coverage_status": "partial",
+          "abort_reason": "duplicate_page_no_deactivate"
+        }
+      ],
+      "recent_requests": [
+        {
+          "kind": "detail",
+          "status": "ok",
+          "n": 44,
+          "latest": "2026-12-02T07:00:39.551314+00:00"
+        },
+        {
+          "kind": "list",
+          "status": "ok",
+          "n": 20,
+          "latest": "2026-12-02T07:00:44.176823+00:00"
+        }
+      ],
+      "counts": {
+        "total": 2154,
+        "complete": 2154
+      }
+    },
+    "commercial_sale": {
+      "runs": [
+        {
+          "status": "ABORTED",
+          "coverage_status": "partial",
+          "abort_reason": "bounded_deployment_seed",
+          "n": 2,
+          "max_pages": 1,
+          "max_items": 50
+        },
+        {
+          "status": "COMPLETE",
+          "coverage_status": "partial",
+          "abort_reason": "duplicate_page_no_deactivate",
+          "n": 11,
+          "max_pages": 21,
+          "max_items": 1050
+        },
+        {
+          "status": "RUNNING",
+          "coverage_status": null,
+          "abort_reason": null,
+          "n": 1,
+          "max_pages": 1,
+          "max_items": 50
+        }
+      ],
+      "recent_runs": [
+        {
+          "id": 14,
+          "status": "RUNNING",
+          "price_band": "del_type=16|ptype=shop",
+          "started_at": "2026-12-02T06:56:56.611898+00:00",
+          "finished_at": null,
+          "pages_done": 1,
+          "items_seen": 50,
+          "coverage_status": null,
+          "abort_reason": null
+        },
+        {
+          "id": 13,
+          "status": "COMPLETE",
+          "price_band": "del_type=14|ptype=office",
+          "started_at": "2026-12-02T06:46:17.396645+00:00",
+          "finished_at": "2026-12-02T06:56:43.339044+00:00",
+          "pages_done": 21,
+          "items_seen": 1050,
+          "coverage_status": "partial",
+          "abort_reason": "duplicate_page_no_deactivate"
+        },
+        {
+          "id": 12,
+          "status": "COMPLETE",
+          "price_band": "del_type=16|ptype=shop",
+          "started_at": "2026-12-02T06:31:47.077840+00:00",
+          "finished_at": "2026-12-02T06:46:03.065439+00:00",
+          "pages_done": 21,
+          "items_seen": 1050,
+          "coverage_status": "partial",
+          "abort_reason": "duplicate_page_no_deactivate"
+        },
+        {
+          "id": 11,
+          "status": "COMPLETE",
+          "price_band": "del_type=14|ptype=office",
+          "started_at": "2026-12-02T06:13:06.495204+00:00",
+          "finished_at": "2026-12-02T06:26:04.053020+00:00",
+          "pages_done": 21,
+          "items_seen": 1050,
+          "coverage_status": "partial",
+          "abort_reason": "duplicate_page_no_deactivate"
+        },
+        {
+          "id": 10,
+          "status": "COMPLETE",
+          "price_band": "del_type=16|ptype=shop",
+          "started_at": "2026-12-02T05:54:32.264263+00:00",
+          "finished_at": "2026-12-02T06:12:43.416683+00:00",
+          "pages_done": 21,
+          "items_seen": 1050,
+          "coverage_status": "partial",
+          "abort_reason": "duplicate_page_no_deactivate"
+        }
+      ],
+      "recent_requests": [
+        {
+          "kind": "detail",
+          "status": "ok",
+          "n": 1,
+          "latest": "2026-12-02T07:01:42.927368+00:00"
+        },
+        {
+          "kind": "list",
+          "status": "ok",
+          "n": 26,
+          "latest": "2026-12-02T06:56:57.318349+00:00"
+        }
+      ],
+      "counts": {
+        "total": 2036,
+        "complete": 2036
+      }
+    }
+  },
+  "vision_rollups": {
+    "listing_vision": [
+      {
+        "biz": "commercial_rental",
+        "n": 121,
+        "latest": "2026-12-02T01:04:32.636600+00:00"
+      },
+      {
+        "biz": "commercial_sale",
+        "n": 100,
+        "latest": "2026-12-02T01:03:05.170540+00:00"
+      },
+      {
+        "biz": "rent",
+        "n": 111028,
+        "latest": "2026-12-02T07:00:51.919118+00:00"
+      },
+      {
+        "biz": "sale",
+        "n": 207944,
+        "latest": "2026-12-02T07:00:51.935573+00:00"
+      }
+    ],
+    "listing_photo_vision": [
+      {
+        "biz": "commercial_rental",
+        "n": 121,
+        "latest": "2026-12-02T01:40:28.489173+00:00"
+      },
+      {
+        "biz": "commercial_sale",
+        "n": 100,
+        "latest": "2026-12-02T01:38:08.537552+00:00"
+      },
+      {
+        "biz": "rent",
+        "n": 5932,
+        "latest": "2026-12-02T07:01:38.310279+00:00"
+      },
+      {
+        "biz": "sale",
+        "n": 13451,
+        "latest": "2026-12-02T07:01:38.478306+00:00"
+      }
+    ]
+  }
+}

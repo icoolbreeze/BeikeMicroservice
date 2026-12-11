@@ -1,0 +1,169 @@
+{
+  "phase": "client-map-phase1",
+  "crm_requests_made": 0,
+  "etl": {
+    "seed_geo_static": {
+      "districts_seeded": 24,
+      "bizcircles_seeded": 225,
+      "subway_lines_seeded": 17,
+      "subway_stations_seeded": 465,
+      "source": "capture_json:02_rental_deep_probe.json",
+      "elapsed_ms": 94.98
+    },
+    "sync_community_geo": {
+      "imported_from_captures": 367,
+      "discovered_from_archives": 483,
+      "remote_synced": 0,
+      "remote_skipped_reason": null,
+      "subway_edges_written": 672,
+      "total_communities": 661,
+      "communities_with_coords": 228,
+      "elapsed_ms": 186.72
+    },
+    "build_public_map_index": {
+      "rental_count": 1941,
+      "sale_count": 0,
+      "total_count": 1941,
+      "filtered_fake_plan_count": 89,
+      "geo_located_count": 304,
+      "geo_coverage_pct": 15.66,
+      "community_count": 661,
+      "geo_community_count": 228,
+      "profiles_updated": 410,
+      "built_at": "2026-12-06T02:30:46.412616+00:00",
+      "elapsed_ms": 382.06
+    }
+  },
+  "geo_master_summary": {
+    "districts": 24,
+    "bizcircles": 225,
+    "subway_lines": 17,
+    "subway_stations": 465,
+    "communities": 661,
+    "communities_with_coords": 228,
+    "community_profiles": 410,
+    "subway_edges": 672,
+    "public_codes": 1941,
+    "poi_cache_entries": 0,
+    "share_collections": 0,
+    "city_id": "510100",
+    "city_name": "成都市",
+    "static_seeded_at": "2026-12-06T02:30:46.214465+00:00",
+    "community_synced_at": "2026-12-06T02:30:46.226030+00:00"
+  },
+  "public_index_summary": {
+    "built_at": "2026-12-06T02:30:46.412616+00:00",
+    "rental_count": 1941,
+    "sale_count": 0,
+    "total_count": 1941,
+    "filtered_fake_plan_count": 89,
+    "geo_located_count": 304,
+    "geo_coverage_pct": 15.66,
+    "valid_public_codes": 1941,
+    "fake_plan_rows": 89,
+    "fake_plan_exposed": 0
+  },
+  "security_scan": {
+    "db_leak_count": 0,
+    "http_leak_count": 0,
+    "zero_leak_passed": true
+  },
+  "api_benchmarks": {
+    "health": {
+      "status_code": 200,
+      "median_ms": 5.18,
+      "max_ms": 5.77,
+      "leaks": 0
+    },
+    "init": {
+      "status_code": 200,
+      "median_ms": 11.94,
+      "max_ms": 12.8,
+      "leaks": 0
+    },
+    "bubbles_z12_district": {
+      "status_code": 200,
+      "median_ms": 7.07,
+      "max_ms": 8.31,
+      "leaks": 0
+    },
+    "bubbles_z14_bizcircle": {
+      "status_code": 200,
+      "median_ms": 10.74,
+      "max_ms": 10.89,
+      "leaks": 0
+    },
+    "bubbles_z16_community_bbox": {
+      "status_code": 200,
+      "median_ms": 6.54,
+      "max_ms": 6.65,
+      "leaks": 0
+    },
+    "listings_value_asc": {
+      "status_code": 200,
+      "median_ms": 4.25,
+      "max_ms": 4.44,
+      "leaks": 0
+    },
+    "listings_vision_balcony": {
+      "status_code": 200,
+      "median_ms": 5.88,
+      "max_ms": 6.84,
+      "leaks": 0
+    },
+    "listings_circle_2km": {
+      "status_code": 200,
+      "median_ms": 7.16,
+      "max_ms": 7.19,
+      "leaks": 0
+    },
+    "listings_subway_line2": {
+      "status_code": 200,
+      "median_ms": 6.14,
+      "max_ms": 8.29,
+      "leaks": 0
+    },
+    "listing_detail": {
+      "status_code": 200,
+      "median_ms": 4.97,
+      "max_ms": 5.01,
+      "leaks": 0
+    },
+    "suggest_community_cjk": {
+      "status_code": 200,
+      "median_ms": 3.2,
+      "max_ms": 3.77,
+      "leaks": 0
+    },
+    "suggest_subway": {
+      "status_code": 200,
+      "median_ms": 2.87,
+      "max_ms": 2.97,
+      "leaks": 0
+    },
+    "collections_post": {
+      "status_code": 201,
+      "median_ms": 6.33,
+      "max_ms": 7.61,
+      "leaks": 0
+    },
+    "collections_get": {
+      "status_code": 200,
+      "median_ms": 8.71,
+      "max_ms": 8.9,
+      "leaks": 0
+    },
+    "bubbles_z12_count": 1,
+    "bubbles_z14_count": 20,
+    "bubbles_z16_count": 50,
+    "listings_total": 1941,
+    "listings_balcony_total": 481,
+    "listings_circle_2km_total": 282,
+    "listings_subway_total": 304,
+    "detail_has_profile": true,
+    "detail_comparables_count": 4,
+    "suggest_community_hits": 6,
+    "suggest_subway_hits": 1,
+    "collection_pinned_count": 3
+  }
+}

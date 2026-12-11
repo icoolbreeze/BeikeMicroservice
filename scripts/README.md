@@ -2,6 +2,13 @@
 
 平台开发脚本目录。
 
+## 管理工作台与本地入口脚本
+
+- `open_architecture_dashboard.ps1` / `open_architecture_dashboard.vbs`：刷新 `docs/architecture-dashboard.html`，复用或按需建立 `:8020/:18020`（CRM）与 `127.0.0.1:18080 -> :8080`（门店）SSH 隧道，启动或复用本机工作台（`:18025`，冲突自动切换 `:18026` 并分端口写日志）并打开浏览器；支持 `-NoRefresh`、`-NoBrowser`、`-NoLauncher`、`-NoTunnels`。
+- `install_architecture_dashboard_shortcut.ps1`：创建/更新桌面快捷方式（默认 `BeikeMicroservice 管理工作台.lnk`），指向 `open_architecture_dashboard.vbs`。
+- `open_archive_dashboard.ps1`：建立/复用 `beike-server:8020` SSH 隧道（`:8020` 占用回退 `:18020`），默认打开同一工作台 `#archive`（`-NoBrowser` 或 `-DirectArchive` 保留旧 `/archive` URL）。
+- `enterprise_launcher.py`：仅响应真实 loopback listener 与回环 Host 的本机工作台与企业直达入口，提供同源资源头与固定回环服务探活。
+
 ## create_service.py
 
 创建新的微服务骨架（目录与占位文件，不包含任何业务实现）：

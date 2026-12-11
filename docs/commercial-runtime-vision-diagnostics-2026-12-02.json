@@ -1,0 +1,233 @@
+{
+  "time_utc": "2026-12-02T11:45:21.499062+00:00",
+  "errors": {
+    "image_observation": [
+      {
+        "biz": "commercial_rental",
+        "error": "download_not_jpeg",
+        "count": 3,
+        "first": "2026-12-02T09:07:08.888600+00:00",
+        "latest": "2026-12-02T10:59:43.915403+00:00"
+      },
+      {
+        "biz": "commercial_rental",
+        "error": "model_call_failed",
+        "count": 2,
+        "first": "2026-12-02T10:58:57.413063+00:00",
+        "latest": "2026-12-02T11:12:14.194872+00:00"
+      },
+      {
+        "biz": "commercial_sale",
+        "error": "download_not_jpeg",
+        "count": 3,
+        "first": "2026-12-02T08:14:29.621487+00:00",
+        "latest": "2026-12-02T09:06:28.812630+00:00"
+      }
+    ],
+    "photo_observation": [
+      {
+        "biz": "commercial_rental",
+        "error": "download_not_jpeg",
+        "count": 9,
+        "first": "2026-12-02T09:06:45.711919+00:00",
+        "latest": "2026-12-02T09:08:53.487891+00:00"
+      },
+      {
+        "biz": "commercial_sale",
+        "error": "download_not_jpeg",
+        "count": 24,
+        "first": "2026-12-02T01:19:56.719966+00:00",
+        "latest": "2026-12-02T11:34:32.492098+00:00"
+      }
+    ]
+  },
+  "scan_states": [
+    {
+      "key": "photo-scan-v2:f1ea998269343ad7",
+      "next_source": 2,
+      "sources": {
+        "rent": {
+          "done": false,
+          "mode": "scan",
+          "snapshot_watermark": 266769,
+          "detail_watermark": "2026-12-02T07:24:26.142523+00:00",
+          "phase_detail_at": null,
+          "phase_snapshot_id": null
+        },
+        "sale": {
+          "done": false,
+          "mode": "scan",
+          "snapshot_watermark": 228803,
+          "detail_watermark": "2026-12-02T07:21:14.448596+00:00",
+          "phase_detail_at": null,
+          "phase_snapshot_id": null
+        },
+        "commercial_rental": {
+          "done": false,
+          "mode": "delta_snapshot",
+          "snapshot_watermark": 383,
+          "detail_watermark": "2026-12-01T23:40:28.489173+00:00",
+          "phase_detail_at": null,
+          "phase_snapshot_id": 383
+        },
+        "commercial_sale": {
+          "done": false,
+          "mode": "delta_snapshot",
+          "snapshot_watermark": 422,
+          "detail_watermark": "2026-12-01T23:38:08.537552+00:00",
+          "phase_detail_at": null,
+          "phase_snapshot_id": 422
+        }
+      }
+    },
+    {
+      "key": "scan-v2:f1ea998269343ad7",
+      "next_source": 3,
+      "sources": {
+        "rent": {
+          "done": false,
+          "mode": "scan",
+          "snapshot_watermark": 266769,
+          "detail_watermark": "2026-12-02T07:24:26.142523+00:00",
+          "phase_detail_at": null,
+          "phase_snapshot_id": null
+        },
+        "sale": {
+          "done": false,
+          "mode": "scan",
+          "snapshot_watermark": 228803,
+          "detail_watermark": "2026-12-02T07:21:14.448596+00:00",
+          "phase_detail_at": null,
+          "phase_snapshot_id": null
+        },
+        "commercial_rental": {
+          "done": false,
+          "mode": "delta_snapshot",
+          "snapshot_watermark": 3288,
+          "detail_watermark": "2026-12-01T23:04:32.636600+00:00",
+          "phase_detail_at": null,
+          "phase_snapshot_id": 3288
+        },
+        "commercial_sale": {
+          "done": false,
+          "mode": "delta_snapshot",
+          "snapshot_watermark": 3274,
+          "detail_watermark": "2026-12-01T23:03:05.170540+00:00",
+          "phase_detail_at": null,
+          "phase_snapshot_id": 3274
+        }
+      }
+    }
+  ],
+  "rollups": {
+    "listing_vision": [
+      {
+        "biz": "commercial_rental",
+        "status": "absent",
+        "count": 1686
+      },
+      {
+        "biz": "commercial_rental",
+        "status": "conflict",
+        "count": 13
+      },
+      {
+        "biz": "commercial_rental",
+        "status": "error",
+        "count": 5
+      },
+      {
+        "biz": "commercial_rental",
+        "status": "miss",
+        "count": 1481
+      },
+      {
+        "biz": "commercial_rental",
+        "status": "ok",
+        "count": 38
+      },
+      {
+        "biz": "commercial_sale",
+        "status": "absent",
+        "count": 2524
+      },
+      {
+        "biz": "commercial_sale",
+        "status": "conflict",
+        "count": 12
+      },
+      {
+        "biz": "commercial_sale",
+        "status": "error",
+        "count": 3
+      },
+      {
+        "biz": "commercial_sale",
+        "status": "miss",
+        "count": 704
+      },
+      {
+        "biz": "commercial_sale",
+        "status": "ok",
+        "count": 13
+      }
+    ],
+    "listing_photo_vision": [
+      {
+        "biz": "commercial_rental",
+        "status": "absent",
+        "count": 64
+      },
+      {
+        "biz": "commercial_rental",
+        "status": "error",
+        "count": 1
+      },
+      {
+        "biz": "commercial_rental",
+        "status": "partial",
+        "count": 1
+      },
+      {
+        "biz": "commercial_rental",
+        "status": "ready",
+        "count": 283
+      },
+      {
+        "biz": "commercial_rental",
+        "status": "stale",
+        "count": 34
+      },
+      {
+        "biz": "commercial_sale",
+        "status": "absent",
+        "count": 194
+      },
+      {
+        "biz": "commercial_sale",
+        "status": "error",
+        "count": 4
+      },
+      {
+        "biz": "commercial_sale",
+        "status": "miss",
+        "count": 1
+      },
+      {
+        "biz": "commercial_sale",
+        "status": "partial",
+        "count": 2
+      },
+      {
+        "biz": "commercial_sale",
+        "status": "ready",
+        "count": 200
+      },
+      {
+        "biz": "commercial_sale",
+        "status": "stale",
+        "count": 21
+      }
+    ]
+  }
+}

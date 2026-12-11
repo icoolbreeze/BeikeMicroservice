@@ -1,0 +1,19 @@
+{
+  "result": "passed",
+  "tabs": [
+    {
+      "business": "commercial_rental",
+      "text": "商办租赁",
+      "selected": "true",
+      "class": "tab"
+    },
+    {
+      "business": "commercial_sale",
+      "text": "商办买卖",
+      "selected": "true",
+      "class": "tab"
+    }
+  ],
+  "javascript_errors": [],
+  "http_errors": []
+}

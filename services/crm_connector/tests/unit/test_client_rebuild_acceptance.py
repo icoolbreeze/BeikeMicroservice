@@ -52,7 +52,7 @@ def test_real_cli_uses_default_client(tmp_path,server):
     p,t,calls=cli(tmp_path,server,True)
     assert p.returncode==0,p.stderr
     bodies=[b for verb,_,b in calls if verb=="POST"];assert len(bodies)==1
-    assert bodies[0]["model"]==av.MODEL_ID
+    assert bodies[0]["model"]==av.NIM_MODEL_ID
     assert bodies[0]["chat_template_kwargs"]["enable_thinking"] is False
     assert ArchiveVisionStore(str(t)).get_listing_vision("rent","r1")["has_balcony"]==1
 

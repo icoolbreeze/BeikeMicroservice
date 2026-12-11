@@ -1,0 +1,113 @@
+{
+  "phase": "client-map-hardening-e2e",
+  "crm_requests_made": 0,
+  "three_db_migration": {
+    "geo_master_tables": [
+      "community_profiles",
+      "community_subway_edges",
+      "geo_bizcircles",
+      "geo_communities",
+      "geo_districts",
+      "geo_meta",
+      "geo_subway_lines",
+      "geo_subway_stations"
+    ],
+    "geo_master_isolated": true,
+    "initial_share_count": 5,
+    "cleaned_temp_collections": 17,
+    "final_share_count": 5
+  },
+  "client_map_health": {
+    "status": "ok",
+    "degraded_reasons": [],
+    "public_index": {
+      "built_at": "2026-12-07T03:52:52.002879+00:00",
+      "rental_count": 1941,
+      "sale_count": 0,
+      "total_count": 1941,
+      "filtered_fake_plan_count": 89,
+      "geo_located_count": 304,
+      "geo_coverage_pct": 15.66
+    },
+    "tile_config": {
+      "url_template": "https://maponline{s}.bdimg.com/tile/?qt=vtile&x={x}&y={y}&z={z}&styles=pl&scaler=1&udt=20261204",
+      "subdomains": "0123"
+    }
+  },
+  "http_8020_auth_checks": {
+    "routes_tested": 7,
+    "unauth_all_401": true,
+    "wrong_token_all_403": true,
+    "proxied_without_token_all_401": true,
+    "valid_token_status": 200,
+    "passed": true
+  },
+  "dashboard_8020_ui_checks": {
+    "unlock_bar_shown_on_401": true,
+    "wrong_token_kept_locked": true,
+    "unlocked_status_has_1941": true,
+    "pager_page1_text": "共 21 条 · 第 1 / 2 页\n上一页\n下一页",
+    "pager_page2_text": "共 21 条 · 第 2 / 2 页\n上一页\n下一页",
+    "pagination_worked": true,
+    "list_omits_qr_svg": true,
+    "ondemand_qr_requests": 1,
+    "ondemand_qr_svg_rendered": true,
+    "custom_intersection_short_id": "Z2PLXS2R",
+    "zero_external_requests": true,
+    "console_errors": [],
+    "page_errors": [],
+    "api_errors": [],
+    "passed": true
+  },
+  "client_pc_checks": {
+    "intersection_shortlink": {
+      "banner_ok": true,
+      "crumbs_text": "区域: 锦江\n✕\n2号线\n✕",
+      "summary_text": "当前范围找到 304 套租房",
+      "bubbles_req_scope": {
+        "district_id": "510104",
+        "subway_line_id": "110460718",
+        "max_subway_distance_m": 1500
+      },
+      "listings_req_scope": {
+        "district_id": "510104",
+        "subway_line_id": "110460718",
+        "max_subway_distance_m": 1500
+      },
+      "bubbles_total": 304,
+      "listings_total": 304,
+      "intersection_match": true
+    },
+    "pagination_and_race_guard": {
+      "p2_count": 40,
+      "p2_unique_ok": true,
+      "after_race_cards_count": 20,
+      "after_race_load_more_text": "加载更多（已显示 20 / 481）",
+      "matches_exact_filtered_page1": true
+    },
+    "pc_redlines": {
+      "zero_leaks": true,
+      "no_horizontal_overflow": true,
+      "zero_ak_in_tiles": true,
+      "zero_referer_in_tiles": true,
+      "zero_referer_in_photos": true,
+      "console_errors": [],
+      "page_errors": [],
+      "api_errors": []
+    },
+    "passed": true
+  },
+  "client_mobile_checks": {
+    "mobile_viewport": "390x844 (has_touch=True)",
+    "share_no_overflow": true,
+    "map_no_overflow": true,
+    "zero_leaks": true,
+    "zero_ak_in_tiles": true,
+    "zero_referer_in_tiles": true,
+    "console_errors": [],
+    "page_errors": [],
+    "api_errors": [],
+    "passed": true
+  },
+  "overall_passed": true
+}

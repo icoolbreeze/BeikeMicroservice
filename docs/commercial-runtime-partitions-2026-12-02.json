@@ -1,0 +1,260 @@
+{
+  "checked_shanghai": "2026-12-02T19:42:44.236177+08:00",
+  "free_gib": 5.0,
+  "commercial": {
+    "commercial_rental": {
+      "by_property": [
+        {
+          "property_type": "office",
+          "total": 1145,
+          "complete": 1145,
+          "failed": 0,
+          "inactive": 0,
+          "latest_list": "2026-12-02T07:12:55.821599+00:00",
+          "latest_detail": "2026-12-02T07:09:22.560616+00:00"
+        },
+        {
+          "property_type": "shop",
+          "total": 3190,
+          "complete": 3144,
+          "failed": 0,
+          "inactive": 0,
+          "latest_list": "2026-12-02T11:42:07.913014+00:00",
+          "latest_detail": "2026-12-02T11:42:42.119901+00:00"
+        }
+      ],
+      "coverage": [
+        {
+          "status": "ABORTED",
+          "coverage_status": "partial",
+          "abort_reason": "bounded_deployment_seed",
+          "runs": 2,
+          "max_pages": 1
+        },
+        {
+          "status": "COMPLETE",
+          "coverage_status": "full",
+          "abort_reason": null,
+          "runs": 1,
+          "max_pages": 15
+        },
+        {
+          "status": "COMPLETE",
+          "coverage_status": "partial",
+          "abort_reason": "duplicate_page_no_deactivate",
+          "runs": 11,
+          "max_pages": 21
+        },
+        {
+          "status": "COMPLETE",
+          "coverage_status": "partial",
+          "abort_reason": "partitioned_result_window_no_deactivate",
+          "runs": 4,
+          "max_pages": 14
+        },
+        {
+          "status": "COMPLETE",
+          "coverage_status": "partial",
+          "abort_reason": "total_changed_no_deactivate",
+          "runs": 3,
+          "max_pages": 19
+        },
+        {
+          "status": "RUNNING",
+          "coverage_status": null,
+          "abort_reason": null,
+          "runs": 1,
+          "max_pages": 8
+        }
+      ],
+      "last_runs": [
+        {
+          "price_band": "del_type=15|ptype=shop|price=20685-999999999999",
+          "status": "RUNNING",
+          "coverage_status": null,
+          "abort_reason": null,
+          "pages_done": 8,
+          "items_seen": 400,
+          "started_at": "2026-12-02T11:21:14.276942+00:00",
+          "finished_at": null
+        },
+        {
+          "price_band": "del_type=15|ptype=shop|price=13001-20685",
+          "status": "COMPLETE",
+          "coverage_status": "partial",
+          "abort_reason": "total_changed_no_deactivate",
+          "pages_done": 11,
+          "items_seen": 546,
+          "started_at": "2026-12-02T10:31:14.888853+00:00",
+          "finished_at": "2026-12-02T11:16:23.339769+00:00"
+        },
+        {
+          "price_band": "del_type=15|ptype=shop|price=13001-999999999999",
+          "status": "COMPLETE",
+          "coverage_status": "partial",
+          "abort_reason": "partitioned_result_window_no_deactivate",
+          "pages_done": 1,
+          "items_seen": 50,
+          "started_at": "2026-12-02T10:30:59.817288+00:00",
+          "finished_at": "2026-12-02T10:30:59.817288+00:00"
+        },
+        {
+          "price_band": "del_type=15|ptype=shop|price=8000-13001",
+          "status": "COMPLETE",
+          "coverage_status": "full",
+          "abort_reason": null,
+          "pages_done": 15,
+          "items_seen": 713,
+          "started_at": "2026-12-02T09:35:21.803103+00:00",
+          "finished_at": "2026-12-02T10:29:37.211905+00:00"
+        },
+        {
+          "price_band": "del_type=15|ptype=shop|price=8000-999999999999",
+          "status": "COMPLETE",
+          "coverage_status": "partial",
+          "abort_reason": "partitioned_result_window_no_deactivate",
+          "pages_done": 1,
+          "items_seen": 50,
+          "started_at": "2026-12-02T09:35:01.635705+00:00",
+          "finished_at": "2026-12-02T09:35:01.635705+00:00"
+        }
+      ],
+      "cursor": {
+        "property_type": "shop",
+        "price_band": "20685-999999999999",
+        "area_band": null,
+        "page": 9,
+        "consecutive_errors": 0,
+        "updated_at": "2026-12-02T11:42:36.502953+00:00",
+        "pending_partition_count": 0
+      }
+    },
+    "commercial_sale": {
+      "by_property": [
+        {
+          "property_type": "office",
+          "total": 3162,
+          "complete": 3128,
+          "failed": 0,
+          "inactive": 0,
+          "latest_list": "2026-12-02T11:40:56.622595+00:00",
+          "latest_detail": "2026-12-02T11:42:37.831065+00:00"
+        },
+        {
+          "property_type": "shop",
+          "total": 1033,
+          "complete": 1033,
+          "failed": 0,
+          "inactive": 0,
+          "latest_list": "2026-12-02T07:13:55.594933+00:00",
+          "latest_detail": "2026-12-02T07:02:54.917175+00:00"
+        }
+      ],
+      "coverage": [
+        {
+          "status": "ABORTED",
+          "coverage_status": "partial",
+          "abort_reason": "bounded_deployment_seed",
+          "runs": 2,
+          "max_pages": 1
+        },
+        {
+          "status": "COMPLETE",
+          "coverage_status": "full",
+          "abort_reason": null,
+          "runs": 3,
+          "max_pages": 19
+        },
+        {
+          "status": "COMPLETE",
+          "coverage_status": "partial",
+          "abort_reason": "duplicate_page_no_deactivate",
+          "runs": 12,
+          "max_pages": 21
+        },
+        {
+          "status": "COMPLETE",
+          "coverage_status": "partial",
+          "abort_reason": "partitioned_result_window_no_deactivate",
+          "runs": 5,
+          "max_pages": 17
+        },
+        {
+          "status": "COMPLETE",
+          "coverage_status": "partial",
+          "abort_reason": "total_changed_no_deactivate",
+          "runs": 1,
+          "max_pages": 12
+        },
+        {
+          "status": "RUNNING",
+          "coverage_status": null,
+          "abort_reason": null,
+          "runs": 1,
+          "max_pages": 8
+        }
+      ],
+      "last_runs": [
+        {
+          "price_band": "del_type=14|ptype=office|price=2719500-6010000",
+          "status": "RUNNING",
+          "coverage_status": null,
+          "abort_reason": null,
+          "pages_done": 8,
+          "items_seen": 400,
+          "started_at": "2026-12-02T11:11:11.452319+00:00",
+          "finished_at": null
+        },
+        {
+          "price_band": "del_type=14|ptype=office|price=2719500-999999999999",
+          "status": "COMPLETE",
+          "coverage_status": "partial",
+          "abort_reason": "partitioned_result_window_no_deactivate",
+          "pages_done": 1,
+          "items_seen": 50,
+          "started_at": "2026-12-02T11:10:51.423478+00:00",
+          "finished_at": "2026-12-02T11:10:51.423478+00:00"
+        },
+        {
+          "price_band": "del_type=14|ptype=office|price=1435000-2719500",
+          "status": "COMPLETE",
+          "coverage_status": "full",
+          "abort_reason": null,
+          "pages_done": 19,
+          "items_seen": 917,
+          "started_at": "2026-12-02T09:55:25.727518+00:00",
+          "finished_at": "2026-12-02T11:08:55.350640+00:00"
+        },
+        {
+          "price_band": "del_type=14|ptype=office|price=1435000-999999999999",
+          "status": "COMPLETE",
+          "coverage_status": "partial",
+          "abort_reason": "partitioned_result_window_no_deactivate",
+          "pages_done": 1,
+          "items_seen": 50,
+          "started_at": "2026-12-02T09:52:00.787467+00:00",
+          "finished_at": "2026-12-02T09:52:00.787467+00:00"
+        },
+        {
+          "price_band": "del_type=14|ptype=office|price=914400-1435000",
+          "status": "COMPLETE",
+          "coverage_status": "full",
+          "abort_reason": null,
+          "pages_done": 14,
+          "items_seen": 662,
+          "started_at": "2026-12-02T08:52:54.834611+00:00",
+          "finished_at": "2026-12-02T09:50:30.470206+00:00"
+        }
+      ],
+      "cursor": {
+        "property_type": "office",
+        "price_band": "2719500-6010000",
+        "area_band": null,
+        "page": 9,
+        "consecutive_errors": 0,
+        "updated_at": "2026-12-02T11:42:37.831065+00:00",
+        "pending_partition_count": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "phase": "client-map-phase2-ui",
+  "crm_requests_made": 0,
+  "screenshots_dir": "C:\\Users\\shipi\\AI-work\\crm-map-research-20261205\\phase2_screenshots",
+  "pc_viewport": "1440x900",
+  "mobile_viewport": "390x844 (has_touch=True)",
+  "pc_checks": {
+    "pc_01_initial_load": {
+      "district_bubble_count": 24,
+      "initial_summary": "当前范围找到 1,941 套租房",
+      "tiles_http_200": 20,
+      "tiles_total_reqs": 20,
+      "zero_horizontal_overflow": true,
+      "tiles_loaded": 20,
+      "passed": true
+    },
+    "pc_02_three_tier_bubbles_border_profile_visited": {
+      "district_hover_border_paths": 1,
+      "bizcircle_bubble_count": 20,
+      "bizcircle_hover_border_paths": 1,
+      "community_bubble_count": 47,
+      "community_profile_visible": true,
+      "visited_gray_state_persisted": true,
+      "passed": true
+    },
+    "pc_03_rent_sale_preserve_viewport": {
+      "sale_summary": "当前范围找到 0 套二手房",
+      "rental_summary": "当前范围找到 159 套租房",
+      "same_zoom_and_bounds": true,
+      "passed": true
+    },
+    "pc_04_search_suggest_and_radius": {
+      "feicui_suggest_hits": 6,
+      "summary_1km": "当前范围找到 168 套租房",
+      "summary_500m": "当前范围找到 68 套租房",
+      "passed": true
+    },
+    "pc_05_ai_vision_and_floor_exclusion": {
+      "before": "当前范围找到 1,941 套租房",
+      "after_no_basement": "当前范围找到 1,772 套租房",
+      "after_balcony": "当前范围找到 481 套租房",
+      "after_reset": "当前范围找到 1,941 套租房",
+      "passed": true
+    },
+    "pc_06_subway_17_lines_white_mask": {
+      "line_count": 17,
+      "white_mask_rendered": true,
+      "station_pill_count": 32,
+      "station_hint": "已选站点：2号线 · 牛市口站（步行 1500m 内）",
+      "subway_summary": "当前范围找到 174 套租房",
+      "passed": true
+    },
+    "pc_07_freehand_polygon_draw": {
+      "polygon_summary_pill": "圈内 45 个小区 · 273 套房",
+      "draw_bar_text": "已画圈筛选：圈内 45 个小区 · 273 套房",
+      "redraw_button_visible": true,
+      "passed": true
+    },
+    "pc_08_detail_wishlist_share": {
+      "no_page_jump_path": "/map",
+      "first_code": "CD-R-E84Q675N 📋",
+      "switched_comparable_code": "CD-R-QLEXNWBZ 📋",
+      "benchmark_rendered": true,
+      "wishlist_badge": "1",
+      "share_href": "http://127.0.0.1:61237/s/J6XDJ78W",
+      "collection_banner_loaded": true,
+      "photos_all_no_referrer": true,
+      "passed": true
+    },
+    "pc_09_redline_and_stability": {
+      "zero_leaks": true,
+      "leaks": [],
+      "zero_ak_in_tiles": true,
+      "zero_referer_in_tiles": true,
+      "zero_referer_in_photos": true,
+      "console_errors": [],
+      "page_errors": [],
+      "api_errors": [],
+      "passed": true
+    }
+  },
+  "mobile_checks": {
+    "mobile_01_zero_overflow_and_load": {
+      "scroll_width": 390,
+      "client_width": 390,
+      "no_horizontal_overflow": true,
+      "tiles_loaded": 8,
+      "passed": true
+    },
+    "mobile_02_three_snap_drawer": {
+      "initial": "half",
+      "after_tap_1": "full",
+      "after_tap_2": "collapsed",
+      "after_drag_up": "half",
+      "passed": true
+    },
+    "mobile_03_vision_biz_detail_touch_draw": {
+      "before_vision": "当前范围找到 1,941 套租房",
+      "after_vision": "当前范围找到 481 套租房",
+      "sale_summary": "当前范围找到 0 套二手房",
+      "detail_drawer_width": 390,
+      "mobile_polygon_pill": "圈内 14 个小区 · 98 套房",
+      "zero_leaks": true,
+      "no_horizontal_overflow": true,
+      "zero_ak_in_tiles": true,
+      "zero_referer_in_tiles": true,
+      "console_errors": [],
+      "page_errors": [],
+      "api_errors": [],
+      "passed": true
+    }
+  },
+  "overall_passed": true
+}

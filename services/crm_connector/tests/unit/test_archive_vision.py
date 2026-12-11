@@ -544,3 +544,69 @@ def test_legacy_database_migration_and_rebuild(tmp_path: Path) -> None:
     store2 = ArchiveVisionStore(str(old_db))
     lv2 = store2.get_listing_vision("rent", "legacy-r1")
     assert lv2["has_balcony"] == 1
+
+
+def test_extract_image_refs_filters_two_digit_standard_placeholders() -> None:
+    placeholder_payload = {
+        "listing_id": "s-ph",
+        "list": {"floor_plan_image_url": "/hdic-frame/standard_80.jpeg"},
+    }
+    assert extract_image_refs(placeholder_payload, "sale") == []
+
+    real_uuid_payload = {
+        "listing_id": "s-uuid",
+        "list": {"floor_plan_image_url": "/hdic-frame/standard_5f693c4b-048d-4e75-a5f9-6666535e8e83.png"},
+    }
+    refs_uuid = extract_image_refs(real_uuid_payload, "sale")
+    assert len(refs_uuid) == 1
+
+    real_ts_payload = {
+        "listing_id": "s-ts",
+        "list": {"floor_plan_image_url": "/hdic-frame/standard_1760277025434.jpeg"},
+    }
+    refs_ts = extract_image_refs(real_ts_payload, "sale")
+    assert len(refs_ts) == 1
+
+
+def test_derive_labels_strips_trailing_area_and_matches_synonyms() -> None:
+    d = derive_labels(
+        "户型图",
+        "readable",
+        [
+            "阳台 5.2㎡",
+            "卧室B 17.5㎡",
+            "卫B 3.8㎡",
+            "卧室C 12.0m²",
+            "客厅 32.9m2",
+            "卫A 4.7㎡",
+            "卧室A 9.1m²",
+            "开放厨房 9.1㎡",
+            "1层",
+        ],
+    )
+    assert d.status == "ok"
+    assert d.has_balcony == 1
+    assert d.is_residential == 1
+    assert d.shop_level == "ground"
+    assert d.room_counts == {"bedroom": 3, "living": 1, "bathroom": 2, "kitchen": 1}
+
+    d_only_area = derive_labels("户型图", "readable", ["14.9㎡", "5.3m²", "53 m2"])
+    assert d_only_area.status == "miss"
+
+    d_washroom = derive_labels("户型图", "readable", ["大客厅", "洗手间", "卧室A"])
+    assert d_washroom.status == "ok"
+    assert d_washroom.room_counts == {"bedroom": 1, "living": 1, "bathroom": 1, "kitchen": None}
+
+
+def test_rollup_error_and_miss_preserve_source_url_and_labeled_at() -> None:
+    err_url = normalize_image_url("/err.jpg")
+    ref = ImageRef(biz="sale", listing_id="s-err", source="sale_list_floor_plan", image_url=err_url)
+    lv_err = rollup_listing([(ref, Derived("unknown", "no_text", [], "error"))], crm=CrmHints())
+    assert lv_err.floor_plan_status == "error"
+    assert lv_err.source_url == err_url
+    assert lv_err.labeled_at is not None
+
+    lv_miss = rollup_listing([(ref, Derived("实拍", "readable", [], "miss"))], crm=CrmHints())
+    assert lv_miss.floor_plan_status == "miss"
+    assert lv_miss.source_url == err_url
+    assert lv_miss.labeled_at is not None

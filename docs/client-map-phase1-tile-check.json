@@ -1,0 +1,57 @@
+{
+  "tile_source_template": "https://maponline{0..3}.bdimg.com/tile/?qt=vtile&x={x}&y={y}&z={z}&styles=pl&scaler=1&udt=20261204",
+  "coord_system": "BD-09",
+  "keyless_verified": true,
+  "referrer_policy_no_referrer": true,
+  "tiles_cached_to_disk": false,
+  "tiles_requested": 24,
+  "tiles_http_200": 24,
+  "http_200_success_rate_pct": 100.0,
+  "tile_size_bytes": {
+    "min": 6855,
+    "max": 15269,
+    "avg": 11741.7
+  },
+  "dom_tile_check": {
+    "total_dom_tiles": 24,
+    "loaded_dom_tiles": 24,
+    "all_no_referrer": true,
+    "any_ak_in_src": false
+  },
+  "console_error_count": 0,
+  "page_error_count": 0,
+  "console_errors": [],
+  "page_errors": [],
+  "landmarks_rendered": [
+    {
+      "name": "天府广场",
+      "lat": 30.663429,
+      "lng": 104.072422,
+      "x": 462,
+      "y": 340
+    },
+    {
+      "name": "春熙路",
+      "lat": 30.659246,
+      "lng": 104.085604,
+      "x": 554,
+      "y": 373
+    },
+    {
+      "name": "牛市口站",
+      "lat": 30.64367,
+      "lng": 104.114378,
+      "x": 754,
+      "y": 499
+    },
+    {
+      "name": "万象城",
+      "lat": 30.655076,
+      "lng": 104.124096,
+      "x": 822,
+      "y": 407
+    }
+  ],
+  "all_landmarks_in_viewport": true,
+  "passed": true
+}

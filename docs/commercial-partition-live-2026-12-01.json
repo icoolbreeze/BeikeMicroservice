@@ -1,0 +1,54 @@
+{
+  "checks": [
+    {
+      "trade": "rental",
+      "property": "office",
+      "partition_ticks": 4,
+      "leaf_rows": 50,
+      "new_to_production": 9,
+      "leaf_price_bands": [
+        "0-2596"
+      ],
+      "details_complete": 1,
+      "parent_partial": true
+    },
+    {
+      "trade": "rental",
+      "property": "shop",
+      "partition_ticks": 4,
+      "leaf_rows": 50,
+      "new_to_production": 0,
+      "leaf_price_bands": [
+        "0-4001"
+      ],
+      "details_complete": 1,
+      "parent_partial": true
+    },
+    {
+      "trade": "sale",
+      "property": "office",
+      "partition_ticks": 3,
+      "leaf_rows": 50,
+      "new_to_production": 0,
+      "leaf_price_bands": [
+        "0-590000"
+      ],
+      "details_complete": 1,
+      "parent_partial": true
+    },
+    {
+      "trade": "sale",
+      "property": "shop",
+      "partition_ticks": 3,
+      "leaf_rows": 50,
+      "new_to_production": 0,
+      "leaf_price_bands": [
+        "0-820000"
+      ],
+      "details_complete": 1,
+      "parent_partial": true
+    }
+  ],
+  "result": "passed",
+  "credentials_unchanged": true
+}

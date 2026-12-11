@@ -3,6 +3,11 @@ from __future__ import annotations
 from typing import Protocol
 
 from app.domain.models import (
+    CommercialFilterOption,
+    CommercialListingDetail,
+    CommercialListingFilters,
+    CommercialListingPage,
+    CommercialUserContext,
     ListingDetailInfo,
     ListingProspect,
     Principal,
@@ -152,3 +157,26 @@ class CrmClient(Protocol):
         with ``get_trusteeship_detail``; ``cell_code`` narrows to an exact
         unit when provided.
         """
+
+    # -- 商办 / 商铺写字楼 (listing-de.ke.com) -------------------------------
+
+    def get_commercial_user_context(self) -> CommercialUserContext:
+        """Return non-sensitive city/role context from listing-de.ke.com."""
+
+    def commercial_filter_options(self) -> tuple[CommercialFilterOption, ...]:
+        """Return the commercial filter index (/api/pc/kemis/dict/listForIndex)."""
+
+    def search_commercial_listings(
+        self, filters: CommercialListingFilters
+    ) -> CommercialListingPage:
+        """Return a page of commercial rental/sale listings from listing-de.ke.com."""
+
+    def get_commercial_listing_detail(
+        self,
+        listing_id: str,
+        *,
+        trade_type: str,
+        property_type: str | None = None,
+        del_type: int | None = None,
+    ) -> CommercialListingDetail:
+        """Return sanitized detail/photo/floorplan info for one commercial listing."""

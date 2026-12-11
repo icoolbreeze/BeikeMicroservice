@@ -1,0 +1,32 @@
+[Unit]
+Description=Beike independent archive real-photo vision worker
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/opt/crm-connector/vision-current
+EnvironmentFile=-/etc/crm-connector/archive-vision.env
+Environment=VISION_PROVIDER=moma
+Environment=PYTHONDONTWRITEBYTECODE=1
+# Note: Pass --commercial-rental-db / --commercial-sale-db only after those SQLite files exist
+# (worker preflight fails closed if any passed --*-db path does not exist yet):
+# ExecStart=... --commercial-rental-db /var/lib/crm-connector/commercial_rental_archive.sqlite3 --commercial-sale-db /var/lib/crm-connector/commercial_sale_archive.sqlite3 ...
+ExecStart=/opt/crm-connector/venv/bin/python -m app.application.archive_photo_vision --rental-db /var/lib/crm-connector/rental_archive.sqlite3 --sale-db /var/lib/crm-connector/sale_archive.sqlite3 --vision-db /var/lib/crm-connector/archive_vision.sqlite3 --watch --batch-size 15 --scan-size 100 --max-photos 5 --poll-interval 60 --min-request-interval 3.5 --min-free-gib 2 --window-start 09:00 --window-end 21:00
+Restart=on-failure
+RestartSec=60s
+TimeoutStopSec=40s
+KillSignal=SIGTERM
+CPUQuota=15%
+Nice=12
+MemoryHigh=384M
+MemoryMax=640M
+NoNewPrivileges=true
+UMask=0077
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
