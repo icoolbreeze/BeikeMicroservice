@@ -1,0 +1,5313 @@
+{
+  "verified_at": "2026-12-10",
+  "auth_method": "CRM TGC -> login.ke.com 官方 CAS -> prd-assistant-token-prod (只读验证，无写操作/无越权)",
+  "total_checks_run": 238,
+  "unique_endpoint_checks": 222,
+  "verdict_summary": {
+    "可用(200)": 129,
+    "不可用(HTTP 404)": 32,
+    "参数校验可达(400/422)": 7,
+    "服务端异常(内部错误/SQL)": 3,
+    "权限受限(HTTP 403)": 15,
+    "权限受限(业务403/无权限)": 9,
+    "参数或前置条件校验(可达)": 6,
+    "服务端异常(HTTP 500)": 1,
+    "可用/业务提示": 4,
+    "网关执行校验拦截(可达)": 14,
+    "不可用(SPA回退/非API)": 1,
+    "可用/需特定业务上下文": 1
+  },
+  "special_gateway_findings": {
+    "gateway_execute_route_post_only": "POST https://prd-assistant-backend.ke.com/api/gateway/ability/execute/{abilityCode}",
+    "static_path_404": "GET/POST /api/ability/execute/{abilityCode} 直接访问均返回 HTTP 404",
+    "gateway_runtime_checks": [
+      "POST /api/gateway/ability/execute/{code} JSON={} -> chatId 不可为空",
+      "POST /api/gateway/ability/execute/{code} JSON={chatId} -> operateUcId 不可为空"
+    ],
+    "id_vs_code_rule": {
+      "/api/gateway/ability/detail/{id}": "必须传数值型 id (Long)，传 abilityCode 报类型错误",
+      "/api/gateway/ability/{abilityCode}/my-permission": "必须传 abilityCode，传数值 id 返回 接口不存在"
+    },
+    "skill_hub_rule": {
+      "origin": "https://moma.ke.com/skill-hub/api/v1/* (不加 /api)",
+      "pagination": "pageNum + pageSize (page/page_size 无效)",
+      "detail_endpoint": "广场技能详情使用 /skill-hub/api/v1/skill-square/{skillId}；/skill-config/detail 仅查有配置表单技能"
+    }
+  },
+  "results": [
+    {
+      "batch": "pass1",
+      "category": "user_settings",
+      "name": "check_auth",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/user/check-auth",
+      "http_status": 200,
+      "latency_ms": 161,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(auth_check_success)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "auth_check_success",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "broker_assistant_shell_only",
+          "invite_code",
+          "is_authenticated",
+          "user_info"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "user_settings",
+      "name": "api_keys_list",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/user/api-keys",
+      "http_status": 200,
+      "latency_ms": 219,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(操作成功)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "操作成功",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_list_len": 0
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "user_settings",
+      "name": "platform_keys_list",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/user/platform-keys",
+      "http_status": 200,
+      "latency_ms": 202,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(操作成功)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "操作成功",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "items",
+          "max_per_user",
+          "total"
+        ],
+        "count_items": 0,
+        "total": 0
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "user_settings",
+      "name": "product_stats",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/user/product-stats",
+      "http_status": 200,
+      "latency_ms": 269,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(获取用户产物统计成功)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "获取用户产物统计成功",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "mermaid_count",
+          "prd_count",
+          "prototype_count",
+          "research_count",
+          "total_chats"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "user_settings",
+      "name": "city_report_access",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/user/city-report-access",
+      "http_status": 200,
+      "latency_ms": 220,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(操作成功)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "操作成功",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "allowed"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "user_settings",
+      "name": "row_perm_access",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/user/row-permission-access",
+      "http_status": 404,
+      "latency_ms": 185,
+      "verdict_category": "不可用(HTTP 404)",
+      "verdict_detail": "HTTP 404 (Not Found)",
+      "detail": {
+        "json": true,
+        "biz_msg": "Not Found",
+        "top_keys": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "user_settings",
+      "name": "ai_analysis_chat_access",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/user/ai-analysis-chat-access",
+      "http_status": 200,
+      "latency_ms": 187,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(操作成功)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "操作成功",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "allowed",
+          "whitelist_active"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "user_settings",
+      "name": "odin_board_access",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/user/odin-board-import-delegate-access",
+      "http_status": 200,
+      "latency_ms": 200,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(操作成功)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "操作成功",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "allowed"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "user_settings",
+      "name": "approval_requests_mine",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/user-approval-requests/mine",
+      "http_status": 200,
+      "latency_ms": 218,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(操作成功)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "操作成功",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_list_len": 0
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "user_settings",
+      "name": "user_risk_consent",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/user-risk-consent",
+      "http_status": 422,
+      "latency_ms": 178,
+      "verdict_category": "参数校验可达(400/422)",
+      "verdict_detail": "HTTP 422 ([{'type': 'missing', 'loc': ['query', 'consent_type'], 'msg': 'Field required', )",
+      "detail": {
+        "json": true,
+        "biz_msg": "[{'type': 'missing', 'loc': ['query', 'consent_type'], 'msg': 'Field required', 'input': None, 'url': 'https://errors.pydantic.dev/2.14/v/mi",
+        "top_keys": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "user_settings",
+      "name": "feature_memory",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/feature/memory-management",
+      "http_status": 200,
+      "latency_ms": 168,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(操作成功)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "操作成功",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "allowed"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "user_settings",
+      "name": "feature_model_sel",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/feature/model-selection",
+      "http_status": 200,
+      "latency_ms": 171,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(操作成功)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "操作成功",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "allowed"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "user_settings",
+      "name": "feature_voice",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/feature/voice-input",
+      "http_status": 200,
+      "latency_ms": 190,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(操作成功)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "操作成功",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "enabled",
+          "stream_model"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "user_settings",
+      "name": "settings_models",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/settings/models",
+      "http_status": 200,
+      "latency_ms": 184,
+      "verdict_category": "服务端异常(内部错误/SQL)",
+      "verdict_detail": "HTTP 200 errno=1 (服务器内部错误)",
+      "detail": {
+        "json": true,
+        "biz_errno": 1,
+        "biz_msg": "服务器内部错误",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "user_settings",
+      "name": "settings_modes",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/settings/modes",
+      "http_status": 200,
+      "latency_ms": 182,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(操作成功)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "操作成功",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_list_len": 8,
+        "data_item_keys": [
+          "key",
+          "value"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "user_settings",
+      "name": "aroute_brands",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/aroute/brand/list?q=%E8%B4%9D%E5%A3%B3",
+      "http_status": 200,
+      "latency_ms": 745,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(aroute_query_success)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "aroute_query_success",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_list_len": 6,
+        "data_item_keys": [
+          "code",
+          "name"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "user_settings",
+      "name": "aroute_cities",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/aroute/city/list?q=%E6%88%90%E9%83%BD",
+      "http_status": 200,
+      "latency_ms": 232,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(aroute_query_success)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "aroute_query_success",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_list_len": 1,
+        "data_item_keys": [
+          "code",
+          "name"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "user_settings",
+      "name": "aroute_orgs_search",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/aroute/orgs/search?q=%E6%88%90%E9%83%BD&limit=3",
+      "http_status": 200,
+      "latency_ms": 244,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(aroute_query_success)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "aroute_query_success",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "list",
+          "total"
+        ],
+        "count_list": 0,
+        "total": 0
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "user_settings",
+      "name": "aroute_orgs_tree",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/aroute/orgs/search-tree?q=%E6%88%90%E9%83%BD&limit=3",
+      "http_status": 200,
+      "latency_ms": 264,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(aroute_query_success)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "aroute_query_success",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "list",
+          "total"
+        ],
+        "count_list": 3,
+        "total": 14561
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "apps_plaza",
+      "name": "plaza_asset_detail",
+      "method": "GET",
+      "url": "https://moma.ke.com/moma-plaza/api/web/asset-detail?asset_id=2c865a33-eb5c-478a-a8c3-20a642d4d9fa&asset_type=app",
+      "http_status": 200,
+      "latency_ms": 334,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(success)",
+      "detail": {
+        "json": true,
+        "biz_code": 0,
+        "biz_msg": "success",
+        "top_keys": [
+          "code",
+          "data",
+          "message"
+        ],
+        "data_keys": [
+          "app_status",
+          "app_status_name",
+          "created_at",
+          "id",
+          "owner_display_name",
+          "owner_user_code",
+          "state",
+          "title",
+          "type",
+          "updated_at"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "apps_plaza",
+      "name": "plaza_app_parent_chat",
+      "method": "GET",
+      "url": "https://moma.ke.com/moma-plaza/api/web/app-parent-chat?asset_id=2c865a33-eb5c-478a-a8c3-20a642d4d9fa",
+      "http_status": 200,
+      "latency_ms": 497,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(success)",
+      "detail": {
+        "json": true,
+        "biz_code": 0,
+        "biz_msg": "success",
+        "top_keys": [
+          "code",
+          "data",
+          "message"
+        ],
+        "data_keys": [
+          "chat_id",
+          "parent_chat_id"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "apps_plaza",
+      "name": "plaza_creator_me",
+      "method": "GET",
+      "url": "https://moma.ke.com/moma-plaza/api/web/creator/me",
+      "http_status": 404,
+      "latency_ms": 180,
+      "verdict_category": "不可用(HTTP 404)",
+      "verdict_detail": "HTTP 404 (Not Found)",
+      "detail": {
+        "json": true,
+        "biz_code": 404,
+        "biz_msg": "Not Found",
+        "top_keys": [
+          "code",
+          "data",
+          "message"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "apps_plaza",
+      "name": "my_apps",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/my-apps",
+      "http_status": 200,
+      "latency_ms": 199,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(操作成功)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "操作成功",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_list_len": 0
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "apps_plaza",
+      "name": "app_subscriptions",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/app-subscriptions",
+      "http_status": 200,
+      "latency_ms": 241,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(操作成功)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "操作成功",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "items",
+          "page",
+          "page_size",
+          "total"
+        ],
+        "count_items": 0,
+        "total": 0
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "apps_plaza",
+      "name": "app_subscriptions_groups",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/app-subscriptions/groups",
+      "http_status": 200,
+      "latency_ms": 190,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(操作成功)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "操作成功",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "items"
+        ],
+        "count_items": 0
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "apps_plaza",
+      "name": "agentic_apps_available",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/agentic/apps/available",
+      "http_status": 200,
+      "latency_ms": 183,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(操作成功)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "操作成功",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "items",
+          "pagination"
+        ],
+        "count_items": 2
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "apps_plaza",
+      "name": "homepage_cards",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/homepage-cards",
+      "http_status": 200,
+      "latency_ms": 208,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(操作成功)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "操作成功",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "items",
+          "total"
+        ],
+        "count_items": 0,
+        "total": 0
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "apps_plaza",
+      "name": "public_app_changelog",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/public/app-changelog?platform=mac&offset=0&limit=5",
+      "http_status": 422,
+      "latency_ms": 196,
+      "verdict_category": "参数校验可达(400/422)",
+      "verdict_detail": "HTTP 422 ([{'type': 'literal_error', 'loc': ['query', 'platform'], 'msg': \"Input should be)",
+      "detail": {
+        "json": true,
+        "biz_msg": "[{'type': 'literal_error', 'loc': ['query', 'platform'], 'msg': \"Input should be 'ios' or 'android'\", 'input': 'mac', 'ctx': {'expected': \"'",
+        "top_keys": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "apps_plaza",
+      "name": "lite_app_styles",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/chats/lite_app/styles",
+      "http_status": 200,
+      "latency_ms": 188,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(操作成功)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "操作成功",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_list_len": 7,
+        "data_item_keys": [
+          "id",
+          "name"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "apps_plaza",
+      "name": "lite_app_tools_combos",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/chats/lite_app/tools/combos",
+      "http_status": 200,
+      "latency_ms": 501,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(操作成功)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "操作成功",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_list_len": 3,
+        "data_item_keys": [
+          "combo_key",
+          "desc",
+          "member_tools",
+          "name",
+          "prompt"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "apps_plaza",
+      "name": "lite_app_tools_recommend",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/chats/lite_app/tools/recommend",
+      "http_status": 200,
+      "latency_ms": 573,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(操作成功)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "操作成功",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "my_frequent",
+          "official",
+          "popular"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "apps_plaza",
+      "name": "chats_publish_flow_cfg",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/chats/agentic/publish-flow-config",
+      "http_status": 200,
+      "latency_ms": 194,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(操作成功)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "操作成功",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "phases",
+          "security_assessment_enabled"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "apps_plaza",
+      "name": "chats_collaborative",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/chats/collaborative",
+      "http_status": 200,
+      "latency_ms": 203,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(操作成功)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "操作成功",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "chats",
+          "pagination"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "apps_plaza",
+      "name": "chat_detail_public_app",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/chats/2c865a33-eb5c-478a-a8c3-20a642d4d9fa",
+      "http_status": 200,
+      "latency_ms": 214,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(操作成功)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "操作成功",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "allow_collect",
+          "allow_share_edit",
+          "allow_view",
+          "app_status",
+          "config",
+          "created_at",
+          "editable_user_ids",
+          "expert_debug_version_id",
+          "has_permission",
+          "id",
+          "is_admin",
+          "is_collaborative",
+          "is_favorite",
+          "is_owner",
+          "latest_task_finished_at",
+          "latest_task_status",
+          "migration_new_chat_id",
+          "migration_new_domain",
+          "migration_offline_days_remaining",
+          "owner_display_name",
+          "owner_user_code",
+          "thumbnail_url",
+          "title",
+          "triggered_by_schedule",
+          "type",
+          "unread",
+          "updated_at",
+          "user_id"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "apps_plaza",
+      "name": "chat_versions_public_app",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/chats/2c865a33-eb5c-478a-a8c3-20a642d4d9fa/versions?page=1&page_size=5",
+      "http_status": 200,
+      "latency_ms": 265,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(操作成功)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "操作成功",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "has_more",
+          "items",
+          "page",
+          "page_size",
+          "total"
+        ],
+        "count_items": 5,
+        "total": 107
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "apps_plaza",
+      "name": "chat_feedback_public_app",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/chats/2c865a33-eb5c-478a-a8c3-20a642d4d9fa/feedback",
+      "http_status": 200,
+      "latency_ms": 201,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(操作成功)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "操作成功",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "feedbacks"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "apps_plaza",
+      "name": "chat_permission_public_app",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/chats/2c865a33-eb5c-478a-a8c3-20a642d4d9fa/permission",
+      "http_status": 403,
+      "latency_ms": 221,
+      "verdict_category": "权限受限(HTTP 403)",
+      "verdict_detail": "HTTP 403 ({'code': 'workbench_access_denied', 'chat_id': '2c865a33-eb5c-478a-a8c3-20a642d4)",
+      "detail": {
+        "json": true,
+        "biz_msg": "{'code': 'workbench_access_denied', 'chat_id': '2c865a33-eb5c-478a-a8c3-20a642d4d9fa'}",
+        "top_keys": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "apps_plaza",
+      "name": "chat_can_copy",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/permission/chat/2c865a33-eb5c-478a-a8c3-20a642d4d9fa/can-copy",
+      "http_status": 200,
+      "latency_ms": 196,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(success)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "success",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "can_copy"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "apps_plaza",
+      "name": "announcements",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/announcements",
+      "http_status": 200,
+      "latency_ms": 236,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(操作成功)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "操作成功",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_list_len": 25,
+        "data_item_keys": [
+          "announcement_type",
+          "content",
+          "cover_image_url",
+          "expires_at",
+          "id",
+          "is_read",
+          "link",
+          "published_at",
+          "valid_days",
+          "visible"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "apps_plaza",
+      "name": "announcements_mascot",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/announcements/latest-mascot",
+      "http_status": 200,
+      "latency_ms": 191,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(操作成功)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "操作成功",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "announcement_type",
+          "content",
+          "cover_image_url",
+          "expires_at",
+          "id",
+          "is_read",
+          "link",
+          "published_at",
+          "valid_days",
+          "visible"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "apps_plaza",
+      "name": "announcements_strong",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/announcements/latest-strong",
+      "http_status": 200,
+      "latency_ms": 170,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(操作成功)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "操作成功",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "apps_plaza",
+      "name": "messages_list",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/messages",
+      "http_status": 200,
+      "latency_ms": 192,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(操作成功)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "操作成功",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "items",
+          "page",
+          "page_size",
+          "total",
+          "unread_total"
+        ],
+        "count_items": 0,
+        "total": 0
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "apps_plaza",
+      "name": "personal_todos",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/plan/personal-todos/list",
+      "http_status": 200,
+      "latency_ms": 219,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(操作成功)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "操作成功",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "items",
+          "page",
+          "page_size",
+          "total"
+        ],
+        "count_items": 0,
+        "total": 0
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "apps_plaza",
+      "name": "design_entry_visible",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/design/entry-visible",
+      "http_status": 200,
+      "latency_ms": 197,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(操作成功)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "操作成功",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "visible"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "apps_plaza",
+      "name": "templates",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/templates",
+      "http_status": 200,
+      "latency_ms": 180,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(操作成功)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "操作成功",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_list_len": 2,
+        "data_item_keys": [
+          "content",
+          "created_at",
+          "description",
+          "id",
+          "name",
+          "updated_at",
+          "user_id"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "apps_plaza",
+      "name": "prototype_styles",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/prototype/styles",
+      "http_status": 200,
+      "latency_ms": 170,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(获取原型风格模板列表成功)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "获取原型风格模板列表成功",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "styles",
+          "total"
+        ],
+        "total": 9
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "apps_plaza",
+      "name": "phone_devices",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/phone-devices/recommend",
+      "http_status": 200,
+      "latency_ms": 228,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(操作成功)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "操作成功",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "devices"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "apps_plaza",
+      "name": "studio_remix_access",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/studio/remix-template-settings/access",
+      "http_status": 200,
+      "latency_ms": 254,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(操作成功)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "操作成功",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "can_manage"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "apps_plaza",
+      "name": "home_hint_access",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/home-hint/access",
+      "http_status": 200,
+      "latency_ms": 376,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(Success)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "Success",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "allowed_app",
+          "can_config_group"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "apps_plaza",
+      "name": "falcon_city_list_public",
+      "method": "GET",
+      "url": "https://app-moma.ke.com/falcon/city/list",
+      "http_status": 200,
+      "latency_ms": 251,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 JSON",
+      "detail": {
+        "json": true,
+        "top_keys": [
+          "cities"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "experts",
+      "name": "experts_platform_skill_opts",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/experts/platform-skill-options",
+      "http_status": 200,
+      "latency_ms": 179,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(操作成功)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "操作成功",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_list_len": 2,
+        "data_item_keys": [
+          "description",
+          "skill_name"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "experts",
+      "name": "experts_usage_dash_access",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/experts/usage-dashboard/access",
+      "http_status": 200,
+      "latency_ms": 217,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(操作成功)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "操作成功",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "allowed"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "experts",
+      "name": "im_default_expert",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/im-default-expert",
+      "http_status": 200,
+      "latency_ms": 228,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(Success)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "Success",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "items"
+        ],
+        "count_items": 0
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "experts",
+      "name": "im_default_expert_list",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/im-default-expert/experts",
+      "http_status": 200,
+      "latency_ms": 191,
+      "verdict_category": "权限受限(业务403/无权限)",
+      "verdict_detail": "HTTP 200 code=403 (你没有团队配置权限,请联系管理员开通)",
+      "detail": {
+        "json": true,
+        "biz_errno": 403,
+        "biz_msg": "你没有团队配置权限,请联系管理员开通",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "experts",
+      "name": "expert_xiaomo_published",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/experts/2cb48116-bd51-4e02-982e-76a1277d316f/published",
+      "http_status": 200,
+      "latency_ms": 333,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(操作成功)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "操作成功",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "agent_im_id",
+          "allow_public_feishu_robot",
+          "allow_public_wecom_robot",
+          "allow_public_wecom_smart_robot",
+          "appearance",
+          "apps",
+          "capability_config",
+          "chat_count",
+          "connector_details",
+          "connector_interfaces_map",
+          "connector_moma_api_grants_map",
+          "connectors",
+          "created_at",
+          "creator_name",
+          "data_assets",
+          "description",
+          "draft_flash_compatibility",
+          "draft_revision",
+          "effective_role",
+          "flash_compatibility",
+          "icon",
+          "id",
+          "is_creator",
+          "is_owner",
+          "latest_version_id",
+          "latest_version_number",
+          "name",
+          "publish_status",
+          "publish_visibility",
+          "published_at"
+        ],
+        "count_apps": 1,
+        "count_spaces": 0,
+        "count_skills": 4,
+        "count_connectors": 2
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "experts",
+      "name": "expert_xiaomo_workbench",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/experts/2cb48116-bd51-4e02-982e-76a1277d316f/workbench",
+      "http_status": 200,
+      "latency_ms": 261,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(操作成功)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "操作成功",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "default_layout",
+          "effective_layout",
+          "expert_id",
+          "has_personal_layout",
+          "model_policy",
+          "personal_layout",
+          "published_version_id",
+          "resource_exposures",
+          "revision"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "experts",
+      "name": "expert_xiaomo_connectors",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/experts/2cb48116-bd51-4e02-982e-76a1277d316f/connectors",
+      "http_status": 200,
+      "latency_ms": 231,
+      "verdict_category": "权限受限(业务403/无权限)",
+      "verdict_detail": "HTTP 200 code=1 (无权执行此专家操作)",
+      "detail": {
+        "json": true,
+        "biz_errno": 1,
+        "biz_msg": "无权执行此专家操作",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "experts",
+      "name": "expert_xiaomo_api_services",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/experts/2cb48116-bd51-4e02-982e-76a1277d316f/api-services",
+      "http_status": 403,
+      "latency_ms": 261,
+      "verdict_category": "权限受限(HTTP 403)",
+      "verdict_detail": "HTTP 403 (仅专家管理员可以维护服务授权)",
+      "detail": {
+        "json": true,
+        "biz_errno": 403,
+        "biz_msg": "仅专家管理员可以维护服务授权",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "experts",
+      "name": "expert_xiaomo_api_svc_cands",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/experts/2cb48116-bd51-4e02-982e-76a1277d316f/api-service-candidates",
+      "http_status": 422,
+      "latency_ms": 178,
+      "verdict_category": "参数校验可达(400/422)",
+      "verdict_detail": "HTTP 422 (请求参数不合法（query.keyword）)",
+      "detail": {
+        "json": true,
+        "biz_errno": 422,
+        "biz_msg": "请求参数不合法（query.keyword）",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "experts",
+      "name": "expert_xiaomo_versions",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/experts/2cb48116-bd51-4e02-982e-76a1277d316f/versions",
+      "http_status": 200,
+      "latency_ms": 229,
+      "verdict_category": "权限受限(业务403/无权限)",
+      "verdict_detail": "HTTP 200 code=1 (无权执行此专家操作)",
+      "detail": {
+        "json": true,
+        "biz_errno": 1,
+        "biz_msg": "无权执行此专家操作",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "experts",
+      "name": "expert_cd_connectors",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/experts/d43e4328-2173-4a38-b6f1-3d6031c80691/connectors",
+      "http_status": 200,
+      "latency_ms": 233,
+      "verdict_category": "权限受限(业务403/无权限)",
+      "verdict_detail": "HTTP 200 code=1 (无权执行此专家操作)",
+      "detail": {
+        "json": true,
+        "biz_errno": 1,
+        "biz_msg": "无权执行此专家操作",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "experts",
+      "name": "expert_cd_api_services",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/experts/d43e4328-2173-4a38-b6f1-3d6031c80691/api-services",
+      "http_status": 403,
+      "latency_ms": 222,
+      "verdict_category": "权限受限(HTTP 403)",
+      "verdict_detail": "HTTP 403 (仅专家管理员可以维护服务授权)",
+      "detail": {
+        "json": true,
+        "biz_errno": 403,
+        "biz_msg": "仅专家管理员可以维护服务授权",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "gateway",
+      "name": "connector_moma_api_groups",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/connector/moma-api/groups",
+      "http_status": 404,
+      "latency_ms": 174,
+      "verdict_category": "不可用(HTTP 404)",
+      "verdict_detail": "HTTP 404 (Not Found)",
+      "detail": {
+        "json": true,
+        "biz_msg": "Not Found",
+        "top_keys": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "gateway",
+      "name": "connector_feishu_scopes",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/connector/feishu/scope-categories",
+      "http_status": 200,
+      "latency_ms": 182,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(操作成功)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "操作成功",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "categories"
+        ],
+        "count_categories": 14
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "gateway",
+      "name": "ability_category_tree",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/gateway/ability/category/tree",
+      "http_status": 200,
+      "latency_ms": 262,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(ok)",
+      "detail": {
+        "json": true,
+        "biz_success": true,
+        "top_keys": [
+          "data",
+          "success"
+        ],
+        "data_list_len": 63,
+        "data_item_keys": [
+          "abilityCount",
+          "categoryCode",
+          "categoryName",
+          "children",
+          "iconUrl",
+          "id",
+          "level",
+          "parentId",
+          "providerCode",
+          "sortOrder"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "gateway",
+      "name": "ability_provider_host_map",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/gateway/ability/provider/moma/host-mapping",
+      "http_status": 200,
+      "latency_ms": 273,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(success)",
+      "detail": {
+        "json": true,
+        "biz_code": 0,
+        "biz_success": true,
+        "biz_msg": "success",
+        "top_keys": [
+          "code",
+          "data",
+          "message",
+          "success"
+        ],
+        "data_list_len": 20,
+        "data_item_keys": [
+          "chatId",
+          "createdAt",
+          "id",
+          "operator",
+          "prodAk",
+          "prodHost",
+          "prodSk",
+          "providerCode",
+          "remark",
+          "testAk",
+          "testHost",
+          "testSk",
+          "updatedAt"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "gateway",
+      "name": "ability_provider_list",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/gateway/ability/provider-list?providerCode=moma&page=1&pageSize=10",
+      "http_status": 200,
+      "latency_ms": 274,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(success)",
+      "detail": {
+        "json": true,
+        "biz_code": 0,
+        "biz_success": true,
+        "biz_msg": "success",
+        "top_keys": [
+          "code",
+          "data",
+          "message",
+          "success"
+        ],
+        "data_keys": [
+          "items",
+          "page",
+          "pageSize",
+          "total"
+        ],
+        "count_items": 10,
+        "total": 127
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "gateway",
+      "name": "platform_api_abilities",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/platform-api/abilities?page=1&pageSize=10",
+      "http_status": 200,
+      "latency_ms": 213,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(操作成功)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "操作成功",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "items",
+          "page",
+          "page_size",
+          "total"
+        ],
+        "count_items": 0,
+        "total": 0
+      }
+    },
+    {
+      "batch": "pass2",
+      "category": "gateway",
+      "name": "ability_24_perm_keys",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/gateway/ability/GXnGRdnEQxqRnbopnUbrGiykabBhMWXr/my-permission",
+      "http_status": 200,
+      "latency_ms": 254,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(success)",
+      "detail": {
+        "json": true,
+        "biz_code": 0,
+        "biz_success": true,
+        "biz_msg": "success",
+        "top_keys": [
+          "code",
+          "data",
+          "message",
+          "success"
+        ],
+        "data_keys": [
+          "policies"
+        ],
+        "count_policies": 1,
+        "policies_item_keys": [
+          "global",
+          "id",
+          "name",
+          "ruleConfig",
+          "rules",
+          "status"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "gateway",
+      "name": "ability_24_id_my_perm",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/gateway/ability/24/my-permission",
+      "http_status": 200,
+      "latency_ms": 240,
+      "verdict_category": "参数或前置条件校验(可达)",
+      "verdict_detail": "HTTP 200 code=-1 (接口不存在：24)",
+      "detail": {
+        "json": true,
+        "biz_code": -1,
+        "biz_success": false,
+        "biz_msg": "接口不存在：24",
+        "top_keys": [
+          "code",
+          "data",
+          "message",
+          "success"
+        ]
+      }
+    },
+    {
+      "batch": "pass2",
+      "category": "gateway",
+      "name": "ability_118_perm_keys",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/gateway/ability/u_20129746_a6f731aa/my-permission",
+      "http_status": 200,
+      "latency_ms": 261,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(success)",
+      "detail": {
+        "json": true,
+        "biz_code": 0,
+        "biz_success": true,
+        "biz_msg": "success",
+        "top_keys": [
+          "code",
+          "data",
+          "message",
+          "success"
+        ],
+        "data_keys": [
+          "policies"
+        ],
+        "count_policies": 2,
+        "policies_item_keys": [
+          "global",
+          "id",
+          "name",
+          "ruleConfig",
+          "rules",
+          "status"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "gateway",
+      "name": "ability_118_id_my_perm",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/gateway/ability/118/my-permission",
+      "http_status": 200,
+      "latency_ms": 211,
+      "verdict_category": "参数或前置条件校验(可达)",
+      "verdict_detail": "HTTP 200 code=-1 (接口不存在：118)",
+      "detail": {
+        "json": true,
+        "biz_code": -1,
+        "biz_success": false,
+        "biz_msg": "接口不存在：118",
+        "top_keys": [
+          "code",
+          "data",
+          "message",
+          "success"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "gateway",
+      "name": "ability_27_my_perm",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/gateway/ability/u_28795083_5862438b/my-permission",
+      "http_status": 200,
+      "latency_ms": 220,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(success)",
+      "detail": {
+        "json": true,
+        "biz_code": 0,
+        "biz_success": true,
+        "biz_msg": "success",
+        "top_keys": [
+          "code",
+          "data",
+          "message",
+          "success"
+        ],
+        "data_keys": [
+          "policies"
+        ],
+        "count_policies": 1
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "gateway",
+      "name": "ability_24_policies",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/gateway/ability/GXnGRdnEQxqRnbopnUbrGiykabBhMWXr/policies",
+      "http_status": 200,
+      "latency_ms": 205,
+      "verdict_category": "权限受限(业务403/无权限)",
+      "verdict_detail": "HTTP 200 code=-1 (系统异常，请稍后重试:无权限：当前用户不是该提供方成员)",
+      "detail": {
+        "json": true,
+        "biz_code": -1,
+        "biz_success": false,
+        "biz_msg": "系统异常，请稍后重试:无权限：当前用户不是该提供方成员",
+        "top_keys": [
+          "code",
+          "data",
+          "message",
+          "success"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "gateway",
+      "name": "ability_118_policies",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/gateway/ability/u_20129746_a6f731aa/policies",
+      "http_status": 200,
+      "latency_ms": 206,
+      "verdict_category": "权限受限(业务403/无权限)",
+      "verdict_detail": "HTTP 200 code=-1 (系统异常，请稍后重试:无权限：当前用户不是该提供方成员)",
+      "detail": {
+        "json": true,
+        "biz_code": -1,
+        "biz_success": false,
+        "biz_msg": "系统异常，请稍后重试:无权限：当前用户不是该提供方成员",
+        "top_keys": [
+          "code",
+          "data",
+          "message",
+          "success"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "gateway",
+      "name": "ability_24_visibility",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/gateway/ability/GXnGRdnEQxqRnbopnUbrGiykabBhMWXr/visibility",
+      "http_status": 200,
+      "latency_ms": 242,
+      "verdict_category": "权限受限(业务403/无权限)",
+      "verdict_detail": "HTTP 200 code=-1 (系统异常，请稍后重试:无权限：当前用户不是该提供方成员)",
+      "detail": {
+        "json": true,
+        "biz_code": -1,
+        "biz_success": false,
+        "biz_msg": "系统异常，请稍后重试:无权限：当前用户不是该提供方成员",
+        "top_keys": [
+          "code",
+          "data",
+          "message",
+          "success"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "skill_hub",
+      "name": "skill_public_detail",
+      "method": "GET",
+      "url": "https://moma.ke.com/skill-hub/api/v1/skill-config/public-detail?skillId=10588",
+      "http_status": 200,
+      "latency_ms": 216,
+      "verdict_category": "参数或前置条件校验(可达)",
+      "verdict_detail": "HTTP 200 code=1001 (技能配置不存在)",
+      "detail": {
+        "json": true,
+        "biz_code": 1001,
+        "biz_msg": "技能配置不存在",
+        "top_keys": [
+          "code",
+          "data",
+          "message"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "skill_hub",
+      "name": "skill_detail",
+      "method": "GET",
+      "url": "https://moma.ke.com/skill-hub/api/v1/skill-config/detail?skillId=10588",
+      "http_status": 200,
+      "latency_ms": 198,
+      "verdict_category": "参数或前置条件校验(可达)",
+      "verdict_detail": "HTTP 200 code=1001 (技能配置不存在)",
+      "detail": {
+        "json": true,
+        "biz_code": 1001,
+        "biz_msg": "技能配置不存在",
+        "top_keys": [
+          "code",
+          "data",
+          "message"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "skill_hub",
+      "name": "skill_version_list",
+      "method": "GET",
+      "url": "https://moma.ke.com/skill-hub/api/v1/skill-version/list?skillId=10588",
+      "http_status": 400,
+      "latency_ms": 174,
+      "verdict_category": "参数校验可达(400/422)",
+      "verdict_detail": "HTTP 400 (Bad Request)",
+      "detail": {
+        "json": true,
+        "biz_status": 400,
+        "biz_msg": "Bad Request",
+        "top_keys": [
+          "error",
+          "path",
+          "status",
+          "timestamp"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "skill_hub",
+      "name": "skill_square_version",
+      "method": "GET",
+      "url": "https://moma.ke.com/skill-hub/api/v1/skill-version/square-version/10588?skillSource=square",
+      "http_status": 200,
+      "latency_ms": 181,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(ok)",
+      "detail": {
+        "json": true,
+        "biz_code": 0,
+        "top_keys": [
+          "code",
+          "data",
+          "message"
+        ],
+        "data_keys": [
+          "currentApprovalVersionId",
+          "currentSquareVersionId"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "skill_hub",
+      "name": "skill_space_list",
+      "method": "GET",
+      "url": "https://moma.ke.com/skill-hub/api/v1/skill-space/list?pageNum=1&pageSize=10",
+      "http_status": 200,
+      "latency_ms": 839,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(ok)",
+      "detail": {
+        "json": true,
+        "biz_code": 0,
+        "top_keys": [
+          "code",
+          "data",
+          "message"
+        ],
+        "data_keys": [
+          "page",
+          "skills"
+        ],
+        "count_skills": 3
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "skill_hub",
+      "name": "user_skill_installed",
+      "method": "GET",
+      "url": "https://moma.ke.com/skill-hub/api/v1/user-skill/installed/list",
+      "http_status": 200,
+      "latency_ms": 182,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(ok)",
+      "detail": {
+        "json": true,
+        "biz_code": 0,
+        "top_keys": [
+          "code",
+          "data",
+          "message"
+        ],
+        "data_keys": [
+          "page",
+          "userInstalledSkills"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "skill_hub",
+      "name": "user_skill_available",
+      "method": "GET",
+      "url": "https://moma.ke.com/skill-hub/api/v1/user-skill/available/list",
+      "http_status": 200,
+      "latency_ms": 270,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(ok)",
+      "detail": {
+        "json": true,
+        "biz_code": 0,
+        "top_keys": [
+          "code",
+          "data",
+          "message"
+        ],
+        "data_keys": [
+          "page",
+          "skills"
+        ],
+        "count_skills": 3
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "skill_hub",
+      "name": "user_skill_all_installed",
+      "method": "GET",
+      "url": "https://moma.ke.com/skill-hub/api/v1/user-skill/all-installed",
+      "http_status": 200,
+      "latency_ms": 270,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(ok)",
+      "detail": {
+        "json": true,
+        "biz_code": 0,
+        "top_keys": [
+          "code",
+          "data",
+          "message"
+        ],
+        "data_list_len": 3,
+        "data_item_keys": [
+          "channel",
+          "description",
+          "displayDescription",
+          "displayName",
+          "downloadUrl",
+          "filePath",
+          "installSkillId",
+          "modifyTime",
+          "name",
+          "packageDescription",
+          "packageDisplayDescription",
+          "packageDisplayName",
+          "packageId",
+          "packageName",
+          "recommendModel",
+          "skillSource",
+          "skillType",
+          "sourceSkillId",
+          "spaceId",
+          "spaceName"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "skill_hub",
+      "name": "user_skill_list",
+      "method": "GET",
+      "url": "https://moma.ke.com/skill-hub/api/v1/user-skill/list",
+      "http_status": 200,
+      "latency_ms": 215,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(ok)",
+      "detail": {
+        "json": true,
+        "biz_code": 0,
+        "top_keys": [
+          "code",
+          "data",
+          "message"
+        ],
+        "data_keys": [
+          "page",
+          "userSkills"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "skill_hub",
+      "name": "org_skill_installed",
+      "method": "GET",
+      "url": "https://moma.ke.com/skill-hub/api/v1/org-skill/installed/list",
+      "http_status": 200,
+      "latency_ms": 261,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(ok)",
+      "detail": {
+        "json": true,
+        "biz_code": 0,
+        "top_keys": [
+          "code",
+          "data",
+          "message"
+        ],
+        "data_keys": [
+          "orgInstalledSkills",
+          "page"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "skill_hub",
+      "name": "skill_invoke_record",
+      "method": "GET",
+      "url": "https://moma.ke.com/skill-hub/api/v1/invoke-record/list",
+      "http_status": 200,
+      "latency_ms": 3872,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(ok)",
+      "detail": {
+        "json": true,
+        "biz_code": 0,
+        "top_keys": [
+          "code",
+          "data",
+          "message"
+        ],
+        "data_keys": [
+          "page",
+          "records"
+        ],
+        "count_records": 20
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "skill_hub",
+      "name": "skill_session_list",
+      "method": "GET",
+      "url": "https://moma.ke.com/skill-hub/api/v1/session/list?pageNum=1&pageSize=5",
+      "http_status": 200,
+      "latency_ms": 205,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(ok)",
+      "detail": {
+        "json": true,
+        "biz_code": 0,
+        "top_keys": [
+          "code",
+          "data",
+          "message"
+        ],
+        "data_keys": [
+          "page",
+          "skills"
+        ],
+        "count_skills": 5
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "skill_hub",
+      "name": "skill_optimize_check",
+      "method": "GET",
+      "url": "https://moma.ke.com/skill-hub/api/v1/skill-optimize/check",
+      "http_status": 200,
+      "latency_ms": 192,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(ok)",
+      "detail": {
+        "json": true,
+        "biz_code": 0,
+        "top_keys": [
+          "code",
+          "data",
+          "message"
+        ],
+        "data_scalar": "user"
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "storage_wiki",
+      "name": "storage_constraint_list",
+      "method": "GET",
+      "url": "https://moma.ke.com/storage/api/v1/access/constraint/list",
+      "http_status": 200,
+      "latency_ms": 182,
+      "verdict_category": "参数或前置条件校验(可达)",
+      "verdict_detail": "HTTP 200 code=-1 (spaceId 不能为空)",
+      "detail": {
+        "json": true,
+        "biz_code": -1,
+        "biz_msg": "spaceId 不能为空",
+        "top_keys": [
+          "code",
+          "data",
+          "message"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "storage_wiki",
+      "name": "storage_ks_list",
+      "method": "GET",
+      "url": "https://moma.ke.com/storage/api/v1/file/ks-list",
+      "http_status": 200,
+      "latency_ms": 187,
+      "verdict_category": "参数或前置条件校验(可达)",
+      "verdict_detail": "HTTP 200 code=-1 (spaceId 不能为空)",
+      "detail": {
+        "json": true,
+        "biz_code": -1,
+        "biz_msg": "spaceId 不能为空",
+        "top_keys": [
+          "code",
+          "data",
+          "message"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "storage_wiki",
+      "name": "kebase_rule_templates_moma",
+      "method": "GET",
+      "url": "https://moma.ke.com/kebase/api/v1/wiki/rule-templates",
+      "http_status": 422,
+      "latency_ms": 234,
+      "verdict_category": "参数校验可达(400/422)",
+      "verdict_detail": "HTTP 422 ()",
+      "detail": {
+        "json": true,
+        "biz_success": true,
+        "top_keys": [
+          "data",
+          "error",
+          "success"
+        ],
+        "data_keys": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "storage_wiki",
+      "name": "kebase_rule_templates_backend",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/kebase/api/v1/wiki/rule-templates",
+      "http_status": 404,
+      "latency_ms": 200,
+      "verdict_category": "不可用(HTTP 404)",
+      "verdict_detail": "HTTP 404 (Not Found)",
+      "detail": {
+        "json": true,
+        "biz_msg": "Not Found",
+        "top_keys": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "storage_wiki",
+      "name": "kebase_spaces_experts_moma",
+      "method": "GET",
+      "url": "https://moma.ke.com/kebase/api/v1/spaces/experts",
+      "http_status": 404,
+      "latency_ms": 205,
+      "verdict_category": "不可用(HTTP 404)",
+      "verdict_detail": "HTTP 404 (Not Found)",
+      "detail": {
+        "json": true,
+        "biz_success": true,
+        "top_keys": [
+          "data",
+          "error",
+          "success"
+        ],
+        "data_keys": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "storage_wiki",
+      "name": "personal_space_stats",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/personal-space/stats",
+      "http_status": 200,
+      "latency_ms": 344,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(操作成功)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "操作成功",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "favorite_items",
+          "files_items",
+          "lite_app_items",
+          "picture_items",
+          "prd_items",
+          "prototype_items",
+          "total_items"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "storage_wiki",
+      "name": "personal_space_types",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/personal-space/types",
+      "http_status": 500,
+      "latency_ms": 177,
+      "verdict_category": "服务端异常(HTTP 500)",
+      "verdict_detail": "HTTP 500 Server Error",
+      "detail": {
+        "json": false,
+        "body_len": 3006,
+        "preview": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"apple-mobile-web-app-title\" content=\""
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "storage_wiki",
+      "name": "personal_space_kw_stats",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/personal-space/knowledge/stats",
+      "http_status": 200,
+      "latency_ms": 234,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(操作成功)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "操作成功",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "file_count",
+          "text_count",
+          "total_count"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "storage_wiki",
+      "name": "personal_space_kw_recent",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/personal-space/knowledge/recent?limit=10",
+      "http_status": 200,
+      "latency_ms": 284,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(操作成功)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "操作成功",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "items",
+          "total"
+        ],
+        "count_items": 0,
+        "total": 0
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "data_bi",
+      "name": "moma_data_col_templates",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/moma-data/column-permission-templates",
+      "http_status": 200,
+      "latency_ms": 251,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(ok)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "ok",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_list_len": 0
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "data_bi",
+      "name": "moma_data_aegis_status",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/moma-data/aegis/authorization/status",
+      "http_status": 200,
+      "latency_ms": 339,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(ok)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "ok",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "authorized",
+          "can_authorize",
+          "execution_ucid",
+          "expired",
+          "expires_at",
+          "required",
+          "requires_reauthorization"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "data_bi",
+      "name": "moma_data_crontab_dist",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/moma-data/odin-chart/crontab-distribution",
+      "http_status": 200,
+      "latency_ms": 451,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(success)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "success",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "distribution",
+          "parsed_tasks",
+          "total_tasks"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "data_bi",
+      "name": "data_board_capability",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/data-board-listing/capability",
+      "http_status": 200,
+      "latency_ms": 473,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(ok)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "top_keys": [
+          "data",
+          "errno"
+        ],
+        "data_keys": [
+          "can_publish"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "data_bi",
+      "name": "ai_analysis_indicators",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/ai-analysis/indicator-assets",
+      "http_status": 200,
+      "latency_ms": 195,
+      "verdict_category": "服务端异常(内部错误/SQL)",
+      "verdict_detail": "HTTP 200 errno=1 ((pymysql.err.OperationalError) (1054, \"Unknown column 'agentic_data_digital_asse)",
+      "detail": {
+        "json": true,
+        "biz_errno": 1,
+        "biz_msg": "(pymysql.err.OperationalError) (1054, \"Unknown column 'agentic_data_digital_assets.scope' in 'field list'\")\n[SQL: SELECT agentic_data_digita",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "friday_btg",
+      "name": "agi_agent_chat_types",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/gateway/agi-agent/v1/tool-box/chat-types",
+      "http_status": 200,
+      "latency_ms": 184,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(ok!)",
+      "detail": {
+        "json": true,
+        "biz_status": 0,
+        "biz_msg": "ok!",
+        "top_keys": [
+          "data",
+          "fe_message",
+          "msg",
+          "request_id",
+          "show_type",
+          "status"
+        ],
+        "data_keys": [
+          "legacy_rewrite",
+          "options"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "friday_btg",
+      "name": "friday_ai_me",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/gateway/friday/v1/friday-ai/me",
+      "http_status": 200,
+      "latency_ms": 207,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(ok!)",
+      "detail": {
+        "json": true,
+        "biz_status": 0,
+        "biz_msg": "ok!",
+        "top_keys": [
+          "data",
+          "fe_message",
+          "msg",
+          "request_id",
+          "show_type",
+          "status"
+        ],
+        "data_keys": [
+          "can_manage_admins",
+          "is_friday_ai_admin",
+          "ucid"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "friday_btg",
+      "name": "btg_serverless_list",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/gateway/semi-managed/api/btg/web/serverless/list",
+      "http_status": 200,
+      "latency_ms": 190,
+      "verdict_category": "可用/业务提示",
+      "verdict_detail": "HTTP 200 (系统内部错误: Required request parameter 'projectId' for method parameter type Long is not present)",
+      "detail": {
+        "json": true,
+        "biz_errno": 9999,
+        "biz_msg": "系统内部错误: Required request parameter 'projectId' for method parameter type Long is not present",
+        "top_keys": [
+          "data",
+          "errno",
+          "error"
+        ],
+        "data_keys": []
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "friday_btg",
+      "name": "btg_task_list",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/gateway/semi-managed/api/btg/web/task/list",
+      "http_status": 200,
+      "latency_ms": 190,
+      "verdict_category": "可用/业务提示",
+      "verdict_detail": "HTTP 200 (系统内部错误: Required request parameter 'projectId' for method parameter type Long is not present)",
+      "detail": {
+        "json": true,
+        "biz_errno": 9999,
+        "biz_msg": "系统内部错误: Required request parameter 'projectId' for method parameter type Long is not present",
+        "top_keys": [
+          "data",
+          "errno",
+          "error"
+        ],
+        "data_keys": []
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "friday_btg",
+      "name": "btg_supabase_workspaces",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/gateway/semi-managed/api/btg/supabase/workspace/list",
+      "http_status": 200,
+      "latency_ms": 205,
+      "verdict_category": "可用/业务提示",
+      "verdict_detail": "HTTP 200 (系统内部错误: Required request parameter 'projectId' for method parameter type Long is not present)",
+      "detail": {
+        "json": true,
+        "biz_errno": 9999,
+        "biz_msg": "系统内部错误: Required request parameter 'projectId' for method parameter type Long is not present",
+        "top_keys": [
+          "data",
+          "errno",
+          "error"
+        ],
+        "data_keys": []
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "friday_btg",
+      "name": "btg_gitlab_auth_status",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/btg/gitlab/auth/status",
+      "http_status": 404,
+      "latency_ms": 179,
+      "verdict_category": "不可用(HTTP 404)",
+      "verdict_detail": "HTTP 404 (Not Found)",
+      "detail": {
+        "json": true,
+        "biz_msg": "Not Found",
+        "top_keys": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "ability_execute",
+      "name": "exec_24_uc_cities",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/ability/execute/GXnGRdnEQxqRnbopnUbrGiykabBhMWXr",
+      "http_status": 404,
+      "latency_ms": 179,
+      "verdict_category": "不可用(HTTP 404)",
+      "verdict_detail": "HTTP 404 (Not Found)",
+      "detail": {
+        "json": true,
+        "biz_msg": "Not Found",
+        "top_keys": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "ability_execute",
+      "name": "exec_27_bhjia_cities",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/ability/execute/u_28795083_5862438b",
+      "http_status": 404,
+      "latency_ms": 196,
+      "verdict_category": "不可用(HTTP 404)",
+      "verdict_detail": "HTTP 404 (Not Found)",
+      "detail": {
+        "json": true,
+        "biz_msg": "Not Found",
+        "top_keys": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "ability_execute",
+      "name": "exec_61_bhjia_constants",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/ability/execute/u_31421099_ee4bcc04",
+      "http_status": 404,
+      "latency_ms": 191,
+      "verdict_category": "不可用(HTTP 404)",
+      "verdict_detail": "HTTP 404 (Not Found)",
+      "detail": {
+        "json": true,
+        "biz_msg": "Not Found",
+        "top_keys": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "ability_execute",
+      "name": "exec_240_lft_banks",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/ability/execute/u_30716629_f6f4d3b2",
+      "http_status": 404,
+      "latency_ms": 222,
+      "verdict_category": "不可用(HTTP 404)",
+      "verdict_detail": "HTTP 404 (Not Found)",
+      "detail": {
+        "json": true,
+        "biz_msg": "Not Found",
+        "top_keys": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "ability_execute",
+      "name": "exec_255_sinan_projects",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/ability/execute/u_29379019_f89a9795",
+      "http_status": 404,
+      "latency_ms": 207,
+      "verdict_category": "不可用(HTTP 404)",
+      "verdict_detail": "HTTP 404 (Not Found)",
+      "detail": {
+        "json": true,
+        "biz_msg": "Not Found",
+        "top_keys": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "ability_execute",
+      "name": "exec_348_sinan_city_code",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/ability/execute/u_31201081_51b83391",
+      "http_status": 404,
+      "latency_ms": 223,
+      "verdict_category": "不可用(HTTP 404)",
+      "verdict_detail": "HTTP 404 (Not Found)",
+      "detail": {
+        "json": true,
+        "biz_msg": "Not Found",
+        "top_keys": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "ability_execute",
+      "name": "exec_657_fssc_nodes",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/ability/execute/u_31717296_30735bf7",
+      "http_status": 404,
+      "latency_ms": 185,
+      "verdict_category": "不可用(HTTP 404)",
+      "verdict_detail": "HTTP 404 (Not Found)",
+      "detail": {
+        "json": true,
+        "biz_msg": "Not Found",
+        "top_keys": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "ability_execute",
+      "name": "exec_665_amap_district_cd",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/ability/execute/u_30759234_4110ddfe?keywords=%E6%88%90%E9%83%BD&subdistrict=1",
+      "http_status": 404,
+      "latency_ms": 188,
+      "verdict_category": "不可用(HTTP 404)",
+      "verdict_detail": "HTTP 404 (Not Found)",
+      "detail": {
+        "json": true,
+        "biz_msg": "Not Found",
+        "top_keys": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "ability_execute",
+      "name": "exec_686_iot_org_tree",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/ability/execute/u_31535748_75f96f41",
+      "http_status": 404,
+      "latency_ms": 180,
+      "verdict_category": "不可用(HTTP 404)",
+      "verdict_detail": "HTTP 404 (Not Found)",
+      "detail": {
+        "json": true,
+        "biz_msg": "Not Found",
+        "top_keys": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "ability_execute",
+      "name": "exec_772_design_ai_teach",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/ability/execute/u_26603335_99f0e20e",
+      "http_status": 404,
+      "latency_ms": 200,
+      "verdict_category": "不可用(HTTP 404)",
+      "verdict_detail": "HTTP 404 (Not Found)",
+      "detail": {
+        "json": true,
+        "biz_msg": "Not Found",
+        "top_keys": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "ability_execute",
+      "name": "exec_786_xinxuan_cities",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/ability/execute/u_31009478_a6ce45d0",
+      "http_status": 404,
+      "latency_ms": 213,
+      "verdict_category": "不可用(HTTP 404)",
+      "verdict_detail": "HTTP 404 (Not Found)",
+      "detail": {
+        "json": true,
+        "biz_msg": "Not Found",
+        "top_keys": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "batch": "pass1",
+      "category": "ability_execute",
+      "name": "exec_804_design_filter_opts",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/ability/execute/u_31441249_a361ab29",
+      "http_status": 404,
+      "latency_ms": 196,
+      "verdict_category": "不可用(HTTP 404)",
+      "verdict_detail": "HTTP 404 (Not Found)",
+      "detail": {
+        "json": true,
+        "biz_msg": "Not Found",
+        "top_keys": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "batch": "pass2",
+      "category": "user_settings",
+      "name": "user_risk_consent_1",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/user-risk-consent?consent_type=1",
+      "http_status": 200,
+      "latency_ms": 194,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(操作成功)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "操作成功",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "confirmed"
+        ]
+      }
+    },
+    {
+      "batch": "pass2",
+      "category": "apps_plaza",
+      "name": "public_app_changelog_ios",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/public/app-changelog?platform=ios&offset=0&limit=5",
+      "http_status": 200,
+      "latency_ms": 223,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(Success)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "Success",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "entries",
+          "has_more",
+          "platform"
+        ]
+      }
+    },
+    {
+      "batch": "pass2",
+      "category": "apps_plaza",
+      "name": "studio_remix_creator_me",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/studio/remix/creator/me",
+      "http_status": 403,
+      "latency_ms": 210,
+      "verdict_category": "权限受限(HTTP 403)",
+      "verdict_detail": "HTTP 403 (请先完成视频创作申请)",
+      "detail": {
+        "json": true,
+        "biz_msg": "请先完成视频创作申请",
+        "top_keys": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "batch": "pass2",
+      "category": "apps_plaza",
+      "name": "studio_remix_creators_hot",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/studio/remix/creators?tab=hot&page=1&page_size=5",
+      "http_status": 403,
+      "latency_ms": 254,
+      "verdict_category": "权限受限(HTTP 403)",
+      "verdict_detail": "HTTP 403 (请先完成视频创作申请)",
+      "detail": {
+        "json": true,
+        "biz_msg": "请先完成视频创作申请",
+        "top_keys": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "batch": "pass2",
+      "category": "apps_plaza",
+      "name": "studio_remix_creators_home",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/studio/remix/creators/home",
+      "http_status": 403,
+      "latency_ms": 218,
+      "verdict_category": "权限受限(HTTP 403)",
+      "verdict_detail": "HTTP 403 (请先完成视频创作申请)",
+      "detail": {
+        "json": true,
+        "biz_msg": "请先完成视频创作申请",
+        "top_keys": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "batch": "pass2",
+      "category": "data_bi",
+      "name": "moma_data_my_teams",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/moma-data/teams/my-teams",
+      "http_status": 200,
+      "latency_ms": 426,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(ok)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "ok",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "teams",
+          "total"
+        ]
+      }
+    },
+    {
+      "batch": "pass2",
+      "category": "skill_hub",
+      "name": "skill_square_detail_10588",
+      "method": "GET",
+      "url": "https://moma.ke.com/skill-hub/api/v1/skill-square/10588",
+      "http_status": 200,
+      "latency_ms": 250,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(ok)",
+      "detail": {
+        "json": true,
+        "biz_code": 0,
+        "top_keys": [
+          "code",
+          "data",
+          "message"
+        ],
+        "data_keys": [
+          "addEmployeeCount",
+          "addPersonalCount",
+          "allowScripts",
+          "approvalStatus",
+          "category",
+          "createdAt",
+          "creator",
+          "description",
+          "downloadCount",
+          "downloadUrl",
+          "featured",
+          "filePath",
+          "id",
+          "installId",
+          "installStatus",
+          "installType",
+          "installedCount",
+          "isPlaceSquare",
+          "modifyTime",
+          "name",
+          "official",
+          "operatorName",
+          "operatorUcid",
+          "platformTags",
+          "processDetailUrl"
+        ]
+      }
+    },
+    {
+      "batch": "pass2",
+      "category": "skill_hub",
+      "name": "skill_version_list_space",
+      "method": "GET",
+      "url": "https://moma.ke.com/skill-hub/api/v1/skill-version/list?skillId=10588&spaceId=space-adb091f14fea&pageNum=1&pageSize=10",
+      "http_status": 200,
+      "latency_ms": 278,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(ok)",
+      "detail": {
+        "json": true,
+        "biz_code": 0,
+        "top_keys": [
+          "code",
+          "data",
+          "message"
+        ],
+        "data_keys": [
+          "page",
+          "skillVersions"
+        ]
+      }
+    },
+    {
+      "batch": "pass2",
+      "category": "storage_wiki",
+      "name": "storage_space_summary",
+      "method": "GET",
+      "url": "https://moma.ke.com/storage/api/v1/space/space-adb091f14fea/summary",
+      "http_status": 404,
+      "latency_ms": 189,
+      "verdict_category": "不可用(HTTP 404)",
+      "verdict_detail": "HTTP 404 (接口不存在: GET /storage/api/v1/space/space-adb091f14fea/summary)",
+      "detail": {
+        "json": true,
+        "biz_code": -1,
+        "biz_msg": "接口不存在: GET /storage/api/v1/space/space-adb091f14fea/summary",
+        "top_keys": [
+          "code",
+          "data",
+          "message"
+        ]
+      }
+    },
+    {
+      "batch": "pass2",
+      "category": "storage_wiki",
+      "name": "storage_constraint_list_sp",
+      "method": "GET",
+      "url": "https://moma.ke.com/storage/api/v1/access/constraint/list?spaceId=space-adb091f14fea",
+      "http_status": 200,
+      "latency_ms": 254,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(ok)",
+      "detail": {
+        "json": true,
+        "biz_code": 0,
+        "top_keys": [
+          "code",
+          "data",
+          "message"
+        ],
+        "data_keys": [
+          "groups",
+          "leaveAllowed",
+          "leaveBlockedReason",
+          "spaceId",
+          "total"
+        ]
+      }
+    },
+    {
+      "batch": "pass2",
+      "category": "storage_wiki",
+      "name": "storage_ks_list_sp",
+      "method": "GET",
+      "url": "https://moma.ke.com/storage/api/v1/file/ks-list?spaceId=space-adb091f14fea",
+      "http_status": 200,
+      "latency_ms": 340,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(ok)",
+      "detail": {
+        "json": true,
+        "biz_code": 0,
+        "top_keys": [
+          "code",
+          "data",
+          "message"
+        ],
+        "data_keys": [
+          "commonPrefixes",
+          "continuationToken",
+          "fileCount",
+          "folderCount",
+          "list",
+          "nextContinuationToken",
+          "total",
+          "truncated"
+        ],
+        "count_list": 1,
+        "list_item_keys": [
+          "creatable",
+          "createTime",
+          "deletable",
+          "downloadable",
+          "editable",
+          "etag",
+          "fileId",
+          "fileKey",
+          "mimeType",
+          "modifyTime",
+          "name",
+          "owner",
+          "path",
+          "physicalPath",
+          "properties",
+          "propertyManageable",
+          "readable",
+          "size",
+          "spaceId",
+          "tags"
+        ]
+      }
+    },
+    {
+      "batch": "pass2",
+      "category": "storage_wiki",
+      "name": "kebase_rule_templates_sp",
+      "method": "GET",
+      "url": "https://moma.ke.com/kebase/api/v1/wiki/rule-templates?space_id=space-adb091f14fea",
+      "http_status": 403,
+      "latency_ms": 270,
+      "verdict_category": "权限受限(HTTP 403)",
+      "verdict_detail": "HTTP 403 ()",
+      "detail": {
+        "json": true,
+        "biz_success": true,
+        "top_keys": [
+          "data",
+          "error",
+          "success"
+        ],
+        "data_keys": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "batch": "pass2",
+      "category": "storage_wiki",
+      "name": "kebase_wiki_navigation_sp",
+      "method": "GET",
+      "url": "https://moma.ke.com/kebase/api/v1/wiki/navigation?space_id=space-adb091f14fea",
+      "http_status": 403,
+      "latency_ms": 195,
+      "verdict_category": "权限受限(HTTP 403)",
+      "verdict_detail": "HTTP 403 ()",
+      "detail": {
+        "json": true,
+        "biz_success": true,
+        "top_keys": [
+          "data",
+          "error",
+          "success"
+        ],
+        "data_keys": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "batch": "pass2",
+      "category": "storage_wiki",
+      "name": "kebase_wiki_folders_sp",
+      "method": "GET",
+      "url": "https://moma.ke.com/kebase/api/v1/wiki/folders?space_id=space-adb091f14fea",
+      "http_status": 403,
+      "latency_ms": 231,
+      "verdict_category": "权限受限(HTTP 403)",
+      "verdict_detail": "HTTP 403 ()",
+      "detail": {
+        "json": true,
+        "biz_success": true,
+        "top_keys": [
+          "data",
+          "error",
+          "success"
+        ],
+        "data_keys": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "batch": "pass2",
+      "category": "storage_wiki",
+      "name": "kebase_wiki_index_sp",
+      "method": "GET",
+      "url": "https://moma.ke.com/kebase/api/v1/wiki/index?space_id=space-adb091f14fea",
+      "http_status": 403,
+      "latency_ms": 206,
+      "verdict_category": "权限受限(HTTP 403)",
+      "verdict_detail": "HTTP 403 ()",
+      "detail": {
+        "json": true,
+        "biz_success": true,
+        "top_keys": [
+          "data",
+          "error",
+          "success"
+        ],
+        "data_keys": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "batch": "pass2",
+      "category": "storage_wiki",
+      "name": "kebase_wiki_pub_status_sp",
+      "method": "GET",
+      "url": "https://moma.ke.com/kebase/api/v1/wiki/builds/public-status?space_id=space-adb091f14fea",
+      "http_status": 403,
+      "latency_ms": 224,
+      "verdict_category": "权限受限(HTTP 403)",
+      "verdict_detail": "HTTP 403 ()",
+      "detail": {
+        "json": true,
+        "biz_success": true,
+        "top_keys": [
+          "data",
+          "error",
+          "success"
+        ],
+        "data_keys": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "batch": "pass2",
+      "category": "storage_wiki",
+      "name": "kebase_search_space_stats",
+      "method": "GET",
+      "url": "https://moma.ke.com/kebase/api/v1/search/space-stats?spaceId=space-adb091f14fea",
+      "http_status": 422,
+      "latency_ms": 191,
+      "verdict_category": "参数校验可达(400/422)",
+      "verdict_detail": "HTTP 422 ()",
+      "detail": {
+        "json": true,
+        "biz_success": true,
+        "top_keys": [
+          "data",
+          "error",
+          "success"
+        ],
+        "data_keys": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "batch": "pass2",
+      "category": "storage_wiki",
+      "name": "kespace_files_quota_moma",
+      "method": "GET",
+      "url": "https://moma.ke.com/kespace/files/quota",
+      "http_status": 403,
+      "latency_ms": 217,
+      "verdict_category": "权限受限(HTTP 403)",
+      "verdict_detail": "HTTP 403 ()",
+      "detail": {
+        "json": false,
+        "len": 202,
+        "preview": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Error><Code>SignatureDoesNotMatch</Code><Message>签名验证失败</Mess"
+      }
+    },
+    {
+      "batch": "pass2",
+      "category": "storage_wiki",
+      "name": "kespace_files_quota_api",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/kespace/files/quota",
+      "http_status": 404,
+      "latency_ms": 202,
+      "verdict_category": "不可用(HTTP 404)",
+      "verdict_detail": "HTTP 404 (Not Found)",
+      "detail": {
+        "json": true,
+        "biz_msg": "Not Found",
+        "top_keys": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "batch": "pass2",
+      "category": "ability_execute",
+      "name": "exec_24_moma_api",
+      "method": "GET",
+      "url": "https://moma.ke.com/api/ability/execute/GXnGRdnEQxqRnbopnUbrGiykabBhMWXr",
+      "http_status": 404,
+      "latency_ms": 223,
+      "verdict_category": "不可用(HTTP 404)",
+      "verdict_detail": "HTTP 404 (Not Found)",
+      "detail": {
+        "json": true,
+        "biz_msg": "Not Found",
+        "top_keys": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "batch": "pass2",
+      "category": "ability_execute",
+      "name": "exec_24_backend_root",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/ability/execute/GXnGRdnEQxqRnbopnUbrGiykabBhMWXr",
+      "http_status": 404,
+      "latency_ms": 177,
+      "verdict_category": "不可用(HTTP 404)",
+      "verdict_detail": "HTTP 404 (Not Found)",
+      "detail": {
+        "json": true,
+        "biz_msg": "Not Found",
+        "top_keys": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "batch": "pass2",
+      "category": "ability_execute",
+      "name": "exec_24_backend_gw_api",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/gateway/ability/execute/GXnGRdnEQxqRnbopnUbrGiykabBhMWXr",
+      "http_status": 200,
+      "latency_ms": 200,
+      "verdict_category": "网关执行校验拦截(可达)",
+      "verdict_detail": "HTTP 200 code=-1 (系统异常，请稍后重试:Request method 'GET' not supported)",
+      "detail": {
+        "json": true,
+        "biz_code": -1,
+        "biz_success": false,
+        "biz_msg": "系统异常，请稍后重试:Request method 'GET' not supported",
+        "top_keys": [
+          "code",
+          "data",
+          "message",
+          "success"
+        ]
+      }
+    },
+    {
+      "batch": "pass2",
+      "category": "ability_execute",
+      "name": "exec_24_moma_gw",
+      "method": "GET",
+      "url": "https://moma.ke.com/gateway/ability/execute/GXnGRdnEQxqRnbopnUbrGiykabBhMWXr",
+      "http_status": 200,
+      "latency_ms": 211,
+      "verdict_category": "不可用(SPA回退/非API)",
+      "verdict_detail": "HTTP 200 HTML前端回退(非后端API)",
+      "detail": {
+        "json": false,
+        "len": 20206,
+        "preview": "<!doctype html>\n<html lang=\"zh-CN\">\n  <head>\n    <script type=\"module\" crossorigin src=\"https://s1.l"
+      }
+    },
+    {
+      "batch": "pass2",
+      "category": "ability_execute",
+      "name": "exec_27_moma_api",
+      "method": "GET",
+      "url": "https://moma.ke.com/api/ability/execute/u_28795083_5862438b",
+      "http_status": 404,
+      "latency_ms": 204,
+      "verdict_category": "不可用(HTTP 404)",
+      "verdict_detail": "HTTP 404 (Not Found)",
+      "detail": {
+        "json": true,
+        "biz_msg": "Not Found",
+        "top_keys": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "batch": "pass2",
+      "category": "ability_execute",
+      "name": "exec_27_backend_gw_api",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/gateway/ability/execute/u_28795083_5862438b",
+      "http_status": 200,
+      "latency_ms": 180,
+      "verdict_category": "网关执行校验拦截(可达)",
+      "verdict_detail": "HTTP 200 code=-1 (系统异常，请稍后重试:Request method 'GET' not supported)",
+      "detail": {
+        "json": true,
+        "biz_code": -1,
+        "biz_success": false,
+        "biz_msg": "系统异常，请稍后重试:Request method 'GET' not supported",
+        "top_keys": [
+          "code",
+          "data",
+          "message",
+          "success"
+        ]
+      }
+    },
+    {
+      "batch": "pass2",
+      "category": "gateway",
+      "name": "ability_amap_perm_keys",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/gateway/ability/u_30759234_4110ddfe/my-permission",
+      "http_status": 200,
+      "latency_ms": 204,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(success)",
+      "detail": {
+        "json": true,
+        "biz_code": 0,
+        "biz_success": true,
+        "biz_msg": "success",
+        "top_keys": [
+          "code",
+          "data",
+          "message",
+          "success"
+        ],
+        "data_keys": [
+          "policies"
+        ],
+        "count_policies": 1,
+        "policies_item_keys": [
+          "global",
+          "id",
+          "name",
+          "ruleConfig",
+          "rules",
+          "status"
+        ]
+      }
+    },
+    {
+      "batch": "pass3",
+      "category": "storage_wiki",
+      "name": "storage_spaces_personal_moma",
+      "method": "GET",
+      "url": "https://moma.ke.com/storage/api/v1/spaces/personal/list",
+      "http_status": 200,
+      "latency_ms": 244,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(ok)",
+      "detail": {
+        "json": true,
+        "biz_code": 0,
+        "top_keys": [
+          "code",
+          "data",
+          "message"
+        ],
+        "data_keys": [
+          "list",
+          "page"
+        ],
+        "count_list": 0
+      }
+    },
+    {
+      "batch": "pass3",
+      "category": "storage_wiki",
+      "name": "personal_space_items_post",
+      "method": "POST",
+      "url": "https://prd-assistant-backend.ke.com/api/personal-space/items",
+      "http_status": 200,
+      "latency_ms": 233,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(操作成功)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "操作成功",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "items",
+          "page",
+          "page_size",
+          "total",
+          "total_pages"
+        ],
+        "count_items": 10
+      }
+    },
+    {
+      "batch": "pass3",
+      "category": "ability_execute",
+      "name": "post_exec_24_root",
+      "method": "POST",
+      "url": "https://prd-assistant-backend.ke.com/api/ability/execute/GXnGRdnEQxqRnbopnUbrGiykabBhMWXr",
+      "http_status": 404,
+      "latency_ms": 224,
+      "verdict_category": "不可用(HTTP 404)",
+      "verdict_detail": "HTTP 404 (Not Found)",
+      "detail": {
+        "json": true,
+        "biz_msg": "Not Found",
+        "top_keys": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "category": "ability_execute",
+      "name": "exec_24_header_XChatId",
+      "method": "POST",
+      "url": "https://prd-assistant-backend.ke.com/api/gateway/ability/execute/GXnGRdnEQxqRnbopnUbrGiykabBhMWXr",
+      "http_status": 200,
+      "latency_ms": 217,
+      "detail": {
+        "json": true,
+        "biz_code": -1,
+        "biz_success": false,
+        "biz_msg": "chatId 不可为空"
+      },
+      "batch": "pass4",
+      "verdict_category": "网关执行校验拦截(可达)",
+      "verdict_detail": "HTTP 200 code=-1 (chatId 不可为空)"
+    },
+    {
+      "category": "ability_execute",
+      "name": "exec_27_query_chatId",
+      "method": "POST",
+      "url": "https://prd-assistant-backend.ke.com/api/gateway/ability/execute/u_28795083_5862438b",
+      "http_status": 200,
+      "latency_ms": 220,
+      "detail": {
+        "json": true,
+        "biz_code": -1,
+        "biz_success": false,
+        "biz_msg": "chatId 不可为空"
+      },
+      "batch": "pass4",
+      "verdict_category": "网关执行校验拦截(可达)",
+      "verdict_detail": "HTTP 200 code=-1 (chatId 不可为空)"
+    },
+    {
+      "batch": "pass3",
+      "category": "ability_execute",
+      "name": "post_exec_61_gw_bhjia_consts",
+      "method": "POST",
+      "url": "https://prd-assistant-backend.ke.com/api/gateway/ability/execute/u_31421099_ee4bcc04",
+      "http_status": 200,
+      "latency_ms": 225,
+      "verdict_category": "网关执行校验拦截(可达)",
+      "verdict_detail": "HTTP 200 code=-1 (chatId 不可为空)",
+      "detail": {
+        "json": true,
+        "biz_code": -1,
+        "biz_success": false,
+        "biz_msg": "chatId 不可为空",
+        "top_keys": [
+          "code",
+          "data",
+          "message",
+          "success"
+        ]
+      }
+    },
+    {
+      "batch": "pass3",
+      "category": "ability_execute",
+      "name": "post_exec_240_gw_lft_banks",
+      "method": "POST",
+      "url": "https://prd-assistant-backend.ke.com/api/gateway/ability/execute/u_30716629_f6f4d3b2",
+      "http_status": 200,
+      "latency_ms": 222,
+      "verdict_category": "网关执行校验拦截(可达)",
+      "verdict_detail": "HTTP 200 code=-1 (chatId 不可为空)",
+      "detail": {
+        "json": true,
+        "biz_code": -1,
+        "biz_success": false,
+        "biz_msg": "chatId 不可为空",
+        "top_keys": [
+          "code",
+          "data",
+          "message",
+          "success"
+        ]
+      }
+    },
+    {
+      "batch": "pass3",
+      "category": "ability_execute",
+      "name": "post_exec_255_gw_sinan_proj",
+      "method": "POST",
+      "url": "https://prd-assistant-backend.ke.com/api/gateway/ability/execute/u_29379019_f89a9795",
+      "http_status": 200,
+      "latency_ms": 208,
+      "verdict_category": "网关执行校验拦截(可达)",
+      "verdict_detail": "HTTP 200 code=-1 (chatId 不可为空)",
+      "detail": {
+        "json": true,
+        "biz_code": -1,
+        "biz_success": false,
+        "biz_msg": "chatId 不可为空",
+        "top_keys": [
+          "code",
+          "data",
+          "message",
+          "success"
+        ]
+      }
+    },
+    {
+      "batch": "pass3",
+      "category": "ability_execute",
+      "name": "post_exec_348_gw_sinan_city",
+      "method": "POST",
+      "url": "https://prd-assistant-backend.ke.com/api/gateway/ability/execute/u_31201081_51b83391",
+      "http_status": 200,
+      "latency_ms": 243,
+      "verdict_category": "网关执行校验拦截(可达)",
+      "verdict_detail": "HTTP 200 code=-1 (chatId 不可为空)",
+      "detail": {
+        "json": true,
+        "biz_code": -1,
+        "biz_success": false,
+        "biz_msg": "chatId 不可为空",
+        "top_keys": [
+          "code",
+          "data",
+          "message",
+          "success"
+        ]
+      }
+    },
+    {
+      "batch": "pass3",
+      "category": "ability_execute",
+      "name": "post_exec_657_gw_fssc_nodes",
+      "method": "POST",
+      "url": "https://prd-assistant-backend.ke.com/api/gateway/ability/execute/u_31717296_30735bf7",
+      "http_status": 200,
+      "latency_ms": 220,
+      "verdict_category": "网关执行校验拦截(可达)",
+      "verdict_detail": "HTTP 200 code=-1 (chatId 不可为空)",
+      "detail": {
+        "json": true,
+        "biz_code": -1,
+        "biz_success": false,
+        "biz_msg": "chatId 不可为空",
+        "top_keys": [
+          "code",
+          "data",
+          "message",
+          "success"
+        ]
+      }
+    },
+    {
+      "category": "ability_execute",
+      "name": "exec_665_amap_query_chatId",
+      "method": "POST",
+      "url": "https://prd-assistant-backend.ke.com/api/gateway/ability/execute/u_30759234_4110ddfe",
+      "http_status": 200,
+      "latency_ms": 238,
+      "detail": {
+        "json": true,
+        "biz_code": -1,
+        "biz_success": false,
+        "biz_msg": "chatId 不可为空"
+      },
+      "batch": "pass4",
+      "verdict_category": "网关执行校验拦截(可达)",
+      "verdict_detail": "HTTP 200 code=-1 (chatId 不可为空)"
+    },
+    {
+      "batch": "pass3",
+      "category": "ability_execute",
+      "name": "post_exec_686_gw_iot_org",
+      "method": "POST",
+      "url": "https://prd-assistant-backend.ke.com/api/gateway/ability/execute/u_31535748_75f96f41",
+      "http_status": 200,
+      "latency_ms": 238,
+      "verdict_category": "网关执行校验拦截(可达)",
+      "verdict_detail": "HTTP 200 code=-1 (chatId 不可为空)",
+      "detail": {
+        "json": true,
+        "biz_code": -1,
+        "biz_success": false,
+        "biz_msg": "chatId 不可为空",
+        "top_keys": [
+          "code",
+          "data",
+          "message",
+          "success"
+        ]
+      }
+    },
+    {
+      "batch": "pass3",
+      "category": "ability_execute",
+      "name": "post_exec_772_gw_design_teach",
+      "method": "POST",
+      "url": "https://prd-assistant-backend.ke.com/api/gateway/ability/execute/u_26603335_99f0e20e",
+      "http_status": 200,
+      "latency_ms": 201,
+      "verdict_category": "网关执行校验拦截(可达)",
+      "verdict_detail": "HTTP 200 code=-1 (chatId 不可为空)",
+      "detail": {
+        "json": true,
+        "biz_code": -1,
+        "biz_success": false,
+        "biz_msg": "chatId 不可为空",
+        "top_keys": [
+          "code",
+          "data",
+          "message",
+          "success"
+        ]
+      }
+    },
+    {
+      "batch": "pass3",
+      "category": "ability_execute",
+      "name": "post_exec_786_gw_xinxuan_city",
+      "method": "POST",
+      "url": "https://prd-assistant-backend.ke.com/api/gateway/ability/execute/u_31009478_a6ce45d0",
+      "http_status": 200,
+      "latency_ms": 239,
+      "verdict_category": "网关执行校验拦截(可达)",
+      "verdict_detail": "HTTP 200 code=-1 (chatId 不可为空)",
+      "detail": {
+        "json": true,
+        "biz_code": -1,
+        "biz_success": false,
+        "biz_msg": "chatId 不可为空",
+        "top_keys": [
+          "code",
+          "data",
+          "message",
+          "success"
+        ]
+      }
+    },
+    {
+      "batch": "pass3",
+      "category": "ability_execute",
+      "name": "post_exec_804_gw_design_filt",
+      "method": "POST",
+      "url": "https://prd-assistant-backend.ke.com/api/gateway/ability/execute/u_31441249_a361ab29",
+      "http_status": 200,
+      "latency_ms": 182,
+      "verdict_category": "网关执行校验拦截(可达)",
+      "verdict_detail": "HTTP 200 code=-1 (chatId 不可为空)",
+      "detail": {
+        "json": true,
+        "biz_code": -1,
+        "biz_success": false,
+        "biz_msg": "chatId 不可为空",
+        "top_keys": [
+          "code",
+          "data",
+          "message",
+          "success"
+        ]
+      }
+    },
+    {
+      "batch": "pass5",
+      "category": "chat_agent",
+      "name": "agentic_mentions_latest",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/chats/{chat_id}/agentic/mentions/latest?type=skill",
+      "http_status": 200,
+      "latency_ms": 201,
+      "verdict_category": "权限受限(业务403/无权限)",
+      "verdict_detail": "HTTP 200 code=None (会话不存在或无权限)",
+      "detail": {
+        "errno": 404,
+        "errmsg": "会话不存在或无权限",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ]
+      }
+    },
+    {
+      "batch": "pass5",
+      "category": "chat_agent",
+      "name": "chat_dashboard_own",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/chats/{chat_id}/dashboard",
+      "http_status": 200,
+      "latency_ms": 269,
+      "verdict_category": "可用/需特定业务上下文",
+      "verdict_detail": "HTTP 200 errno=None (获取数据看板失败，请稍后重试)",
+      "detail": {
+        "errno": 1,
+        "errmsg": "获取数据看板失败，请稍后重试",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ]
+      }
+    },
+    {
+      "batch": "pass5",
+      "category": "chat_agent",
+      "name": "chat_permission_own",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/chats/{chat_id}/permission",
+      "http_status": 200,
+      "latency_ms": 206,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 JSON",
+      "detail": {
+        "errno": 0,
+        "errmsg": "操作成功",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "allow_collect",
+          "allow_share_edit",
+          "allow_view",
+          "config"
+        ]
+      }
+    },
+    {
+      "batch": "pass5",
+      "category": "chat_agent",
+      "name": "chat_ext_files",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/moma_agent/message-ext-files/chat/{chat_id}",
+      "http_status": 200,
+      "latency_ms": 207,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 JSON",
+      "detail": {
+        "errno": 0,
+        "errmsg": "操作成功",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_list_len": 0
+      }
+    },
+    {
+      "batch": "pass5",
+      "category": "chat_agent",
+      "name": "cron_installed",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/cron/installed?chat_id={chat_id}",
+      "http_status": 200,
+      "latency_ms": 316,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 JSON",
+      "detail": {
+        "errno": 0,
+        "errmsg": "操作成功",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "installed"
+        ]
+      }
+    },
+    {
+      "batch": "pass5",
+      "category": "chat_agent",
+      "name": "chats_proxy_routes",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/chats/proxy/routes?chat_id={chat_id}",
+      "http_status": 200,
+      "latency_ms": 188,
+      "verdict_category": "服务端异常(内部错误/SQL)",
+      "verdict_detail": "HTTP 200 errno=None (数据库操作失败，请稍后重试)",
+      "detail": {
+        "status": "错误",
+        "message": "数据库操作失败，请稍后重试",
+        "top_keys": [
+          "message",
+          "status"
+        ]
+      }
+    },
+    {
+      "batch": "pass5",
+      "category": "chat_agent",
+      "name": "domain_mapping_chat",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/domain-mapping/chat/{chat_id}?chat_id={chat_id}",
+      "http_status": 200,
+      "latency_ms": 204,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 JSON",
+      "detail": {
+        "errno": 0,
+        "errmsg": "操作成功",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_list_len": 0
+      }
+    },
+    {
+      "batch": "pass5",
+      "category": "chat_agent",
+      "name": "chats_security_summary",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/chats/{chat_id}/security-check/summary",
+      "http_status": 200,
+      "latency_ms": 223,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 JSON",
+      "detail": {
+        "errno": 0,
+        "errmsg": "操作成功",
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "allow_external_access",
+          "chat_id",
+          "days_since_fail",
+          "display_url",
+          "is_gray_user",
+          "oldest_fail_at",
+          "open_tickets",
+          "state",
+          "url_scope"
+        ]
+      }
+    },
+    {
+      "batch": "pass5_agi",
+      "category": "chat_agent",
+      "name": "agi_agent_msgs",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/gateway/agi-agent/v2/agent/chats/{chat_id}/messages?page_size=5&order=desc",
+      "http_status": 200,
+      "latency_ms": 483,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 JSON",
+      "detail": {
+        "status": 0,
+        "msg": "ok!",
+        "top_keys": [
+          "data",
+          "fe_message",
+          "msg",
+          "request_id",
+          "show_type",
+          "status"
+        ],
+        "data_keys": [
+          "has_more",
+          "history_responses",
+          "offset",
+          "preview_url"
+        ]
+      }
+    },
+    {
+      "batch": "pass5_agi",
+      "category": "chat_agent",
+      "name": "agi_agent_msgs_win",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/gateway/agi-agent/v2/agent/chats/{chat_id}/messages/window",
+      "http_status": 200,
+      "latency_ms": 400,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 JSON",
+      "detail": {
+        "status": 0,
+        "msg": "ok!",
+        "top_keys": [
+          "data",
+          "fe_message",
+          "msg",
+          "request_id",
+          "show_type",
+          "status"
+        ],
+        "data_keys": [
+          "anchor_history_id",
+          "anchor_round_id",
+          "has_newer",
+          "has_older",
+          "history_responses",
+          "newer_cursor_round_id",
+          "older_cursor_round_id",
+          "preview_url",
+          "version_cap"
+        ]
+      }
+    },
+    {
+      "batch": "pass4b",
+      "category": "data_bi",
+      "name": "data_agent_spaces",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/data-agent/cms/spaces",
+      "http_status": 200,
+      "latency_ms": null,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 业务成功(操作成功，返回语义分析域)",
+      "detail": {
+        "json": true,
+        "biz_errno": 0,
+        "biz_msg": "操作成功"
+      }
+    },
+    {
+      "batch": "pass0_hist",
+      "category": "baseline_probe",
+      "name": "user_info",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/user/info",
+      "http_status": 200,
+      "latency_ms": 374,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 code/errno=0",
+      "detail": {
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "broker_assistant_shell_only",
+          "invite_code",
+          "is_authenticated",
+          "user_info"
+        ]
+      }
+    },
+    {
+      "batch": "pass0_hist",
+      "category": "baseline_probe",
+      "name": "personal_bootstrap",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/user/homepage/personal-bootstrap",
+      "http_status": 200,
+      "latency_ms": 214,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 code/errno=0",
+      "detail": {
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "latest_announcement",
+          "latest_mascot_announcement",
+          "latest_strong_announcement",
+          "mascot_announcements",
+          "unread_summary"
+        ]
+      }
+    },
+    {
+      "batch": "pass0_hist",
+      "category": "baseline_probe",
+      "name": "public_bootstrap",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/public/homepage/bootstrap",
+      "http_status": 200,
+      "latency_ms": 196,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 code/errno=0",
+      "detail": {
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "homepage_config",
+          "latest_announcement",
+          "latest_mascot_announcement",
+          "latest_strong_announcement",
+          "lifecycle_config",
+          "mascot_announcements",
+          "unread_summary"
+        ]
+      }
+    },
+    {
+      "batch": "pass0_hist",
+      "category": "baseline_probe",
+      "name": "public_config",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/public/homepage/config",
+      "http_status": 200,
+      "latency_ms": 175,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 code/errno=0",
+      "detail": {
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "home_bubble_text",
+          "homepage_qrcode_card_body",
+          "homepage_qrcode_card_enabled",
+          "homepage_qrcode_card_image_url",
+          "homepage_qrcode_card_link_url",
+          "homepage_qrcode_card_title",
+          "qrcode_enabled",
+          "qrcode_upload_time",
+          "qrcode_url",
+          "sidebar_menu_items",
+          "workspace_bubble_text"
+        ]
+      }
+    },
+    {
+      "batch": "pass0_hist",
+      "category": "baseline_probe",
+      "name": "my_apps",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/tab-display/my-apps",
+      "http_status": 200,
+      "latency_ms": 194,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 code/errno=0",
+      "detail": {
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "apps"
+        ]
+      }
+    },
+    {
+      "batch": "pass0_hist",
+      "category": "baseline_probe",
+      "name": "mine_entries",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/tab-display/mine-entries",
+      "http_status": 200,
+      "latency_ms": 546,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 code/errno=0",
+      "detail": {
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "items"
+        ]
+      }
+    },
+    {
+      "batch": "pass0_hist",
+      "category": "baseline_probe",
+      "name": "tab_access",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/tab-display/access",
+      "http_status": 200,
+      "latency_ms": 258,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 code/errno=0",
+      "detail": {
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "allowed"
+        ]
+      }
+    },
+    {
+      "batch": "pass0_hist",
+      "category": "baseline_probe",
+      "name": "tab_options",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/tab-display/tab-options",
+      "http_status": 200,
+      "latency_ms": 206,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 code/errno=0",
+      "detail": {
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "default_icons",
+          "icons",
+          "title_max"
+        ]
+      }
+    },
+    {
+      "batch": "pass0_hist",
+      "category": "baseline_probe",
+      "name": "tab_types",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/tab-display/tab-types",
+      "http_status": 200,
+      "latency_ms": 213,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 code/errno=0",
+      "detail": {
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "types"
+        ]
+      }
+    },
+    {
+      "batch": "pass0_hist",
+      "category": "baseline_probe",
+      "name": "experts",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/experts",
+      "http_status": 200,
+      "latency_ms": 436,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 code/errno=0",
+      "detail": {
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "items",
+          "pagination"
+        ]
+      }
+    },
+    {
+      "batch": "pass0_hist",
+      "category": "baseline_probe",
+      "name": "experts_accessible",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/experts/accessible",
+      "http_status": 200,
+      "latency_ms": 1064,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 code/errno=0",
+      "detail": {
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "experts",
+          "pagination"
+        ]
+      }
+    },
+    {
+      "batch": "pass0_hist",
+      "category": "baseline_probe",
+      "name": "experts_tags",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/experts/tags",
+      "http_status": 200,
+      "latency_ms": 196,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 code/errno=0",
+      "detail": {
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": []
+      }
+    },
+    {
+      "batch": "pass0_hist",
+      "category": "baseline_probe",
+      "name": "experts_recent",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/experts/recent",
+      "http_status": 200,
+      "latency_ms": 204,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 code/errno=0",
+      "detail": {
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": []
+      }
+    },
+    {
+      "batch": "pass0_hist",
+      "category": "baseline_probe",
+      "name": "connectors",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/connector/list",
+      "http_status": 200,
+      "latency_ms": 297,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 code/errno=0",
+      "detail": {
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "available",
+          "connected",
+          "connectors",
+          "total"
+        ]
+      }
+    },
+    {
+      "batch": "pass0_hist",
+      "category": "baseline_probe",
+      "name": "announcement_latest",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/announcements/latest",
+      "http_status": 200,
+      "latency_ms": 179,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 code/errno=0",
+      "detail": {
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "announcement_type",
+          "content",
+          "cover_image_url",
+          "expires_at",
+          "id",
+          "is_read",
+          "link",
+          "published_at",
+          "valid_days",
+          "visible"
+        ]
+      }
+    },
+    {
+      "batch": "pass0_hist",
+      "category": "baseline_probe",
+      "name": "design_domains",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/design/domains",
+      "http_status": 200,
+      "latency_ms": 179,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 code/errno=0",
+      "detail": {
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": []
+      }
+    },
+    {
+      "batch": "pass0_hist",
+      "category": "baseline_probe",
+      "name": "design_templates",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/design/templates",
+      "http_status": 200,
+      "latency_ms": 230,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 code/errno=0",
+      "detail": {
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "list",
+          "page",
+          "page_size",
+          "total"
+        ]
+      }
+    },
+    {
+      "batch": "pass0_hist",
+      "category": "baseline_probe",
+      "name": "user_api_services",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/user/api-services",
+      "http_status": 200,
+      "latency_ms": 196,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 code/errno=0",
+      "detail": {
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": []
+      }
+    },
+    {
+      "batch": "pass0_hist",
+      "category": "baseline_probe",
+      "name": "gateway_abilities",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/gateway/ability/browse",
+      "http_status": 200,
+      "latency_ms": 278,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 code/errno=0",
+      "detail": {
+        "top_keys": [
+          "code",
+          "data",
+          "message",
+          "success"
+        ],
+        "data_keys": [
+          "items",
+          "page",
+          "pageSize",
+          "total"
+        ]
+      }
+    },
+    {
+      "batch": "pass0_hist",
+      "category": "baseline_probe",
+      "name": "platform_categories",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/platform-api/categories",
+      "http_status": 200,
+      "latency_ms": 228,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 code/errno=0",
+      "detail": {
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": []
+      }
+    },
+    {
+      "batch": "pass0_hist",
+      "category": "baseline_probe",
+      "name": "/skill-hub/api/v1/user-skill/installed/list",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/skill-hub/api/v1/user-skill/installed/list",
+      "http_status": 200,
+      "latency_ms": 211,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 code/errno=0",
+      "detail": {
+        "top_keys": [
+          "code",
+          "data",
+          "message"
+        ],
+        "data_keys": [
+          "page",
+          "userInstalledSkills"
+        ]
+      }
+    },
+    {
+      "batch": "pass0_hist",
+      "category": "baseline_probe",
+      "name": "/skill-hub/api/v1/skill-square/list",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/skill-hub/api/v1/skill-square/list",
+      "http_status": 200,
+      "latency_ms": 453,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 code/errno=0",
+      "detail": {
+        "top_keys": [
+          "code",
+          "data",
+          "message"
+        ],
+        "data_keys": [
+          "page",
+          "skills"
+        ]
+      }
+    },
+    {
+      "batch": "pass0_hist",
+      "category": "baseline_probe",
+      "name": "/storage/api/v1/spaces/personal/list",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/storage/api/v1/spaces/personal/list",
+      "http_status": 404,
+      "latency_ms": 201,
+      "verdict_category": "不可用(HTTP 404)",
+      "verdict_detail": "HTTP 404",
+      "detail": {
+        "top_keys": [
+          "detail"
+        ],
+        "data_keys": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "batch": "pass0_hist",
+      "category": "baseline_probe",
+      "name": "cron_jobs",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/cron/jobs",
+      "http_status": 422,
+      "latency_ms": 189,
+      "verdict_category": "参数校验可达(400/422)",
+      "verdict_detail": "HTTP 422 ()",
+      "detail": {
+        "top_keys": [
+          "detail"
+        ],
+        "data_keys": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "batch": "pass0_hist",
+      "category": "baseline_probe",
+      "name": "messages_unread",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/messages/unread-summary",
+      "http_status": 200,
+      "latency_ms": 204,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 code/errno=0",
+      "detail": {
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "by_type",
+          "total"
+        ]
+      }
+    },
+    {
+      "batch": "pass0_hist",
+      "category": "baseline_probe",
+      "name": "recent_artifacts",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/recent-artifacts",
+      "http_status": 200,
+      "latency_ms": 215,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 code/errno=0",
+      "detail": {
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "items"
+        ]
+      }
+    },
+    {
+      "batch": "pass0_hist",
+      "category": "baseline_probe",
+      "name": "/api/ai-analysis/sessions",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/ai-analysis/sessions",
+      "http_status": 403,
+      "latency_ms": 178,
+      "verdict_category": "权限受限(HTTP 403)",
+      "verdict_detail": "HTTP 403",
+      "detail": {
+        "top_keys": [
+          "detail"
+        ],
+        "data_keys": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "batch": "pass0_hist",
+      "category": "baseline_probe",
+      "name": "chats_history",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/chats",
+      "http_status": 200,
+      "latency_ms": 219,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 code/errno=0",
+      "detail": {
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "chats",
+          "pagination"
+        ]
+      }
+    },
+    {
+      "batch": "pass0_hist",
+      "category": "baseline_probe",
+      "name": "user_config",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/user/config",
+      "http_status": 200,
+      "latency_ms": 191,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 code/errno=0",
+      "detail": {
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "completion_sound_config",
+          "default_skill",
+          "enabled_connector_ids",
+          "id",
+          "play_sound",
+          "preferences",
+          "skill",
+          "state",
+          "theme_config",
+          "ucid",
+          "user_code",
+          "user_guide",
+          "user_id"
+        ]
+      }
+    },
+    {
+      "batch": "pass0_hist",
+      "category": "baseline_probe",
+      "name": "points",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/user/points/balance",
+      "http_status": 200,
+      "latency_ms": 203,
+      "verdict_category": "权限受限(业务403/无权限)",
+      "verdict_detail": "HTTP 200 code=401 ()",
+      "detail": {
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": []
+      }
+    },
+    {
+      "batch": "pass0_hist",
+      "category": "baseline_probe",
+      "name": "models",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/v1/switchable-models/user",
+      "http_status": 200,
+      "latency_ms": 185,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 JSON",
+      "detail": {
+        "top_keys": [
+          "data",
+          "msg",
+          "show_model_list",
+          "status"
+        ],
+        "data_keys": []
+      }
+    },
+    {
+      "batch": "pass0_hist",
+      "category": "baseline_probe",
+      "name": "watermark",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/moma_agent/message-ext-files/watermark-default-text",
+      "http_status": 200,
+      "latency_ms": 201,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 code/errno=0",
+      "detail": {
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "text"
+        ]
+      }
+    },
+    {
+      "batch": "pass0_hist",
+      "category": "baseline_probe",
+      "name": "disclaimer",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/space-expert-disclaimer",
+      "http_status": 200,
+      "latency_ms": 216,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 code/errno=0",
+      "detail": {
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "content"
+        ]
+      }
+    },
+    {
+      "batch": "pass0_hist",
+      "category": "baseline_probe",
+      "name": "access_assistant",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/user/assistant-access",
+      "http_status": 200,
+      "latency_ms": 181,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 code/errno=0",
+      "detail": {
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "allowed",
+          "app_build_allowed",
+          "apply_wiki_visible",
+          "artifact_test_entry_visible",
+          "connector_entry_visible",
+          "expert_entry_visible",
+          "float_feedback_visible",
+          "motion_template_visible",
+          "mspace_entry_visible",
+          "owned_chat_mention_visible",
+          "platform_api_key_entry_visible",
+          "video_creation_entry_visible",
+          "whitelist_active"
+        ]
+      }
+    },
+    {
+      "batch": "pass0_hist",
+      "category": "baseline_probe",
+      "name": "access_ai_analysis",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/user/ai-analysis-access",
+      "http_status": 200,
+      "latency_ms": 158,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 code/errno=0",
+      "detail": {
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "allowed",
+          "whitelist_active"
+        ]
+      }
+    },
+    {
+      "batch": "pass0_hist",
+      "category": "baseline_probe",
+      "name": "access_collab",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/user/collab-access",
+      "http_status": 200,
+      "latency_ms": 166,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 code/errno=0",
+      "detail": {
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "allowed"
+        ]
+      }
+    },
+    {
+      "batch": "pass0_hist",
+      "category": "baseline_probe",
+      "name": "/storage/api/v1/file/count",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/storage/api/v1/file/count",
+      "http_status": 404,
+      "latency_ms": 176,
+      "verdict_category": "不可用(HTTP 404)",
+      "verdict_detail": "HTTP 404",
+      "detail": {
+        "top_keys": [
+          "detail"
+        ],
+        "data_keys": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "batch": "pass0_hist",
+      "category": "baseline_probe",
+      "name": "/web/project/list",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/web/project/list",
+      "http_status": 404,
+      "latency_ms": 230,
+      "verdict_category": "不可用(HTTP 404)",
+      "verdict_detail": "HTTP 404",
+      "detail": {
+        "top_keys": [
+          "detail"
+        ],
+        "data_keys": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "batch": "pass0_hist",
+      "category": "baseline_probe",
+      "name": "/home-hint/list",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/home-hint/list",
+      "http_status": 404,
+      "latency_ms": 192,
+      "verdict_category": "不可用(HTTP 404)",
+      "verdict_detail": "HTTP 404",
+      "detail": {
+        "top_keys": [
+          "detail"
+        ],
+        "data_keys": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "batch": "pass0_hist",
+      "category": "baseline_probe",
+      "name": "/api/scheduled-tasks",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/scheduled-tasks",
+      "http_status": 200,
+      "latency_ms": 189,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 code/errno=0",
+      "detail": {
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "items",
+          "page",
+          "page_size",
+          "total"
+        ]
+      }
+    },
+    {
+      "batch": "pass0_hist",
+      "category": "baseline_probe",
+      "name": "/api/scheduled-tasks/list",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/scheduled-tasks/list",
+      "http_status": 200,
+      "latency_ms": 201,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 code/errno=0",
+      "detail": {
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "items",
+          "page",
+          "page_size",
+          "total"
+        ]
+      }
+    },
+    {
+      "batch": "pass0_hist",
+      "category": "baseline_probe",
+      "name": "/api/creator/works",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/creator/works",
+      "http_status": 404,
+      "latency_ms": 196,
+      "verdict_category": "不可用(HTTP 404)",
+      "verdict_detail": "HTTP 404",
+      "detail": {
+        "top_keys": [
+          "detail"
+        ],
+        "data_keys": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "batch": "pass0_hist",
+      "category": "baseline_probe",
+      "name": "/api/creator/invitations",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/creator/invitations",
+      "http_status": 404,
+      "latency_ms": 163,
+      "verdict_category": "不可用(HTTP 404)",
+      "verdict_detail": "HTTP 404",
+      "detail": {
+        "top_keys": [
+          "detail"
+        ],
+        "data_keys": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "batch": "pass0_hist",
+      "category": "baseline_probe",
+      "name": "/api/voices",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/voices",
+      "http_status": 404,
+      "latency_ms": 177,
+      "verdict_category": "不可用(HTTP 404)",
+      "verdict_detail": "HTTP 404",
+      "detail": {
+        "top_keys": [
+          "detail"
+        ],
+        "data_keys": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "batch": "pass0_hist",
+      "category": "baseline_probe",
+      "name": "/api/wps/file/list",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/wps/file/list",
+      "http_status": 404,
+      "latency_ms": 190,
+      "verdict_category": "不可用(HTTP 404)",
+      "verdict_detail": "HTTP 404",
+      "detail": {
+        "top_keys": [
+          "detail"
+        ],
+        "data_keys": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "batch": "pass0_hist",
+      "category": "baseline_probe",
+      "name": "/api/admin/experts",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/admin/experts",
+      "http_status": 403,
+      "latency_ms": 209,
+      "verdict_category": "权限受限(HTTP 403)",
+      "verdict_detail": "HTTP 403",
+      "detail": {
+        "top_keys": [
+          "detail"
+        ],
+        "data_keys": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "batch": "pass0_hist",
+      "category": "baseline_probe",
+      "name": "/api/admin/connectors",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/admin/connectors",
+      "http_status": 403,
+      "latency_ms": 208,
+      "verdict_category": "权限受限(HTTP 403)",
+      "verdict_detail": "HTTP 403",
+      "detail": {
+        "top_keys": [
+          "detail"
+        ],
+        "data_keys": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "batch": "pass0_hist",
+      "category": "baseline_probe",
+      "name": "/api/offline/queue-stat",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/offline/queue-stat",
+      "http_status": 200,
+      "latency_ms": 184,
+      "verdict_category": "可用(200)",
+      "verdict_detail": "HTTP 200 code/errno=0",
+      "detail": {
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": [
+          "pending_count",
+          "tracking_count"
+        ]
+      }
+    },
+    {
+      "batch": "pass0_hist",
+      "category": "baseline_probe",
+      "name": "/api/data-security/scan-overview",
+      "method": "GET",
+      "url": "https://prd-assistant-backend.ke.com/api/data-security/scan-overview",
+      "http_status": 200,
+      "latency_ms": 5294,
+      "verdict_category": "可用/业务提示",
+      "verdict_detail": "HTTP 200 ()",
+      "detail": {
+        "top_keys": [
+          "data",
+          "errmsg",
+          "errno"
+        ],
+        "data_keys": []
+      }
+    }
+  ]
+}

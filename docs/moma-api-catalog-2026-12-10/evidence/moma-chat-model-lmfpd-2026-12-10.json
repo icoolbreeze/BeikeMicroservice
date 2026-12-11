@@ -1,0 +1,511 @@
+{
+  "tested_at": "2026-12-10",
+  "detector": {
+    "tool": "lmfpd",
+    "version": "0.2.2",
+    "reference_bank_built_at": "2026-12-08T16:48:54.050Z",
+    "reference_bank_model_count": 83
+  },
+  "moma_declared_models": {
+    "source_web": [
+      {
+        "model_id": "auto",
+        "model": "Auto",
+        "active": true,
+        "show_model_list": false
+      },
+      {
+        "model_id": "openapi-ait.ke.com:MiniMax-M3",
+        "model": "MiniMax-M3",
+        "channel": "openapi-ait.ke.com",
+        "active": false
+      }
+    ],
+    "no_source_filter": [
+      {
+        "model_id": "auto",
+        "active": false
+      },
+      {
+        "model_id": "MiniMax-M3",
+        "channel": "claude",
+        "active": true
+      },
+      {
+        "model_id": "openapi-ait.ke.com:MiniMax-M3",
+        "channel": "openapi-ait.ke.com",
+        "active": false
+      }
+    ],
+    "runtime_response_extra": {
+      "model_name": "a",
+      "temperature": 0.0
+    }
+  },
+  "runs": [
+    {
+      "label": "default_agi_agent",
+      "extra": null,
+      "flash_mode": false,
+      "samples_meta": [
+        {
+          "expected_count": 311,
+          "parsed_count": 1013,
+          "elapsed_ms": 22203,
+          "hist_metas": [
+            {
+              "model_name": "a",
+              "temperature": 0.0
+            }
+          ],
+          "deleted_status": 200,
+          "stream_err": null
+        },
+        {
+          "expected_count": 293,
+          "parsed_count": 288,
+          "elapsed_ms": 51827,
+          "hist_metas": [
+            {
+              "model_name": "a",
+              "temperature": 0.0
+            }
+          ],
+          "deleted_status": 200,
+          "stream_err": null
+        },
+        {
+          "expected_count": 314,
+          "parsed_count": 178,
+          "elapsed_ms": 10749,
+          "hist_metas": [
+            {
+              "model_name": "a",
+              "temperature": 0.0
+            }
+          ],
+          "deleted_status": 200,
+          "stream_err": null
+        }
+      ],
+      "decision": "scored",
+      "prediction": "deepseek-v3.2",
+      "family_prediction_name": "DeepSeek",
+      "probability": 0.3176964201741868,
+      "family_probabilities": {
+        "DeepSeek": 0.5909,
+        "Qwen": 0.199,
+        "openPangu": 0.1459,
+        "Claude": 0.0245,
+        "Grok": 0.0109,
+        "Step": 0.0087,
+        "GLM": 0.0059,
+        "MiMo": 0.0058,
+        "Kimi": 0.0043,
+        "GPT": 0.0032,
+        "SWE": 0.0007,
+        "Gemini": 0.0002,
+        "Hunyuan": 0.0001,
+        "Muse": 0.0,
+        "Seed": 0.0,
+        "Amazon Ergo": 0.0,
+        "MiniMax": 0.0
+      },
+      "top8_candidates": [
+        {
+          "model": "deepseek-v3.2",
+          "family": "DeepSeek",
+          "score": 1.799,
+          "probability": 0.317696
+        },
+        {
+          "model": "openpangu-2.0-flash",
+          "family": "openPangu",
+          "score": 1.6437,
+          "probability": 0.144553
+        },
+        {
+          "model": "deepseek-v4-flash-0731",
+          "family": "DeepSeek",
+          "score": 1.6311,
+          "probability": 0.135632
+        },
+        {
+          "model": "qwen4-max",
+          "family": "Qwen",
+          "score": 1.5741,
+          "probability": 0.101575
+        },
+        {
+          "model": "qwen3.8-flash",
+          "family": "Qwen",
+          "score": 1.5427,
+          "probability": 0.086617
+        },
+        {
+          "model": "deepseek-v4.1-flash-1017",
+          "family": "DeepSeek",
+          "score": 1.5318,
+          "probability": 0.081996
+        },
+        {
+          "model": "deepseek-v4-flash",
+          "family": "DeepSeek",
+          "score": 1.4449,
+          "probability": 0.052774
+        },
+        {
+          "model": "claude-sonnet-5",
+          "family": "Claude",
+          "score": 1.1983,
+          "probability": 0.015114
+        }
+      ]
+    },
+    {
+      "label": "default_agi_agent_r2",
+      "extra": null,
+      "flash_mode": false,
+      "samples_meta": [
+        {
+          "expected_count": 327,
+          "parsed_count": 2106,
+          "elapsed_ms": 35178,
+          "hist_metas": [
+            {
+              "model_name": "a",
+              "temperature": 0.0
+            }
+          ],
+          "deleted_status": 200,
+          "stream_err": null
+        },
+        {
+          "expected_count": 302,
+          "parsed_count": 891,
+          "elapsed_ms": 19255,
+          "hist_metas": [
+            {
+              "model_name": "a",
+              "temperature": 0.0
+            }
+          ],
+          "deleted_status": 200,
+          "stream_err": null
+        },
+        {
+          "expected_count": 293,
+          "parsed_count": 293,
+          "elapsed_ms": 53983,
+          "hist_metas": [
+            {
+              "model_name": "a",
+              "temperature": 0.0
+            }
+          ],
+          "deleted_status": 200,
+          "stream_err": null
+        }
+      ],
+      "decision": "scored",
+      "prediction": "deepseek-v4.1-flash-1017",
+      "family_prediction_name": "DeepSeek",
+      "probability": 0.545227870944228,
+      "family_probabilities": {
+        "DeepSeek": 0.5502,
+        "Qwen": 0.4124,
+        "GLM": 0.0295,
+        "Claude": 0.0035,
+        "MiMo": 0.0026,
+        "Kimi": 0.0009,
+        "Step": 0.0007,
+        "openPangu": 0.0001,
+        "Muse": 0.0,
+        "Grok": 0.0,
+        "MiniMax": 0.0,
+        "Seed": 0.0,
+        "Hunyuan": 0.0,
+        "GPT": 0.0,
+        "Gemini": 0.0,
+        "Amazon Ergo": 0.0,
+        "SWE": 0.0
+      },
+      "top8_candidates": [
+        {
+          "model": "deepseek-v4.1-flash-1017",
+          "family": "DeepSeek",
+          "score": 2.307,
+          "probability": 0.545228
+        },
+        {
+          "model": "qwen3.8-max-0902",
+          "family": "Qwen",
+          "score": 2.1574,
+          "probability": 0.255429
+        },
+        {
+          "model": "qwen4-max",
+          "family": "Qwen",
+          "score": 2.0573,
+          "probability": 0.153755
+        },
+        {
+          "model": "glm-5.3",
+          "family": "GLM",
+          "score": 1.7277,
+          "probability": 0.02891
+        },
+        {
+          "model": "qwen4-35b-a3b",
+          "family": "Qwen",
+          "score": 1.2153,
+          "probability": 0.002152
+        },
+        {
+          "model": "deepseek-v4.1-flash",
+          "family": "DeepSeek",
+          "score": 1.1945,
+          "probability": 0.001936
+        },
+        {
+          "model": "mimo-v2.6-flash",
+          "family": "MiMo",
+          "score": 1.1889,
+          "probability": 0.001882
+        },
+        {
+          "model": "deepseek-v4-flash",
+          "family": "DeepSeek",
+          "score": 1.1246,
+          "probability": 0.001359
+        }
+      ]
+    },
+    {
+      "label": "explicit_auto_pro",
+      "extra": {
+        "model_id": "auto-pro"
+      },
+      "flash_mode": false,
+      "samples_meta": [
+        {
+          "expected_count": 332,
+          "parsed_count": 207,
+          "elapsed_ms": 14215,
+          "hist_metas": [
+            {
+              "model_name": "a",
+              "temperature": 0.0
+            }
+          ],
+          "deleted_status": 200,
+          "stream_err": null
+        },
+        {
+          "expected_count": 330,
+          "parsed_count": 0,
+          "elapsed_ms": 95622,
+          "hist_metas": [],
+          "deleted_status": 200,
+          "stream_err": "wall_clock_timeout_95s"
+        },
+        {
+          "expected_count": 310,
+          "parsed_count": 262,
+          "elapsed_ms": 10687,
+          "hist_metas": [
+            {
+              "model_name": "a",
+              "temperature": 0.0
+            }
+          ],
+          "deleted_status": 200,
+          "stream_err": null
+        }
+      ],
+      "decision": "partial",
+      "prediction": "deepseek-v4.1-flash-1017",
+      "family_prediction_name": "DeepSeek",
+      "probability": null,
+      "family_probabilities": {},
+      "top8_candidates": [
+        {
+          "model": "deepseek-v4.1-flash-1017",
+          "family": "DeepSeek",
+          "score": 2.3269,
+          "probability": null
+        },
+        {
+          "model": "qwen3.8-flash",
+          "family": "Qwen",
+          "score": 1.7931,
+          "probability": null
+        },
+        {
+          "model": "deepseek-v4.1-flash",
+          "family": "DeepSeek",
+          "score": 1.7522,
+          "probability": null
+        },
+        {
+          "model": "mimo-v2.5",
+          "family": "MiMo",
+          "score": 1.7334,
+          "probability": null
+        },
+        {
+          "model": "kimi-k3",
+          "family": "Kimi",
+          "score": 1.6778,
+          "probability": null
+        },
+        {
+          "model": "kimi-k3.1-pro",
+          "family": "Kimi",
+          "score": 1.6526,
+          "probability": null
+        },
+        {
+          "model": "mimo-v2.6-pro",
+          "family": "MiMo",
+          "score": 1.2338,
+          "probability": null
+        },
+        {
+          "model": "qwen4-35b-a3b",
+          "family": "Qwen",
+          "score": 1.1717,
+          "probability": null
+        }
+      ]
+    },
+    {
+      "label": "flash_mode_agi_agent",
+      "extra": null,
+      "flash_mode": true,
+      "decision": "unscorable",
+      "note": "直接调用 /v2/agent-flash/web/agi_agent/async（未调用前置 /enable）返回空响应"
+    },
+    {
+      "label": "explicit_openapi_minimax_m3",
+      "extra": {
+        "model_id": "openapi-ait.ke.com:MiniMax-M3"
+      },
+      "flash_mode": false,
+      "samples_meta": [
+        {
+          "expected_count": 300,
+          "parsed_count": 300,
+          "elapsed_ms": 44167,
+          "hist_metas": [
+            {
+              "model_name": "a",
+              "temperature": 0.0
+            }
+          ],
+          "deleted_status": 200,
+          "stream_err": null
+        },
+        {
+          "expected_count": 330,
+          "parsed_count": 351,
+          "elapsed_ms": 13144,
+          "hist_metas": [
+            {
+              "model_name": "a",
+              "temperature": 0.0
+            }
+          ],
+          "deleted_status": 200,
+          "stream_err": null
+        },
+        {
+          "expected_count": 298,
+          "parsed_count": 274,
+          "elapsed_ms": 10613,
+          "hist_metas": [
+            {
+              "model_name": "a",
+              "temperature": 0.0
+            }
+          ],
+          "deleted_status": 200,
+          "stream_err": null
+        }
+      ],
+      "decision": "scored",
+      "prediction": "deepseek-v4.1-flash-1017",
+      "family_prediction_name": "DeepSeek",
+      "probability": 0.35083951852509065,
+      "family_probabilities": {
+        "DeepSeek": 0.4162,
+        "Claude": 0.2863,
+        "Qwen": 0.2217,
+        "GLM": 0.0553,
+        "Kimi": 0.0079,
+        "Hunyuan": 0.0073,
+        "MiMo": 0.0025,
+        "Step": 0.0013,
+        "Muse": 0.0009,
+        "Grok": 0.0002,
+        "openPangu": 0.0001,
+        "GPT": 0.0001,
+        "Amazon Ergo": 0.0,
+        "Gemini": 0.0,
+        "SWE": 0.0,
+        "MiniMax": 0.0,
+        "Seed": 0.0
+      },
+      "top8_candidates": [
+        {
+          "model": "deepseek-v4.1-flash-1017",
+          "family": "DeepSeek",
+          "score": 1.8184,
+          "probability": 0.35084
+        },
+        {
+          "model": "claude-opus-5",
+          "family": "Claude",
+          "score": 1.7389,
+          "probability": 0.234382
+        },
+        {
+          "model": "qwen4-max",
+          "family": "Qwen",
+          "score": 1.6332,
+          "probability": 0.137163
+        },
+        {
+          "model": "qwen3.8-max-0902",
+          "family": "Qwen",
+          "score": 1.4746,
+          "probability": 0.061388
+        },
+        {
+          "model": "deepseek-v4-flash",
+          "family": "DeepSeek",
+          "score": 1.3834,
+          "probability": 0.038651
+        },
+        {
+          "model": "claude-fable-5.1",
+          "family": "Claude",
+          "score": 1.3517,
+          "probability": 0.032919
+        },
+        {
+          "model": "glm-5.3-flash",
+          "family": "GLM",
+          "score": 1.3379,
+          "probability": 0.030689
+        },
+        {
+          "model": "deepseek-v4-flash-0731",
+          "family": "DeepSeek",
+          "score": 1.2822,
+          "probability": 0.023145
+        }
+      ]
+    }
+  ]
+}

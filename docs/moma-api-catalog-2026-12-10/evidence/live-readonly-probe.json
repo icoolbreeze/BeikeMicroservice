@@ -1,0 +1,1530 @@
+{
+  "login_ok": true,
+  "login": {
+    "hops": [
+      {
+        "host": "login.ke.com",
+        "http": 302
+      },
+      {
+        "host": "prd-assistant-backend.ke.com",
+        "http": 307
+      },
+      {
+        "host": "moma.ke.com",
+        "http": 200
+      }
+    ],
+    "session_cookie": true
+  },
+  "targets": [
+    {
+      "label": "user_info",
+      "method": "GET",
+      "path": "/api/user/info",
+      "query_params": [],
+      "http": 200,
+      "content_type": "application/json",
+      "body_len": 540,
+      "duration_ms": 374,
+      "errno": 0,
+      "top_keys": [
+        "data",
+        "errmsg",
+        "errno"
+      ],
+      "data_keys": [
+        "broker_assistant_shell_only",
+        "invite_code",
+        "is_authenticated",
+        "user_info"
+      ],
+      "lists": []
+    },
+    {
+      "label": "personal_bootstrap",
+      "method": "GET",
+      "path": "/api/user/homepage/personal-bootstrap",
+      "query_params": [],
+      "http": 200,
+      "content_type": "application/json",
+      "body_len": 1945,
+      "duration_ms": 214,
+      "errno": 0,
+      "top_keys": [
+        "data",
+        "errmsg",
+        "errno"
+      ],
+      "data_keys": [
+        "latest_announcement",
+        "latest_mascot_announcement",
+        "latest_strong_announcement",
+        "mascot_announcements",
+        "unread_summary"
+      ],
+      "lists": [
+        {
+          "path": "data.mascot_announcements",
+          "len": 1,
+          "item_keys": [
+            "announcement_type",
+            "content",
+            "cover_image_url",
+            "expires_at",
+            "id",
+            "is_read",
+            "link",
+            "published_at",
+            "valid_days",
+            "visible"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "public_bootstrap",
+      "method": "GET",
+      "path": "/api/public/homepage/bootstrap",
+      "query_params": [],
+      "http": 200,
+      "content_type": "application/json",
+      "body_len": 3094,
+      "duration_ms": 196,
+      "errno": 0,
+      "top_keys": [
+        "data",
+        "errmsg",
+        "errno"
+      ],
+      "data_keys": [
+        "homepage_config",
+        "latest_announcement",
+        "latest_mascot_announcement",
+        "latest_strong_announcement",
+        "lifecycle_config",
+        "mascot_announcements",
+        "unread_summary"
+      ],
+      "lists": [
+        {
+          "path": "data.mascot_announcements",
+          "len": 1,
+          "item_keys": [
+            "announcement_type",
+            "content",
+            "cover_image_url",
+            "expires_at",
+            "id",
+            "is_read",
+            "link",
+            "published_at",
+            "valid_days",
+            "visible"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "public_config",
+      "method": "GET",
+      "path": "/api/public/homepage/config",
+      "query_params": [],
+      "http": 200,
+      "content_type": "application/json",
+      "body_len": 1097,
+      "duration_ms": 175,
+      "errno": 0,
+      "top_keys": [
+        "data",
+        "errmsg",
+        "errno"
+      ],
+      "data_keys": [
+        "home_bubble_text",
+        "homepage_qrcode_card_body",
+        "homepage_qrcode_card_enabled",
+        "homepage_qrcode_card_image_url",
+        "homepage_qrcode_card_link_url",
+        "homepage_qrcode_card_title",
+        "qrcode_enabled",
+        "qrcode_upload_time",
+        "qrcode_url",
+        "sidebar_menu_items",
+        "workspace_bubble_text"
+      ],
+      "lists": []
+    },
+    {
+      "label": "my_apps",
+      "method": "GET",
+      "path": "/api/tab-display/my-apps",
+      "query_params": [],
+      "http": 200,
+      "content_type": "application/json",
+      "body_len": 49,
+      "duration_ms": 194,
+      "errno": 0,
+      "top_keys": [
+        "data",
+        "errmsg",
+        "errno"
+      ],
+      "data_keys": [
+        "apps"
+      ],
+      "lists": []
+    },
+    {
+      "label": "mine_entries",
+      "method": "GET",
+      "path": "/api/tab-display/mine-entries",
+      "query_params": [],
+      "http": 200,
+      "content_type": "application/json",
+      "body_len": 50,
+      "duration_ms": 546,
+      "errno": 0,
+      "top_keys": [
+        "data",
+        "errmsg",
+        "errno"
+      ],
+      "data_keys": [
+        "items"
+      ],
+      "lists": []
+    },
+    {
+      "label": "tab_access",
+      "method": "GET",
+      "path": "/api/tab-display/access",
+      "query_params": [],
+      "http": 200,
+      "content_type": "application/json",
+      "body_len": 54,
+      "duration_ms": 258,
+      "errno": 0,
+      "top_keys": [
+        "data",
+        "errmsg",
+        "errno"
+      ],
+      "data_keys": [
+        "allowed"
+      ],
+      "lists": []
+    },
+    {
+      "label": "tab_options",
+      "method": "GET",
+      "path": "/api/tab-display/tab-options",
+      "query_params": [],
+      "http": 200,
+      "content_type": "application/json",
+      "body_len": 3627,
+      "duration_ms": 206,
+      "errno": 0,
+      "top_keys": [
+        "data",
+        "errmsg",
+        "errno"
+      ],
+      "data_keys": [
+        "default_icons",
+        "icons",
+        "title_max"
+      ],
+      "lists": [
+        {
+          "path": "data.icons",
+          "len": 81,
+          "item_keys": [
+            "label",
+            "value"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "tab_types",
+      "method": "GET",
+      "path": "/api/tab-display/tab-types",
+      "query_params": [],
+      "http": 200,
+      "content_type": "application/json",
+      "body_len": 464,
+      "duration_ms": 213,
+      "errno": 0,
+      "top_keys": [
+        "data",
+        "errmsg",
+        "errno"
+      ],
+      "data_keys": [
+        "types"
+      ],
+      "lists": [
+        {
+          "path": "data.types",
+          "len": 2,
+          "item_keys": [
+            "admin_only",
+            "config_mode",
+            "description",
+            "enabled",
+            "icon",
+            "name",
+            "tab_type"
+          ],
+          "samples": [
+            {
+              "name": "组织"
+            },
+            {
+              "name": "个人"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "experts",
+      "method": "GET",
+      "path": "/api/experts",
+      "query_params": [
+        "page",
+        "page_size"
+      ],
+      "http": 200,
+      "content_type": "application/json",
+      "body_len": 119,
+      "duration_ms": 436,
+      "errno": 0,
+      "top_keys": [
+        "data",
+        "errmsg",
+        "errno"
+      ],
+      "data_keys": [
+        "items",
+        "pagination"
+      ],
+      "lists": []
+    },
+    {
+      "label": "experts_accessible",
+      "method": "GET",
+      "path": "/api/experts/accessible",
+      "query_params": [
+        "page",
+        "page_size",
+        "sort_by"
+      ],
+      "http": 200,
+      "content_type": "application/json",
+      "body_len": 53518,
+      "duration_ms": 1064,
+      "errno": 0,
+      "top_keys": [
+        "data",
+        "errmsg",
+        "errno"
+      ],
+      "data_keys": [
+        "experts",
+        "pagination"
+      ],
+      "lists": [
+        {
+          "path": "data.experts",
+          "len": 20,
+          "item_keys": [
+            "agent_im_id",
+            "appearance",
+            "chat_count",
+            "connectors_count",
+            "creator_id",
+            "creator_name",
+            "description",
+            "icon",
+            "id",
+            "name",
+            "publish_visibility",
+            "published_at",
+            "skills_count",
+            "source",
+            "user_count",
+            "version_number"
+          ],
+          "samples": [
+            {
+              "name": "康哥专家"
+            },
+            {
+              "name": "二手房-房源/小区分析专家"
+            },
+            {
+              "name": "小MO"
+            },
+            {
+              "name": "购房决策专家"
+            },
+            {
+              "name": "经纪人视频剪辑助手"
+            },
+            {
+              "name": "录音纪要专家"
+            },
+            {
+              "name": "视频文案生成专家"
+            },
+            {
+              "name": "贝壳找房专家"
+            },
+            {
+              "name": "新房楼盘专家"
+            },
+            {
+              "name": "广州颜选好房专家"
+            },
+            {
+              "name": "南京新房盘客专家"
+            },
+            {
+              "name": "智慧运营助手·智大星"
+            },
+            {
+              "name": "专属带看报告生成专家"
+            },
+            {
+              "name": "房源竞争力分析报告"
+            },
+            {
+              "name": "二手房产专家"
+            },
+            {
+              "name": "房产专家简介制作"
+            },
+            {
+              "name": "成都商机转带看专家"
+            },
+            {
+              "name": "小红书运营专家"
+            },
+            {
+              "name": "购房需求洞察专家"
+            },
+            {
+              "name": "经纪人名片生成专家"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "experts_tags",
+      "method": "GET",
+      "path": "/api/experts/tags",
+      "query_params": [],
+      "http": 200,
+      "content_type": "application/json",
+      "body_len": 422,
+      "duration_ms": 196,
+      "errno": 0,
+      "top_keys": [
+        "data",
+        "errmsg",
+        "errno"
+      ],
+      "lists": [
+        {
+          "path": "data",
+          "len": 12,
+          "item_keys": [
+            "id",
+            "name"
+          ],
+          "samples": [
+            {
+              "name": "房产经纪"
+            },
+            {
+              "name": "家装业务"
+            },
+            {
+              "name": "客户服务"
+            },
+            {
+              "name": "营销推广"
+            },
+            {
+              "name": "数据分析"
+            },
+            {
+              "name": "文案写作"
+            },
+            {
+              "name": "图像生成"
+            },
+            {
+              "name": "设计与创意"
+            },
+            {
+              "name": "应用生成"
+            },
+            {
+              "name": "办公效率"
+            },
+            {
+              "name": "法务合规"
+            },
+            {
+              "name": "培训学习"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "experts_recent",
+      "method": "GET",
+      "path": "/api/experts/recent",
+      "query_params": [],
+      "http": 200,
+      "content_type": "application/json",
+      "body_len": 2224,
+      "duration_ms": 204,
+      "errno": 0,
+      "top_keys": [
+        "data",
+        "errmsg",
+        "errno"
+      ],
+      "lists": [
+        {
+          "path": "data",
+          "len": 3,
+          "item_keys": [
+            "allow_public_feishu_robot",
+            "allow_public_wecom_robot",
+            "allow_public_wecom_smart_robot",
+            "chat_count",
+            "creator_name",
+            "description",
+            "icon",
+            "id",
+            "last_used_at",
+            "name",
+            "publish_status",
+            "publish_visibility",
+            "user_count"
+          ],
+          "samples": [
+            {
+              "name": "经纪人视频剪辑助手"
+            },
+            {
+              "name": "贝壳找房专家"
+            },
+            {
+              "name": "二手房-房源/小区分析专家"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "connectors",
+      "method": "GET",
+      "path": "/api/connector/list",
+      "query_params": [],
+      "http": 200,
+      "content_type": "application/json",
+      "body_len": 31818,
+      "duration_ms": 297,
+      "errno": 0,
+      "top_keys": [
+        "data",
+        "errmsg",
+        "errno"
+      ],
+      "data_keys": [
+        "available",
+        "connected",
+        "connectors",
+        "total"
+      ],
+      "total": 19,
+      "lists": [
+        {
+          "path": "data.connectors",
+          "len": 19,
+          "item_keys": [
+            "apply_no",
+            "approval_status",
+            "bpm_detail_url",
+            "config_fields",
+            "connected",
+            "description",
+            "gray_mode",
+            "has_gray_access",
+            "help",
+            "icon",
+            "id",
+            "is_custom",
+            "name",
+            "need_approval",
+            "preview_url",
+            "show_in_app",
+            "source",
+            "type",
+            "type_info",
+            "unique_key",
+            "user_config",
+            "user_connector_id"
+          ],
+          "samples": [
+            {
+              "name": "MOMA 接口"
+            },
+            {
+              "name": "高德地图"
+            },
+            {
+              "name": "TTS语音合成"
+            },
+            {
+              "name": "贝壳 AI 开放平台"
+            },
+            {
+              "name": "豌豆"
+            },
+            {
+              "name": "Get笔记"
+            },
+            {
+              "name": "IMA知识库"
+            },
+            {
+              "name": "AOE-HOME"
+            },
+            {
+              "name": "新房千智"
+            },
+            {
+              "name": "飞书"
+            },
+            {
+              "name": "Aidee(自有key)"
+            },
+            {
+              "name": "KE-AOE"
+            },
+            {
+              "name": "腾讯会议"
+            },
+            {
+              "name": "企业微信"
+            },
+            {
+              "name": "Fox"
+            },
+            {
+              "name": "理房通-AOE"
+            },
+            {
+              "name": "智慧运营助手-智大星"
+            },
+            {
+              "name": "DataXAPI"
+            },
+            {
+              "name": "ASR 语音转文字"
+            }
+          ]
+        },
+        {
+          "path": "data.connectors[0].user_config",
+          "len": 2,
+          "item_keys": [
+            "key",
+            "type",
+            "value"
+          ],
+          "samples": [
+            {
+              "key": "MOMA_UCID"
+            },
+            {
+              "key": "MOMA_BACKEND_HOST"
+            }
+          ]
+        },
+        {
+          "path": "data.connected",
+          "len": 5,
+          "item_keys": [
+            "apply_no",
+            "approval_status",
+            "bpm_detail_url",
+            "config_fields",
+            "connected",
+            "description",
+            "gray_mode",
+            "has_gray_access",
+            "help",
+            "icon",
+            "id",
+            "is_custom",
+            "name",
+            "need_approval",
+            "preview_url",
+            "show_in_app",
+            "source",
+            "type",
+            "type_info",
+            "unique_key",
+            "user_config",
+            "user_connector_id"
+          ],
+          "samples": [
+            {
+              "name": "MOMA 接口"
+            },
+            {
+              "name": "高德地图"
+            },
+            {
+              "name": "TTS语音合成"
+            },
+            {
+              "name": "贝壳 AI 开放平台"
+            },
+            {
+              "name": "豌豆"
+            }
+          ]
+        },
+        {
+          "path": "data.connected[0].user_config",
+          "len": 2,
+          "item_keys": [
+            "key",
+            "type",
+            "value"
+          ],
+          "samples": [
+            {
+              "key": "MOMA_UCID"
+            },
+            {
+              "key": "MOMA_BACKEND_HOST"
+            }
+          ]
+        },
+        {
+          "path": "data.available",
+          "len": 14,
+          "item_keys": [
+            "apply_no",
+            "approval_status",
+            "bpm_detail_url",
+            "config_fields",
+            "connected",
+            "description",
+            "gray_mode",
+            "has_gray_access",
+            "help",
+            "icon",
+            "id",
+            "is_custom",
+            "name",
+            "need_approval",
+            "preview_url",
+            "show_in_app",
+            "source",
+            "type",
+            "type_info",
+            "unique_key",
+            "user_config",
+            "user_connector_id"
+          ],
+          "samples": [
+            {
+              "name": "Get笔记"
+            },
+            {
+              "name": "IMA知识库"
+            },
+            {
+              "name": "AOE-HOME"
+            },
+            {
+              "name": "新房千智"
+            },
+            {
+              "name": "飞书"
+            },
+            {
+              "name": "Aidee(自有key)"
+            },
+            {
+              "name": "KE-AOE"
+            },
+            {
+              "name": "腾讯会议"
+            },
+            {
+              "name": "企业微信"
+            },
+            {
+              "name": "Fox"
+            },
+            {
+              "name": "理房通-AOE"
+            },
+            {
+              "name": "智慧运营助手-智大星"
+            },
+            {
+              "name": "DataXAPI"
+            },
+            {
+              "name": "ASR 语音转文字"
+            }
+          ]
+        },
+        {
+          "path": "data.available[0].config_fields",
+          "len": 2,
+          "item_keys": [
+            "help",
+            "key",
+            "name",
+            "placeholder",
+            "require",
+            "type",
+            "use_type"
+          ],
+          "samples": [
+            {
+              "name": "API KEY",
+              "key": "GETNOTE_API_KEY"
+            },
+            {
+              "name": "CLIENT_ID",
+              "key": "GETNOTE_CLIENT_ID"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "announcement_latest",
+      "method": "GET",
+      "path": "/api/announcements/latest",
+      "query_params": [],
+      "http": 200,
+      "content_type": "application/json",
+      "body_len": 787,
+      "duration_ms": 179,
+      "errno": 0,
+      "top_keys": [
+        "data",
+        "errmsg",
+        "errno"
+      ],
+      "data_keys": [
+        "announcement_type",
+        "content",
+        "cover_image_url",
+        "expires_at",
+        "id",
+        "is_read",
+        "link",
+        "published_at",
+        "valid_days",
+        "visible"
+      ],
+      "lists": []
+    },
+    {
+      "label": "design_domains",
+      "method": "GET",
+      "path": "/api/design/domains",
+      "query_params": [],
+      "http": 200,
+      "content_type": "application/json",
+      "body_len": 134,
+      "duration_ms": 179,
+      "errno": 0,
+      "top_keys": [
+        "data",
+        "errmsg",
+        "errno"
+      ],
+      "lists": [
+        {
+          "path": "data",
+          "len": 8
+        }
+      ]
+    },
+    {
+      "label": "design_templates",
+      "method": "GET",
+      "path": "/api/design/templates",
+      "query_params": [
+        "page",
+        "page_size"
+      ],
+      "http": 200,
+      "content_type": "application/json",
+      "body_len": 17979,
+      "duration_ms": 230,
+      "errno": 0,
+      "top_keys": [
+        "data",
+        "errmsg",
+        "errno"
+      ],
+      "data_keys": [
+        "list",
+        "page",
+        "page_size",
+        "total"
+      ],
+      "total": 20,
+      "page": 1,
+      "page_size": 10,
+      "lists": [
+        {
+          "path": "data.list",
+          "len": 10,
+          "item_keys": [
+            "asset_manifest",
+            "author_name",
+            "author_ucid",
+            "color_family",
+            "color_palette",
+            "created_at",
+            "css_file_url",
+            "dependencies",
+            "description",
+            "design_md_cn_url",
+            "design_md_url",
+            "device_type",
+            "domain",
+            "favorite_count",
+            "html_file_dark_url",
+            "html_file_url",
+            "id",
+            "is_favorited",
+            "is_official",
+            "name",
+            "source",
+            "source_bundle_url",
+            "source_website",
+            "style_tags",
+            "template_type",
+            "thumbnail_urls",
+            "updated_at",
+            "use_count",
+            "uuid"
+          ],
+          "samples": [
+            {
+              "name": "kimi-k3"
+            },
+            {
+              "name": "orion"
+            },
+            {
+              "name": "Apple"
+            },
+            {
+              "name": "HOME-鲁班PC"
+            },
+            {
+              "name": "HOME-工长端H5"
+            },
+            {
+              "name": "Figma"
+            },
+            {
+              "name": "Notion"
+            },
+            {
+              "name": "Moma"
+            },
+            {
+              "name": "VoltAgent"
+            },
+            {
+              "name": "贝壳KED"
+            }
+          ]
+        },
+        {
+          "path": "data.list[0].style_tags",
+          "len": 3
+        },
+        {
+          "path": "data.list[0].color_palette",
+          "len": 3
+        },
+        {
+          "path": "data.list[0].color_family",
+          "len": 3
+        },
+        {
+          "path": "data.list[0].thumbnail_urls",
+          "len": 1
+        }
+      ]
+    },
+    {
+      "label": "user_api_services",
+      "method": "GET",
+      "path": "/api/user/api-services",
+      "query_params": [],
+      "http": 200,
+      "content_type": "application/json",
+      "body_len": 45,
+      "duration_ms": 196,
+      "errno": 0,
+      "top_keys": [
+        "data",
+        "errmsg",
+        "errno"
+      ],
+      "lists": []
+    },
+    {
+      "label": "gateway_abilities",
+      "method": "GET",
+      "path": "/api/gateway/ability/browse",
+      "query_params": [],
+      "http": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "body_len": 19155,
+      "duration_ms": 278,
+      "code": 0,
+      "success": true,
+      "top_keys": [
+        "code",
+        "data",
+        "message",
+        "success"
+      ],
+      "data_keys": [
+        "items",
+        "page",
+        "pageSize",
+        "total"
+      ],
+      "total": 273,
+      "page": 1,
+      "lists": [
+        {
+          "path": "data.items",
+          "len": 20,
+          "item_keys": [
+            "abilityCode",
+            "abilityName",
+            "abilityToken",
+            "apiUrl",
+            "authConfig",
+            "authType",
+            "boundToChat",
+            "bpmDetailUrl",
+            "createdAt",
+            "creatorUcid",
+            "description",
+            "ext",
+            "group",
+            "hasTestEnv",
+            "id",
+            "input",
+            "inputExample",
+            "method",
+            "operator",
+            "output",
+            "outputExample",
+            "path",
+            "providerApprovers",
+            "providerCode",
+            "providerName",
+            "rateLimitQps",
+            "securityLevel",
+            "state",
+            "submitStatus",
+            "testEnvEnabled",
+            "updatedAt",
+            "usageExample",
+            "userStatus"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "platform_categories",
+      "method": "GET",
+      "path": "/api/platform-api/categories",
+      "query_params": [],
+      "http": 200,
+      "content_type": "application/json",
+      "body_len": 7830,
+      "duration_ms": 228,
+      "errno": 0,
+      "top_keys": [
+        "data",
+        "errmsg",
+        "errno"
+      ],
+      "lists": [
+        {
+          "path": "data",
+          "len": 134,
+          "item_keys": [
+            "categoryCode",
+            "categoryName"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "skill_installed",
+      "method": "GET",
+      "path": "/api/skill-hub/api/v1/user-skill/installed/list",
+      "query_params": [],
+      "http": 404,
+      "content_type": "application/json",
+      "body_len": 22,
+      "duration_ms": 218,
+      "top_keys": [
+        "detail"
+      ],
+      "data_keys": [
+        "detail"
+      ],
+      "lists": []
+    },
+    {
+      "label": "skill_square",
+      "method": "GET",
+      "path": "/api/skill-hub/api/v1/skill-square/list",
+      "query_params": [
+        "page",
+        "page_size"
+      ],
+      "http": 404,
+      "content_type": "application/json",
+      "body_len": 22,
+      "duration_ms": 171,
+      "top_keys": [
+        "detail"
+      ],
+      "data_keys": [
+        "detail"
+      ],
+      "lists": []
+    },
+    {
+      "label": "storage_personal",
+      "method": "GET",
+      "path": "/api/storage/api/v1/spaces/personal/list",
+      "query_params": [],
+      "http": 404,
+      "content_type": "application/json",
+      "body_len": 22,
+      "duration_ms": 188,
+      "top_keys": [
+        "detail"
+      ],
+      "data_keys": [
+        "detail"
+      ],
+      "lists": []
+    },
+    {
+      "label": "cron_jobs",
+      "method": "GET",
+      "path": "/api/cron/jobs",
+      "query_params": [],
+      "http": 422,
+      "content_type": "application/json",
+      "body_len": 144,
+      "duration_ms": 189,
+      "top_keys": [
+        "detail"
+      ],
+      "data_keys": [
+        "detail"
+      ],
+      "lists": [
+        {
+          "path": "data.detail",
+          "len": 1,
+          "item_keys": [
+            "input",
+            "loc",
+            "msg",
+            "type",
+            "url"
+          ]
+        },
+        {
+          "path": "data.detail[0].loc",
+          "len": 2
+        }
+      ]
+    },
+    {
+      "label": "messages_unread",
+      "method": "GET",
+      "path": "/api/messages/unread-summary",
+      "query_params": [],
+      "http": 200,
+      "content_type": "application/json",
+      "body_len": 104,
+      "duration_ms": 204,
+      "errno": 0,
+      "top_keys": [
+        "data",
+        "errmsg",
+        "errno"
+      ],
+      "data_keys": [
+        "by_type",
+        "total"
+      ],
+      "total": 24,
+      "lists": []
+    },
+    {
+      "label": "recent_artifacts",
+      "method": "GET",
+      "path": "/api/recent-artifacts",
+      "query_params": [],
+      "http": 200,
+      "content_type": "application/json",
+      "body_len": 2320,
+      "duration_ms": 215,
+      "errno": 0,
+      "top_keys": [
+        "data",
+        "errmsg",
+        "errno"
+      ],
+      "data_keys": [
+        "items"
+      ],
+      "lists": [
+        {
+          "path": "data.items",
+          "len": 5,
+          "item_keys": [
+            "artifact_id",
+            "chat_id",
+            "chat_title",
+            "chat_type",
+            "file_name",
+            "file_type",
+            "kind",
+            "message_ext_id",
+            "produced_at",
+            "status",
+            "status_text",
+            "title",
+            "version_number"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "ai_sessions",
+      "method": "GET",
+      "path": "/api/ai-analysis/sessions",
+      "query_params": [
+        "page",
+        "page_size"
+      ],
+      "http": 403,
+      "content_type": "application/json",
+      "body_len": 46,
+      "duration_ms": 188,
+      "top_keys": [
+        "detail"
+      ],
+      "data_keys": [
+        "detail"
+      ],
+      "lists": []
+    },
+    {
+      "label": "chats_history",
+      "method": "GET",
+      "path": "/api/chats",
+      "query_params": [
+        "page",
+        "page_size"
+      ],
+      "http": 200,
+      "content_type": "application/json",
+      "body_len": 3728,
+      "duration_ms": 219,
+      "errno": 0,
+      "top_keys": [
+        "data",
+        "errmsg",
+        "errno"
+      ],
+      "data_keys": [
+        "chats",
+        "pagination"
+      ],
+      "lists": [
+        {
+          "path": "data.chats",
+          "len": 5,
+          "item_keys": [
+            "allow_collect",
+            "allow_share_edit",
+            "allow_view",
+            "app_status",
+            "config",
+            "created_at",
+            "editable_user_ids",
+            "expert_debug_version_id",
+            "has_permission",
+            "id",
+            "is_admin",
+            "is_collaborative",
+            "is_favorite",
+            "is_owner",
+            "latest_task_finished_at",
+            "latest_task_status",
+            "migration_new_chat_id",
+            "migration_new_domain",
+            "migration_offline_days_remaining",
+            "owner_display_name",
+            "owner_user_code",
+            "thumbnail_url",
+            "title",
+            "triggered_by_schedule",
+            "type",
+            "unread",
+            "updated_at",
+            "user_id"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "user_config",
+      "method": "GET",
+      "path": "/api/user/config",
+      "query_params": [],
+      "http": 200,
+      "content_type": "application/json",
+      "body_len": 649,
+      "duration_ms": 191,
+      "errno": 0,
+      "top_keys": [
+        "data",
+        "errmsg",
+        "errno"
+      ],
+      "data_keys": [
+        "completion_sound_config",
+        "default_skill",
+        "enabled_connector_ids",
+        "id",
+        "play_sound",
+        "preferences",
+        "skill",
+        "state",
+        "theme_config",
+        "ucid",
+        "user_code",
+        "user_guide",
+        "user_id"
+      ],
+      "lists": [
+        {
+          "path": "data.enabled_connector_ids",
+          "len": 5
+        }
+      ]
+    },
+    {
+      "label": "points",
+      "method": "GET",
+      "path": "/api/user/points/balance",
+      "query_params": [],
+      "http": 200,
+      "content_type": "application/json",
+      "body_len": 64,
+      "duration_ms": 203,
+      "errno": 401,
+      "top_keys": [
+        "data",
+        "errmsg",
+        "errno"
+      ],
+      "lists": []
+    },
+    {
+      "label": "models",
+      "method": "GET",
+      "path": "/api/v1/switchable-models/user",
+      "query_params": [],
+      "http": 200,
+      "content_type": "application/json",
+      "body_len": 1506,
+      "duration_ms": 185,
+      "top_keys": [
+        "data",
+        "msg",
+        "show_model_list",
+        "status"
+      ],
+      "lists": [
+        {
+          "path": "data",
+          "len": 4,
+          "item_keys": [
+            "active",
+            "alias_name",
+            "channel",
+            "description",
+            "discount_ratio",
+            "icon",
+            "modality",
+            "model",
+            "model_id",
+            "model_type",
+            "multiplier",
+            "prompt_hint",
+            "tag"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "watermark",
+      "method": "GET",
+      "path": "/api/moma_agent/message-ext-files/watermark-default-text",
+      "query_params": [],
+      "http": 200,
+      "content_type": "application/json",
+      "body_len": 84,
+      "duration_ms": 201,
+      "errno": 0,
+      "top_keys": [
+        "data",
+        "errmsg",
+        "errno"
+      ],
+      "data_keys": [
+        "text"
+      ],
+      "lists": []
+    },
+    {
+      "label": "disclaimer",
+      "method": "GET",
+      "path": "/api/space-expert-disclaimer",
+      "query_params": [],
+      "http": 200,
+      "content_type": "application/json",
+      "body_len": 80,
+      "duration_ms": 216,
+      "errno": 0,
+      "top_keys": [
+        "data",
+        "errmsg",
+        "errno"
+      ],
+      "data_keys": [
+        "content"
+      ],
+      "lists": []
+    },
+    {
+      "label": "access_assistant",
+      "method": "GET",
+      "path": "/api/user/assistant-access",
+      "query_params": [],
+      "http": 200,
+      "content_type": "application/json",
+      "body_len": 431,
+      "duration_ms": 181,
+      "errno": 0,
+      "top_keys": [
+        "data",
+        "errmsg",
+        "errno"
+      ],
+      "data_keys": [
+        "allowed",
+        "app_build_allowed",
+        "apply_wiki_visible",
+        "artifact_test_entry_visible",
+        "connector_entry_visible",
+        "expert_entry_visible",
+        "float_feedback_visible",
+        "motion_template_visible",
+        "mspace_entry_visible",
+        "owned_chat_mention_visible",
+        "platform_api_key_entry_visible",
+        "video_creation_entry_visible",
+        "whitelist_active"
+      ],
+      "lists": []
+    },
+    {
+      "label": "access_ai_analysis",
+      "method": "GET",
+      "path": "/api/user/ai-analysis-access",
+      "query_params": [],
+      "http": 200,
+      "content_type": "application/json",
+      "body_len": 83,
+      "duration_ms": 158,
+      "errno": 0,
+      "top_keys": [
+        "data",
+        "errmsg",
+        "errno"
+      ],
+      "data_keys": [
+        "allowed",
+        "whitelist_active"
+      ],
+      "lists": []
+    },
+    {
+      "label": "access_collab",
+      "method": "GET",
+      "path": "/api/user/collab-access",
+      "query_params": [],
+      "http": 200,
+      "content_type": "application/json",
+      "body_len": 60,
+      "duration_ms": 166,
+      "errno": 0,
+      "top_keys": [
+        "data",
+        "errmsg",
+        "errno"
+      ],
+      "data_keys": [
+        "allowed"
+      ],
+      "lists": []
+    }
+  ]
+}

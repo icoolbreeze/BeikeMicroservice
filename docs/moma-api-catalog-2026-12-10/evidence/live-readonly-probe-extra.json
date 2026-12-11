@@ -1,0 +1,443 @@
+{
+  "login_ok": true,
+  "targets": [
+    {
+      "path": "/skill-hub/api/v1/user-skill/installed/list",
+      "http": 200,
+      "body_len": 113,
+      "duration_ms": 211,
+      "code": 0,
+      "top_keys": [
+        "code",
+        "data",
+        "message"
+      ],
+      "data_keys": [
+        "page",
+        "userInstalledSkills"
+      ],
+      "lists": []
+    },
+    {
+      "path": "/skill-hub/api/v1/skill-square/list",
+      "http": 200,
+      "body_len": 22310,
+      "duration_ms": 453,
+      "code": 0,
+      "top_keys": [
+        "code",
+        "data",
+        "message"
+      ],
+      "data_keys": [
+        "page",
+        "skills"
+      ],
+      "lists": [
+        {
+          "path": "data.skills",
+          "len": 10,
+          "item_keys": [
+            "addEmployeeCount",
+            "addPersonalCount",
+            "allowScripts",
+            "approvalStatus",
+            "category",
+            "createdAt",
+            "creator",
+            "description",
+            "downloadCount",
+            "downloadUrl",
+            "featured",
+            "filePath",
+            "id",
+            "installId",
+            "installStatus",
+            "installType",
+            "installedCount",
+            "isPlaceSquare",
+            "modifyTime",
+            "name",
+            "official",
+            "operatorName",
+            "operatorUcid",
+            "platformTags",
+            "processDetailUrl",
+            "publishSource",
+            "riskLevel",
+            "scanReportUrl",
+            "scanResult",
+            "scanState",
+            "skillIcon",
+            "skillName",
+            "skillSource",
+            "skillSpace",
+            "skillType",
+            "sourceSpaceId",
+            "sourceType",
+            "spaceName",
+            "squareVersion",
+            "squareVersionName"
+          ],
+          "samples": [
+            {
+              "name": "AI小客-购房前置决策分析报告"
+            },
+            {
+              "name": "房源行情报告"
+            },
+            {
+              "name": "文案合规创作"
+            },
+            {
+              "name": "业主自荐文案"
+            },
+            {
+              "name": "UI设计大师"
+            },
+            {
+              "name": "Langfuse官方技能"
+            },
+            {
+              "name": "a2ui-card-generator"
+            },
+            {
+              "name": "企微群消息推送"
+            },
+            {
+              "name": "专家服务决策安全感量表"
+            },
+            {
+              "name": "交易专家服务报告"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/storage/api/v1/spaces/personal/list",
+      "http": 404,
+      "body_len": 22,
+      "duration_ms": 201,
+      "top_keys": [
+        "detail"
+      ],
+      "data_keys": [
+        "detail"
+      ],
+      "lists": []
+    },
+    {
+      "path": "/storage/api/v1/file/count",
+      "http": 404,
+      "body_len": 22,
+      "duration_ms": 176,
+      "top_keys": [
+        "detail"
+      ],
+      "data_keys": [
+        "detail"
+      ],
+      "lists": []
+    },
+    {
+      "path": "/api/web/project/list",
+      "http": 404,
+      "body_len": 22,
+      "duration_ms": 222,
+      "top_keys": [
+        "detail"
+      ],
+      "data_keys": [
+        "detail"
+      ],
+      "lists": []
+    },
+    {
+      "path": "/web/project/list",
+      "http": 404,
+      "body_len": 22,
+      "duration_ms": 230,
+      "top_keys": [
+        "detail"
+      ],
+      "data_keys": [
+        "detail"
+      ],
+      "lists": []
+    },
+    {
+      "path": "/api/moma-data/teams/my-teams",
+      "http": 200,
+      "body_len": 55,
+      "duration_ms": 326,
+      "errno": 0,
+      "top_keys": [
+        "data",
+        "errmsg",
+        "errno"
+      ],
+      "data_keys": [
+        "teams",
+        "total"
+      ],
+      "total": 0,
+      "lists": []
+    },
+    {
+      "path": "/moma-data/teams/my-teams",
+      "http": 404,
+      "body_len": 22,
+      "duration_ms": 172,
+      "top_keys": [
+        "detail"
+      ],
+      "data_keys": [
+        "detail"
+      ],
+      "lists": []
+    },
+    {
+      "path": "/api/home-hint/list",
+      "http": 422,
+      "body_len": 145,
+      "duration_ms": 190,
+      "top_keys": [
+        "detail"
+      ],
+      "data_keys": [
+        "detail"
+      ],
+      "lists": [
+        {
+          "path": "data.detail",
+          "len": 1,
+          "item_keys": [
+            "input",
+            "loc",
+            "msg",
+            "type",
+            "url"
+          ]
+        },
+        {
+          "path": "data.detail[0].loc",
+          "len": 2
+        }
+      ]
+    },
+    {
+      "path": "/home-hint/list",
+      "http": 404,
+      "body_len": 22,
+      "duration_ms": 192,
+      "top_keys": [
+        "detail"
+      ],
+      "data_keys": [
+        "detail"
+      ],
+      "lists": []
+    },
+    {
+      "path": "/api/app-subscriptions",
+      "http": 200,
+      "body_len": 89,
+      "duration_ms": 202,
+      "errno": 0,
+      "top_keys": [
+        "data",
+        "errmsg",
+        "errno"
+      ],
+      "data_keys": [
+        "items",
+        "page",
+        "page_size",
+        "total"
+      ],
+      "total": 0,
+      "page": 1,
+      "page_size": 50,
+      "lists": []
+    },
+    {
+      "path": "/app-subscriptions",
+      "http": 404,
+      "body_len": 22,
+      "duration_ms": 215,
+      "top_keys": [
+        "detail"
+      ],
+      "data_keys": [
+        "detail"
+      ],
+      "lists": []
+    },
+    {
+      "path": "/api/scheduled-tasks",
+      "http": 200,
+      "body_len": 89,
+      "duration_ms": 189,
+      "errno": 0,
+      "top_keys": [
+        "data",
+        "errmsg",
+        "errno"
+      ],
+      "data_keys": [
+        "items",
+        "page",
+        "page_size",
+        "total"
+      ],
+      "total": 0,
+      "page": 1,
+      "page_size": 20,
+      "lists": []
+    },
+    {
+      "path": "/api/scheduled-tasks/list",
+      "http": 200,
+      "body_len": 89,
+      "duration_ms": 201,
+      "errno": 0,
+      "top_keys": [
+        "data",
+        "errmsg",
+        "errno"
+      ],
+      "data_keys": [
+        "items",
+        "page",
+        "page_size",
+        "total"
+      ],
+      "total": 0,
+      "page": 1,
+      "page_size": 20,
+      "lists": []
+    },
+    {
+      "path": "/api/creator/works",
+      "http": 404,
+      "body_len": 22,
+      "duration_ms": 196,
+      "top_keys": [
+        "detail"
+      ],
+      "data_keys": [
+        "detail"
+      ],
+      "lists": []
+    },
+    {
+      "path": "/api/creator/invitations",
+      "http": 404,
+      "body_len": 22,
+      "duration_ms": 163,
+      "top_keys": [
+        "detail"
+      ],
+      "data_keys": [
+        "detail"
+      ],
+      "lists": []
+    },
+    {
+      "path": "/api/voices",
+      "http": 404,
+      "body_len": 22,
+      "duration_ms": 177,
+      "top_keys": [
+        "detail"
+      ],
+      "data_keys": [
+        "detail"
+      ],
+      "lists": []
+    },
+    {
+      "path": "/api/wps/file/list",
+      "http": 404,
+      "body_len": 22,
+      "duration_ms": 190,
+      "top_keys": [
+        "detail"
+      ],
+      "data_keys": [
+        "detail"
+      ],
+      "lists": []
+    },
+    {
+      "path": "/api/ai-analysis/sessions",
+      "http": 403,
+      "body_len": 46,
+      "duration_ms": 178,
+      "top_keys": [
+        "detail"
+      ],
+      "data_keys": [
+        "detail"
+      ],
+      "lists": []
+    },
+    {
+      "path": "/api/admin/experts",
+      "http": 403,
+      "body_len": 31,
+      "duration_ms": 209,
+      "top_keys": [
+        "detail"
+      ],
+      "data_keys": [
+        "detail"
+      ],
+      "lists": []
+    },
+    {
+      "path": "/api/admin/connectors",
+      "http": 403,
+      "body_len": 31,
+      "duration_ms": 208,
+      "top_keys": [
+        "detail"
+      ],
+      "data_keys": [
+        "detail"
+      ],
+      "lists": []
+    },
+    {
+      "path": "/api/offline/queue-stat",
+      "http": 200,
+      "body_len": 83,
+      "duration_ms": 184,
+      "errno": 0,
+      "top_keys": [
+        "data",
+        "errmsg",
+        "errno"
+      ],
+      "data_keys": [
+        "pending_count",
+        "tracking_count"
+      ],
+      "lists": []
+    },
+    {
+      "path": "/api/data-security/scan-overview",
+      "http": 200,
+      "body_len": 65,
+      "duration_ms": 5294,
+      "errno": 1,
+      "top_keys": [
+        "data",
+        "errmsg",
+        "errno"
+      ],
+      "lists": []
+    }
+  ]
+}

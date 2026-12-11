@@ -1,0 +1,173 @@
+{
+  "login_ok": true,
+  "targets": [
+    {
+      "url_host": "https://moma.ke.com",
+      "path": "/api/user/info",
+      "http": 200,
+      "body_len": 540,
+      "errno": 0,
+      "top_keys": [
+        "data",
+        "errmsg",
+        "errno"
+      ],
+      "data_keys": [
+        "broker_assistant_shell_only",
+        "invite_code",
+        "is_authenticated",
+        "user_info"
+      ],
+      "lists": []
+    },
+    {
+      "url_host": "https://moma.ke.com",
+      "path": "/storage/api/v1/file/count",
+      "http": 200,
+      "body_len": 156,
+      "code": -1,
+      "top_keys": [
+        "code",
+        "data",
+        "message"
+      ],
+      "lists": []
+    },
+    {
+      "url_host": "https://moma.ke.com",
+      "path": "/storage/api/v1/spaces/personal/list",
+      "http": 200,
+      "body_len": 97,
+      "code": 0,
+      "top_keys": [
+        "code",
+        "data",
+        "message"
+      ],
+      "data_keys": [
+        "list",
+        "page"
+      ],
+      "lists": []
+    },
+    {
+      "url_host": "https://moma.ke.com",
+      "path": "/storage/api/v1/file/sug-file",
+      "http": 200,
+      "body_len": 56,
+      "code": -1,
+      "top_keys": [
+        "code",
+        "data",
+        "message"
+      ],
+      "lists": []
+    },
+    {
+      "url_host": "https://moma.ke.com",
+      "path": "/web/project/list",
+      "http": 200,
+      "body_len": 20206,
+      "json": false
+    },
+    {
+      "url_host": "https://moma.ke.com",
+      "path": "/api/web/project/list",
+      "http": 404,
+      "body_len": 22,
+      "top_keys": [
+        "detail"
+      ],
+      "data_keys": [
+        "detail"
+      ],
+      "lists": []
+    },
+    {
+      "url_host": "https://moma.ke.com",
+      "path": "/skill-hub/api/v1/user-skill/installed/list",
+      "http": 200,
+      "body_len": 113,
+      "code": 0,
+      "top_keys": [
+        "code",
+        "data",
+        "message"
+      ],
+      "data_keys": [
+        "page",
+        "userInstalledSkills"
+      ],
+      "lists": []
+    },
+    {
+      "url_host": "https://moma.ke.com",
+      "path": "/api/moma-data/teams/my-teams",
+      "http": 200,
+      "body_len": 55,
+      "errno": 0,
+      "top_keys": [
+        "data",
+        "errmsg",
+        "errno"
+      ],
+      "data_keys": [
+        "teams",
+        "total"
+      ],
+      "total": 0,
+      "lists": []
+    },
+    {
+      "url_host": "https://moma.ke.com",
+      "path": "/api/home-hint/list",
+      "http": 422,
+      "body_len": 145,
+      "top_keys": [
+        "detail"
+      ],
+      "data_keys": [
+        "detail"
+      ],
+      "lists": [
+        {
+          "path": "data.detail",
+          "len": 1,
+          "item_keys": [
+            "input",
+            "loc",
+            "msg",
+            "type",
+            "url"
+          ]
+        },
+        {
+          "path": "data.detail[0].loc",
+          "len": 2
+        }
+      ]
+    },
+    {
+      "url_host": "https://moma.ke.com",
+      "path": "/api/scheduled-tasks",
+      "http": 200,
+      "body_len": 89,
+      "errno": 0,
+      "top_keys": [
+        "data",
+        "errmsg",
+        "errno"
+      ],
+      "data_keys": [
+        "items",
+        "page",
+        "page_size",
+        "total"
+      ],
+      "total": 0,
+      "page": 1,
+      "page_size": 20,
+      "lists": []
+    }
+  ]
+}
